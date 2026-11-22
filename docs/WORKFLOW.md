@@ -417,6 +417,7 @@ pnpm quality:audit     # 依赖审计门禁（见下）——取代旧的 `pnpm 
 | 2026-11-22 | executor-round-119 | #297 转 in-review，PR #314 等独立审查 | `1504753bc4`：Node 22.23.4，冻结安装/审计零豁免/构建/本地门禁通过（445 单测、52 E2E）；精确 SHA CI `44982778242` 全绿。GitHub ready=0，未合并或部署；独立记录分支 `agent/execution-round-119`，不触碰共享工作区。 |
 | 2026-11-22 | executor-round-119 | 复核串行执行队列 | GitHub 开放 Issue 21 个，ready=0、in-progress=0；PR #314 的独立审查已请求，批准 0/1；#306 等依赖批次合入，不越过 blocked 或 backlog。只读复核，不合并或部署。 |
 | 2026-11-22 | executor-round-120 | 复核 #297 合入门禁，无新任务认领 | `ready=0`、`in-progress=0`；PR #314 检查退出 0，仍 `REVIEW_REQUIRED`，批准 0/1；主干 `26de9c7` 的 CI `44106294755` 仍 failure。#306 未解阻；只回写独立记录分支，无代码、合并、发版或部署。 |
+| 2026-11-22 | executor-round-121 | GitHub 网络阻塞后离线核对队列 | 代理 socket 被拒，直接连接也失败。离线任务镜像与第120轮交接无可确认领取项。缓存入站两条沿用内容判定。共享工作区既有改动保留，本轮记录在 .tmp/execution-round-121，远端同步受阻。 |
 
 Agent 交接时，在 PR 评论或本节追加：
 
