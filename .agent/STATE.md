@@ -1,12 +1,12 @@
 # STATE
 
-- 更新时间：2026-11-22T13:33:31+08:00（Execution 第121轮）
+- 更新时间：2026-11-22T13:55:47+08:00（Execution 第122轮）
 - 当前任务：本轮无领取。第120轮 GitHub 快照显示 #297 为 in-review、ready=0、in-progress=0。实时状态待核验。
-- 分支：任务 agent/issue-297-audit-deps。交接在 .tmp/execution-round-121 的隔离副本，基于 agent/execution-round-119@92a216c。
+- 分支：任务 agent/issue-297-audit-deps。交接在 .tmp/execution-round-121 的隔离副本，沿用 agent/execution-round-119 的本地交接分支。
 - 未完成工作：恢复 GitHub 连接后复查 PR #314 审批和合入状态，再检查 #306 准入。第120轮记录为批准 0/1、#306 blocked、#302 backlog。
 - 最近任务提交：1504753bc402a66db815bf059f8d42edd2f9a254，与本地缓存的远端分支引用一致。
 - 今日日报：已在 .agent/DIARY/2026-11-22.md 追加本轮记录。
-- 已知环境限制：原仓库 .git 只读且有 9 个既有改动。隔离副本 fetch、pull 和 GitHub API 受网络限制，交接记录留在本地。
+- 已知环境限制：原仓库 .git 只读且有 9 个既有改动。隔离副本 fetch、pull 和 GitHub API 仍受网络限制。GitHub 插件尚未安装，交接记录留在本地。
 
 ## Planner 第105轮接力补记（2026-10-23；仅追加，不覆盖上方Executor现场）
 
