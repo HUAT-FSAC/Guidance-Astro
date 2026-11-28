@@ -48,6 +48,7 @@
 1. **分支合并顺序协调**：PR #319（`#306`）与 PR #322（`#321`）均修改 `.github/workflows/ci-cd.yml` 不同区域；本轮已用 `git merge-tree` 验证二者零冲突，独立审查通过后可按序合入。PR #325（`#318`）与 PR #317（`#313`）、PR #320（`#303`）亦已通过 `git merge-tree` 零冲突核验。
 2. **Windows 本机 `build-index.ts` 子进程限制**：Windows 下 `node scripts/search/build-index.ts` 直接 `spawn('...\\node_modules\\.bin\\wrangler')` 会因缺少 `.cmd`/shell 报 `ENOENT`；远端 Linux CI 的 `Build` job 已全量覆盖并通过，切勿在非相关任务中扩围改动 `scripts/search/build-index.ts`。
 3. **`.agent/LOCK`**：不存在。
+4. **收尾 `chore(agent)` 推送状态**：三条任务分支（`0e4b252`、`6551cea`、`a18c485`）、三张 PR（#322、#324、#325）及三份 Issue 执行报告与 `status:review` 标签均已成功推送并写入 GitHub；收尾 `chore(agent)` 提交 `2459ee5` 在 `git push origin main` 及重试一次时遇到当前代理出口 IP 被 `github.com` Git HTTP 端点返回 `403 Forbidden (Access to this site has been restricted)`，按契约 §1.9 记录原因并保留在本地 `main`，下一棒开局 `git push origin main` 即可同步。
 
 ## 给下一棒的第一步建议
 

@@ -2,7 +2,7 @@
 
 - 更新时间：2026-11-28T23:58:00+08:00（Execution 2026-11-28 收尾）
 - 当前任务：无（今日队列已清空：`ready=0`、`in-progress=0`；本轮恢复并交付 `#321` → 领取并交付 `#323` → 领取并交付 `#318`，三单均已转 `status:review`）
-- 分支：`main`（三项任务各自推送至独立分支：`fix/ci/lighthouse-credential-isolation`@`0e4b252` / PR #322、`agent/issue-323-deployment-preview`@`6551cea` / PR #324、`agent/issue-318-reading-progress`@`a18c485` / PR #325）
+- 分支：`main`（本地 `chore(agent)` 交接提交领先 `origin/main` 2 commits，因当前代理出口访问 `github.com` Git HTTP 端点返回 403 待下一轮推送；三项任务分支已在此前全部推送远端：`fix/ci/lighthouse-credential-isolation`@`0e4b252` / PR #322、`agent/issue-323-deployment-preview`@`6551cea` / PR #324、`agent/issue-318-reading-progress`@`a18c485` / PR #325）
 - 未完成工作：无进行中代码实现；PR #322、#324、#325（以及既有 #315、#316、#317、#319、#320）完整 SHA 的远端 CI 均已全绿，等待 `wsyhuat` 独立审查（`REVIEW_REQUIRED`），#321 另待 Owner 仓库级凭据处置结论登记
 - 最近提交：`a18c485` @ `agent/issue-318-reading-progress`（`fix(docs): restore reading progress across client navigation`）、`6551cea` @ `agent/issue-323-deployment-preview`（`docs(deploy): clarify local branch preview guidance`）、`0e4b252` @ `fix/ci/lighthouse-credential-isolation`（`style(ci): format lighthouse credential check`）
 - 今日日报：已写（`.agent/DIARY/2026-11-28.md`，含 11 月 27 日 `#321` 历史执行补记）
