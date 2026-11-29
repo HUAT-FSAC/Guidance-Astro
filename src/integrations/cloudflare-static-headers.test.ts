@@ -17,15 +17,32 @@ describe('renderCloudflareStaticHeaders', () => {
         )
     })
 
-    it('adds explicit cache rules for fingerprinted assets and the service worker', () => {
+    it('adds explicit cache rules for fingerprinted assets, revalidated Pagefind entries, and the service worker', () => {
         const output = renderCloudflareStaticHeaders()
 
-        expect(output).toContain('/_astro/*')
-        expect(output).toContain('/pagefind/*')
-        expect(output).toContain('/sw.js')
-        expect(output).toContain('  ! Cache-Control')
-        expect(output).toContain('  Cache-Control: public, max-age=31536000, immutable')
-        expect(output).toContain('  Cache-Control: no-cache, no-store, must-revalidate')
+        expect(output).toContain(
+            '/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=0, must-revalidate'
+        )
+        expect(output).toContain(
+            '/pagefind/*\n  ! Cache-Control\n  Cache-Control: public, max-age=0, must-revalidate'
+        )
+        expect(output).toContain(
+            '/pagefind/fragment/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable'
+        )
+        expect(output).toContain(
+            '/pagefind/index/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable'
+        )
+        expect(output).toContain(
+            '/pagefind/pagefind.*.pf_meta\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable'
+        )
+        expect(output).toContain(
+            '/_astro/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable'
+        )
+        expect(output).toContain(
+            '/sw.js\n  ! Cache-Control\n  Cache-Control: no-cache, no-store, must-revalidate'
+        )
+        expect(output.indexOf('/*.js')).toBeLessThan(output.indexOf('/_astro/*'))
+        expect(output.indexOf('/pagefind/*')).toBeLessThan(output.indexOf('/pagefind/fragment/*'))
     })
 
     it('adds cache rules for static asset file types', () => {
