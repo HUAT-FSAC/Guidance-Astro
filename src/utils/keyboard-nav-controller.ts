@@ -25,13 +25,20 @@ function buildPath(basePath: string, path: '/' | '/join/'): string {
     return basePath ? `${basePath}${path}` : path
 }
 
+function resolveBasePath(root: HTMLElement, explicitBasePath?: string): string {
+    if (explicitBasePath !== undefined) {
+        return normalizeBasePath(explicitBasePath)
+    }
+    return root.dataset.keyboardNavLocale === 'en' ? '/en' : ''
+}
+
 export function initKeyboardNavigation(
     root: HTMLElement,
     options: KeyboardNavOptions = {}
 ): (() => void) | void {
     const helpModal = root
     const closeBtn = helpModal.querySelector(SELECTORS.closeButton) as HTMLButtonElement | null
-    const basePath = normalizeBasePath(options.basePath)
+    const basePath = resolveBasePath(root, options.basePath)
     const navigate =
         options.navigate ??
         ((path: string) => {
@@ -62,6 +69,10 @@ export function initKeyboardNavigation(
     }
 
     const handleKeydown = (event: KeyboardEvent) => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) {
+            return
+        }
+
         const target = event.target as HTMLElement | null
         const isInputTarget =
             target instanceof HTMLElement &&
