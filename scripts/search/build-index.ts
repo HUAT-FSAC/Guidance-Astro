@@ -23,13 +23,17 @@ import {
     encodedRouteUrl,
     htmlRedirectShell,
 } from '../../src/integrations/search-manifest-filter.ts'
+import {
+    allocateFreeLoopbackPort,
+    attachSpawnErrorTracker,
+    buildWranglerDevSpawnSpec,
+    stopChildProcess,
+} from './wrangler-process.ts'
 
 const ROOT = process.cwd()
 const CLIENT_DIR = path.join(ROOT, 'dist', 'client')
 const MANIFEST_PATH = path.join(CLIENT_DIR, '_search-manifest.json')
 const PAGEFIND_DIR = path.join(CLIENT_DIR, 'pagefind')
-const SERVER_PORT = 8788
-const BASE_URL = `http://127.0.0.1:${SERVER_PORT}`
 const SERVER_START_TIMEOUT_MS = 90_000
 const OVERALL_DEADLINE_MS = 300_000
 const FETCH_CONCURRENCY = 4
@@ -62,6 +66,7 @@ interface PagefindIndex {
 }
 
 let wrangler: ChildProcess | null = null
+let getWranglerSpawnError: () => Error | null = () => null
 let wranglerLog = ''
 let tmpOutputDir: string | null = null
 let pagefindModule: { close?: () => Promise<unknown> } | null = null
@@ -97,16 +102,20 @@ async function loadPagefindModule(): Promise<{
     return import(pathToFileURL(path.join(pagefindDir, entry)).href)
 }
 
-async function waitForServer(): Promise<void> {
+async function waitForServer(baseUrl: string): Promise<void> {
     const startedAt = Date.now()
     while (Date.now() - startedAt < SERVER_START_TIMEOUT_MS) {
+        const spawnError = getWranglerSpawnError()
+        if (spawnError) {
+            throw new Error(`local wrangler failed to start: ${spawnError.message}`)
+        }
         if (wrangler?.exitCode !== null && wrangler?.exitCode !== undefined) {
             throw new Error(
                 `local wrangler exited early (code ${wrangler.exitCode}):\n${wranglerLog.slice(-2000)}`
             )
         }
         try {
-            const res = await fetch(BASE_URL + '/', {
+            const res = await fetch(baseUrl + '/', {
                 redirect: 'manual',
                 signal: AbortSignal.timeout(2_000),
             })
@@ -124,21 +133,8 @@ async function waitForServer(): Promise<void> {
 async function stopWrangler(): Promise<void> {
     const child = wrangler
     wrangler = null
-    if (!child || child.exitCode !== null) return
-    await new Promise<void>((resolve) => {
-        const killTimer = setTimeout(() => {
-            try {
-                child.kill('SIGKILL')
-            } catch {
-                /* 已退出 */
-            }
-        }, 5_000)
-        child.once('exit', () => {
-            clearTimeout(killTimer)
-            resolve()
-        })
-        child.kill('SIGTERM')
-    })
+    getWranglerSpawnError = () => null
+    await stopChildProcess(child)
 }
 
 async function cleanup(): Promise<void> {
@@ -155,6 +151,7 @@ async function cleanup(): Promise<void> {
 }
 
 async function fetchAllPages(
+    baseUrl: string,
     candidates: readonly Candidate[]
 ): Promise<{ pages: Map<string, string>; excluded: FetchExcluded[] }> {
     const pages = new Map<string, string>()
@@ -166,7 +163,7 @@ async function fetchAllPages(
         while (cursor < candidates.length && failures.length === 0) {
             const candidate = candidates[cursor++]
             try {
-                const res = await fetch(BASE_URL + encodedRouteUrl(candidate.url), {
+                const res = await fetch(baseUrl + encodedRouteUrl(candidate.url), {
                     redirect: 'manual',
                     signal: AbortSignal.timeout(30_000),
                 })
@@ -183,7 +180,7 @@ async function fetchAllPages(
                     failures.push(`${candidate.url}: non-html content-type "${contentType}"`)
                     continue
                 }
-                if (!res.url.startsWith(BASE_URL)) {
+                if (!res.url.startsWith(baseUrl)) {
                     failures.push(`${candidate.url}: cross-origin response url ${res.url}`)
                     continue
                 }
@@ -237,36 +234,27 @@ async function main(): Promise<void> {
         }
     }
 
-    const wranglerBin = path.join(ROOT, 'node_modules', '.bin', 'wrangler')
-    if (!existsSync(wranglerBin))
-        throw new Error('wrangler binary not found — run `pnpm install` first')
-    wrangler = spawn(
-        wranglerBin,
-        [
-            'dev',
-            path.join('dist', 'server', 'entry.mjs'),
-            '--config',
-            path.join('dist', 'server', 'wrangler.json'),
-            '--port',
-            String(SERVER_PORT),
-            '--ip',
-            '127.0.0.1',
-        ],
-        {
-            cwd: ROOT,
-            stdio: ['ignore', 'pipe', 'pipe'],
-            env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
-        }
-    )
+    const serverPort = await allocateFreeLoopbackPort()
+    const baseUrl = `http://127.0.0.1:${serverPort}`
+    const spawnSpec = buildWranglerDevSpawnSpec(serverPort)
+    wrangler = spawn(spawnSpec.command, spawnSpec.args, {
+        cwd: ROOT,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
+    })
+    getWranglerSpawnError = attachSpawnErrorTracker(wrangler)
     wrangler.stdout?.on('data', (chunk) => {
         wranglerLog += chunk
     })
     wrangler.stderr?.on('data', (chunk) => {
         wranglerLog += chunk
     })
-    await waitForServer()
+    await waitForServer(baseUrl)
 
-    const { pages, excluded: fetchExcluded } = await fetchAllPages(candidates)
+    const { pages, excluded: fetchExcluded } = await fetchAllPages(baseUrl, candidates)
+    // 所有页面 HTML 已抓取完毕，立即停止 Wrangler，释放其对 dist/client 的目录监听与文件句柄，
+    // 防止写入/原子替换 pagefind 目录时触发热重载并在 Windows 上引发 EPERM。
+    await stopWrangler()
 
     const pagefind = await loadPagefindModule()
     pagefindModule = pagefind
@@ -294,6 +282,8 @@ async function main(): Promise<void> {
     const written = await index.writeFiles({ outputPath: tmpOutputDir })
     if (written.errors?.length > 0)
         throw new Error(`writeFiles errors: ${written.errors.join('; ')}`)
+    await pagefind.close?.()
+    pagefindModule = null
 
     const bundleEntry = JSON.parse(
         await readFile(path.join(tmpOutputDir, 'pagefind-entry.json'), 'utf8')
