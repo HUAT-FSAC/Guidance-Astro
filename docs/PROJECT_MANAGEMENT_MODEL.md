@@ -224,4 +224,3 @@ curl -sI https://huat-fsac.eu.org/ | grep -i content-security-policy
 
 - [项目进度看板](/docs-center/运营与协作/项目进度看板/)
 - [CI/CD 流程](../.github/workflows/ci-cd.yml)
-- [自动化工作流](../.github/workflows/project-automation.yml)

@@ -26,8 +26,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
 
-      - name: Setup Node & pnpm
-        uses: ./.github/actions/setup
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.0.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Run supply-chain watch (non-blocking)
         run: node scripts/quality/supply-chain-watch.mjs
