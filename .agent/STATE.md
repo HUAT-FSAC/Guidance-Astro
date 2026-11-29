@@ -1,12 +1,12 @@
 # STATE
 
-- 更新时间：2026-11-28T23:58:00+08:00（Execution 2026-11-28 收尾）
-- 当前任务：无（今日队列已清空：`ready=0`、`in-progress=0`；本轮恢复并交付 `#321` → 领取并交付 `#323` → 领取并交付 `#318`，三单均已转 `status:review`）
-- 分支：`main`（本地 `chore(agent)` 交接提交领先 `origin/main` 2 commits，因当前代理出口访问 `github.com` Git HTTP 端点返回 403 待下一轮推送；三项任务分支已在此前全部推送远端：`fix/ci/lighthouse-credential-isolation`@`0e4b252` / PR #322、`agent/issue-323-deployment-preview`@`6551cea` / PR #324、`agent/issue-318-reading-progress`@`a18c485` / PR #325）
-- 未完成工作：无进行中代码实现；PR #322、#324、#325（以及既有 #315、#316、#317、#319、#320）完整 SHA 的远端 CI 均已全绿，等待 `wsyhuat` 独立审查（`REVIEW_REQUIRED`），#321 另待 Owner 仓库级凭据处置结论登记
-- 最近提交：`a18c485` @ `agent/issue-318-reading-progress`（`fix(docs): restore reading progress across client navigation`）、`6551cea` @ `agent/issue-323-deployment-preview`（`docs(deploy): clarify local branch preview guidance`）、`0e4b252` @ `fix/ci/lighthouse-credential-isolation`（`style(ci): format lighthouse credential check`）
-- 今日日报：已写（`.agent/DIARY/2026-11-28.md`，含 11 月 27 日 `#321` 历史执行补记）
-- 已知环境限制：① Windows 本机运行 `pnpm build` 时，`astro build` 主构建正常完成，但后置 `node scripts/search/build-index.ts` 因 `spawn('...\\node_modules\\.bin\\wrangler')` 在 Windows Node 22 下缺 `.cmd`/shell 报 `ENOENT`（远端 Linux CI 的 `Build` job 全量通过）；② 仓库分支保护要求 1 个独立 approving review（`REVIEW_REQUIRED`），各 PR 已请求 `wsyhuat` 审查。
+- 更新时间：2026-11-30T00:08:00+08:00（Execution 2026-11-29 批量收尾）
+- 当前任务：无（本轮完成 8 项独立任务并全部转 `status:review`：`#304` / `#301` / `#327` / `#328` / `#329` / `#330` / `#332` / `#331`，当前 `ready=0`、`in-progress=0`）
+- 分支：`main`（已同步上一棒遗留的 `chore(agent)` 至 `origin/main`；本轮 8 条独立任务分支均已推送并开 PR #333–#340，远端完整 SHA `CI/CD Pipeline` 与 `Secret Scan` 全部 `success`）
+- 未完成工作：无进行中代码实现；本轮 8 张新 PR（#333–#340）及既有待审 PR（#315–#317、#319–#320、#322、#324–#326）均等待独立审查（`REVIEW_REQUIRED`）与 Planner 验收
+- 最近提交：`7cb1d23` @ `fix/frontend/keyboard-nav-modifiers-locale`（PR #340）、`48f442c` @ `fix/security/search-escaping-keyboard`（PR #339）、`c18a0bb` @ `fix/i18n/en-homepage-detection`（PR #338）、`1ea54aa` @ `fix/frontend/theme-toggle-navigation-sync`（PR #337）、`3b2899a` @ `fix/frontend/error-boundary-lifecycle-csp`（PR #336）、`6465942` @ `fix/search/build-index-windows-spawn`（PR #335）、`33368c3` @ `agent/issue-301-deploy-isolation`（PR #334）、`9ae4423` @ `agent/issue-304-sw-cache-freshness`（PR #333）
+- 今日日报：已写（`.agent/DIARY/2026-11-29.md`）
+- 已知环境限制：① 本机端口 `8787`/`8788` 当前被外部 `uvicorn`（PID 4788）占用，本地跑 SSR E2E 需显式指定空闲端口（如 `8791`/`8792`）；② Windows 本机 `pnpm build` 原 `scripts/search/build-index.ts` 启动 `.bin/wrangler` 失败、8788 端口冲突及 `rename EPERM` 已在 PR #335（`#327`）端到端修复并通过实测（待合并进 `main`）；③ 主工作树留有 22:21 外部产生的 3 个未暂存损坏文件（`docs/DEPLOYMENT.md`、`ReadingProgress.astro`、`reading-progress.ts`），未动用或丢弃，请人类确认后清理；④ 仓库分支保护要求 1 个独立 approving review（`REVIEW_REQUIRED`），各 PR 已请求 `wsyhuat` 审查。
 
 ## Planner 第105轮接力补记（2026-10-23；仅追加，不覆盖上方Executor现场）
 
