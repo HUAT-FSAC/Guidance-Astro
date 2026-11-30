@@ -1,6 +1,8 @@
 # 协作通知接入说明（飞书 / 企业微信）
 
-本仓库通过 `.github/workflows/notify-collaboration.yml` 对关键协作事件进行消息推送。
+> **当前状态（已下线）**：由于仓库长期未配置 `FEISHU_WEBHOOK_URL` / `WECOM_WEBHOOK_URL`，原 `.github/workflows/notify-collaboration.yml` 每日定时（每 6 小时）及每次 PR / CI 完成后仅输出无 Webhook 告警，已从默认 CI 移除以消除无效运行噪音。需要重新启用时，可从 git 历史恢复 `.github/workflows/notify-collaboration.yml` 并按以下步骤配置密钥。
+
+本说明保留原 `.github/workflows/notify-collaboration.yml` 对关键协作事件进行消息推送的配置参考。
 
 ## 1) 支持事件
 

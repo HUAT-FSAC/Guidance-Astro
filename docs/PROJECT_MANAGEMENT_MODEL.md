@@ -79,23 +79,15 @@ type:retro      # 复盘/改进
 
 ## 工作流自动化
 
-### 自动触发规则
+### 自动触发规则（现存自动化）
 
-1. **新 Issue 自动入盘**
-    - 触发: Issue 被创建
-    - 动作: 自动添加到 Projects，状态设为 Backlog
+> 旧的 Projects 自动化（新 Issue 自动入盘 / PR 关联自动更新 / PR 合并自动关闭 / 里程碑到期提醒）由 `project-automation.yml` 实现，已随 #326 移除；下表只描述当前真实存在的行为。
 
-2. **PR 关联自动更新**
-    - 触发: PR 描述包含 `Closes #xxx`
-    - 动作: 关联 Issue 状态自动改为 Review
-
-3. **PR 合并自动关闭**
-    - 触发: PR 被合并
-    - 动作: 关联 Issue 自动关闭，状态改为 Done
-
-4. **里程碑到期提醒**
-    - 触发: 每天上午 9 点
-    - 动作: 检查 3 天内到期的里程碑，发送提醒
+1. **标签**：Issue / PR 自动打标（`labeler.yml`）
+2. **发版**：release-please 自动维护 Release PR 与 CHANGELOG（`release-please.yml`）
+3. **度量**：定期收集 GitHub 指标（`collect-metrics.yml`）
+4. **仓库卫生**：过期 Issue 提醒（`stale.yml`）、新贡献者欢迎（`welcome.yml`）
+5. **安全**：密钥扫描（`secret-scan.yml`）、供应链回看（`supply-chain-watch.yml`）
 
 ---
 
@@ -109,14 +101,14 @@ Backlog → Ready → In Progress → Review → Done
 
 ### 流转条件
 
-| 从状态      | 到状态      | 条件                     |
-| ----------- | ----------- | ------------------------ |
-| Backlog     | Ready       | 已分配 Owner，有明确 ETA |
-| Ready       | In Progress | 负责人开始工作           |
-| In Progress | Review      | 代码/文档已提交 PR       |
-| Review      | Done        | PR 已合并，验证通过      |
-| Any         | Blocked     | 遇到阻塞问题，需标注原因 |
-| Blocked     | In Progress | 阻塞已解决               |
+| 从状态      | 到状态      | 条件                               |
+| ----------- | ----------- | ---------------------------------- |
+| Backlog     | Ready       | 已分配 Owner，有明确 ETA           |
+| Ready       | In Progress | 负责人开始工作                     |
+| In Progress | Review      | 改动完成，待验证/审查（直推或 PR） |
+| Review      | Done        | 验证通过并落地 `main`              |
+| Any         | Blocked     | 遇到阻塞问题，需标注原因           |
+| Blocked     | In Progress | 阻塞已解决                         |
 
 ---
 
@@ -152,6 +144,8 @@ Backlog → Ready → In Progress → Review → Done
 
 ### 创建新任务
 
+> 仅需持续跟踪的任务才建 Issue；常规改动直接在 `main` 落地（见 `AGENTS.md` §1）。
+
 1. 点击 "New Issue"
 2. 选择 "任务卡" 模板
 3. 填写必填字段:
@@ -161,7 +155,9 @@ Backlog → Ready → In Progress → Review → Done
     - ETA: 预计完成日期
 4. 提交后自动进入 Projects Backlog
 
-### 创建 PR
+### 创建 PR（例外场景）
+
+> 仅重大架构变更 / 安全关键 / 破坏性变更 / 复杂迁移 / 并行冲突 / 需独立审查时创建（见 `docs/WORKFLOW.md` §5）。
 
 1. 分支命名: `type/area/description`
     - 例: `feat/backend/auth-login`
@@ -224,4 +220,3 @@ curl -sI https://huat-fsac.eu.org/ | grep -i content-security-policy
 
 - [项目进度看板](/docs-center/运营与协作/项目进度看板/)
 - [CI/CD 流程](../.github/workflows/ci-cd.yml)
-- [自动化工作流](../.github/workflows/project-automation.yml)

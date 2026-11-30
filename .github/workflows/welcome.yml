@@ -12,6 +12,7 @@ on:
 jobs:
   welcome:
     name: Say hi
+    if: github.actor != 'dependabot[bot]' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       issues: write
