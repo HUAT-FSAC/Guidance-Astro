@@ -165,9 +165,9 @@ For Pages-managed fallback: Pages → `huat-fsac` → Deployments → Retry / Ro
 
 ## Related Documentation
 
-- `docs/PROJECT_MANAGEMENT_MODEL.md:189` — release & deploy flow
+- `docs/PROJECT_MANAGEMENT_MODEL.md`「发布与部署流程」 — release & deploy flow
 - `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md` — step-by-step cutover (Tasks 1–6)
-- `docs/WORKFLOW.md:50` — stage 5 DoD (`curl -sI … nonce-`)
+- `docs/WORKFLOW.md` §3 阶段5 — stage 5 DoD (`curl -sI … nonce-`)
 - [Cloudflare Workers Docs](https://developers.cloudflare.com/workers/)
 - [Astro Cloudflare Adapter](https://docs.astro.build/en/guides/deploy/cloudflare/)
 - [Wrangler Deploy](https://developers.cloudflare.com/workers/wrangler/commands/#deploy)
