@@ -28,10 +28,14 @@ jobs:
     name: Check CI duration budget
     runs-on: ubuntu-latest
     permissions:
+      contents: read
+      actions: read
       issues: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check duration budget
         id: budget
@@ -44,7 +48,7 @@ jobs:
 
       - name: Open duration-budget issue
         if: steps.budget.outputs.exceeded == 'true'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           ISSUE_TITLE: ${{ steps.budget.outputs.issue-title }}
           ISSUE_BODY: ${{ steps.budget.outputs.issue-body }}
