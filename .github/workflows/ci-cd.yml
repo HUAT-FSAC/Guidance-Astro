@@ -228,8 +228,11 @@ jobs:
                   name: dist
                   path: dist
 
+            - name: Check Lighthouse credential isolation
+              run: node scripts/quality/check-lhci-credentials.mjs
+
             # LHCI 分档：PR 跑首页 1 URL x 3 次（~60s），main/push 跑全量 4 URL x 3 次（~150s）；
-            # upload.target=filesystem，无需 LHCI_GITHUB_APP_TOKEN。
+            # upload.target=filesystem，无需 GitHub App 凭据。
             - name: Run Lighthouse CI (PR fast lane)
               if: github.event_name == 'pull_request'
               run: |
