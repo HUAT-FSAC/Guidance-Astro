@@ -4,7 +4,7 @@
 > 已经完成了什么、当前在做什么、接下来会做什么。
 >
 > 任务来源:`docs/TODOLIST.md`(本仓库 P0-P4 任务表)与 GitHub Issues。
-> 实时状态以 `docs/WORKFLOW.md §4 任务看板` 为准(SSOT)。
+> 实时状态以 **GitHub Issues** 与 `.agent/PLAN.md` 为准(SSOT);T-001..T-038 历史看板已归档至 `docs/reports/archive/WORKFLOW-board-T001-T038.md`。
 
 ---
 
@@ -32,17 +32,17 @@
 
 ## 2. 当前在做 / 已规划
 
-> 单一事实来源为 `docs/WORKFLOW.md §4`,此处为 2026-10 刷新（季度评审机械修正，#210）:
+> 原始记录为已归档的 T-001..T-038 看板(`docs/reports/archive/WORKFLOW-board-T001-T038.md`),此处为 2026-10 刷新（季度评审机械修正，#210）:
 
-| 看板编号      | 状态           | 说明                                                                                                                                                                                                                                                       |
-| ------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| T-021         | 已完成         | 路线 C 稳态（不动组织规则）：GITHUB_TOKEN 可推分支/更新已有 Release PR/打 tag/发 Release，唯独新建 PR 被 403 → 维护者 `gh pr create` 补建 runbook 见 WORKFLOW §4；v1.0.0/v1.0.1/v1.0.2 连续三次发布验证、失败 issue 全关，A1(PAT)/A2(App) 留作可选自动优化 |
-| T-023 / T-027 | 已完成         | dependabot 积压清零(22→0):actions 9 项 major + astro 7.3.2 + cloudflare 14.3.1 + wrangler 4.131.1 + typescript 6 + eslint 10 + jsdom 30 + lint-staged 17                                                                                                   |
-| T-025         | 已完成         | home 组件 UI 中文抽取到 `src/content/i18n/{zh,en}.json`,英文页中文泄漏修复                                                                                                                                                                                 |
-| T-026         | 已完成         | Starlight 0.41.11（0.42 经实测 satteri WASI 破坏 workerd 暂缓）；Astro 8 保持预研；覆盖率 70→80 突破（Statements 94.8%/Branches 86.2%/Functions 94.9%/Lines 95.7%），阈值提升至 80；路由级 bundle 预算门禁就绪                                             |
-| T-028         | 已完成         | i18n 清尾:数据层(seasons/sponsors)双语、站点全局 meta 修复、死代码清理、overrides 切换器无障碍                                                                                                                                                             |
-| T-024         | 已起草(待回填) | 2026 赛季内容(招新/新车),需车队提供赛季信息(素材待回填,见 §3.1)                                                                                                                                                                                            |
-| T-029 / T-030 | 已起草(待回填) | 方向性工作拆卡：T-029 实验室介绍结构化、T-030 Showcase Lab 扩展 demo(素材待回填,见 §3.1)                                                                                                                                                                   |
+| 看板编号      | 状态           | 说明                                                                                                                                                                                                                                                                              |
+| ------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T-021         | 已完成         | 路线 C 稳态（不动组织规则）：GITHUB_TOKEN 可推分支/更新已有 Release PR/打 tag/发 Release，唯独新建 PR 被 403 → 维护者 `gh pr create` 补建 runbook 见归档看板（`docs/reports/archive/`）；v1.0.0/v1.0.1/v1.0.2 连续三次发布验证、失败 issue 全关，A1(PAT)/A2(App) 留作可选自动优化 |
+| T-023 / T-027 | 已完成         | dependabot 积压清零(22→0):actions 9 项 major + astro 7.3.2 + cloudflare 14.3.1 + wrangler 4.131.1 + typescript 6 + eslint 10 + jsdom 30 + lint-staged 17                                                                                                                          |
+| T-025         | 已完成         | home 组件 UI 中文抽取到 `src/content/i18n/{zh,en}.json`,英文页中文泄漏修复                                                                                                                                                                                                        |
+| T-026         | 已完成         | Starlight 0.41.11（0.42 经实测 satteri WASI 破坏 workerd 暂缓）；Astro 8 保持预研；覆盖率 70→80 突破（Statements 94.8%/Branches 86.2%/Functions 94.9%/Lines 95.7%），阈值提升至 80；路由级 bundle 预算门禁就绪                                                                    |
+| T-028         | 已完成         | i18n 清尾:数据层(seasons/sponsors)双语、站点全局 meta 修复、死代码清理、overrides 切换器无障碍                                                                                                                                                                                    |
+| T-024         | 已起草(待回填) | 2026 赛季内容(招新/新车),需车队提供赛季信息(素材待回填,见 §3.1)                                                                                                                                                                                                                   |
+| T-029 / T-030 | 已起草(待回填) | 方向性工作拆卡：T-029 实验室介绍结构化、T-030 Showcase Lab 扩展 demo(素材待回填,见 §3.1)                                                                                                                                                                                          |
 
 - 动态 og:image 仍按 [ADR-002](./adr/002-og-image-deferral.md) 延期,触发条件未变。
 
@@ -109,7 +109,7 @@
 ## 5. 怎么参与
 
 - **提建议**:开 [Discussion](https://github.com/HUAT-FSAC/Guidance-Astro/discussions) → Ideas
-- **接任务**:看 [`docs/WORKFLOW.md §4`](./WORKFLOW.md) 待办行,自荐或评论
+- **接任务**:看 [GitHub Issues](https://github.com/HUAT-FSAC/Guidance-Astro/issues) 待分诊 / ready 项,自荐或评论
 - **修 bug / 提 PR**:见 [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md)
 - **聊架构**:在 Discussion 引用 [本目录 ADR](./adr/) 编号
 
