@@ -23,6 +23,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: duration-budget
+  cancel-in-progress: true
+
 jobs:
   duration-budget:
     name: Check CI duration budget

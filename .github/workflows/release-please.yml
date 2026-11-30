@@ -23,8 +23,16 @@ name: Release Please
 on:
   push:
     branches: [main]
+    # 纯协作记录与自动 wiki 目录提交不触发发版（下次代码提交时仍会按全历史汇总自上次 tag 以来的变更）
+    paths-ignore:
+      - '.agent/**'
+      - 'openwiki/**'
   # 手动验证通道(修 Issue#43~52 后用,无需空提交触发)
   workflow_dispatch:
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 permissions:
   contents: write
