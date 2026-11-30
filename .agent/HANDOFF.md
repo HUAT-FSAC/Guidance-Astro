@@ -2,59 +2,55 @@
 
 ## 本轮概要
 
-Execution 第118轮（2026-11-17）。**今日队列为空、无现场可恢复**：GitHub Issue 为权威，逐个核对开放项后确认 `ready=0`、`in-progress=0`；`TASKS.md` 的「今日队列（2026-11-04 规划）」三单已在第117轮全部转为 `blocked` / `in-review`，此后 Planner 未再规划。按工作流 2.1.3 安静收尾：不领取任务、不改任何 Issue 状态 / 标签 / 评论、零代码变更、零部署。本轮产出为只读现场复核证据 + 交接文档回写（STATE / HANDOFF / §7.4 / 日报）。
+2026-11-29 Execution 批量会话。开局同步推送上一棒遗留的 `chore(agent)` 提交（`2459ee5` / `b722893`）至 `origin/main` 并完成入站 `wsyhuat/main` 巡检（零新提交）。因 Planner `ready` 队列为空，按协作契约优先选取 2 项依赖满足且无冲突的高价值积压单（`#304` M5、`#301` P1），并经主动代码审查定位 6 项真实安全/正确性/跨平台构建缺陷建单（`#327`–`#332`），在隔离 `git worktree` 中串行交付全部 8 项独立 PR（#333–#340），8 张 PR 远端完整 `CI/CD Pipeline` 与 `Secret Scan` 全部 `success`，均已留执行报告、请求 `wsyhuat` 审查并转 `status:review`（未自行验收、合并、部署或关单）。
 
-## 已完成
+## 已完成（全部转 `status:review`）
 
-- **现场核查**：`git fetch --all --prune` 成功、`HEAD=origin/main=b04c3e6f413e02f2c4804ea78a06c7da2d11df0f`（无新提交）；真实 Issue 巡检确认无合法 ready（D-013 映射：`status:backlog` + 正文首行「队列状态：ready」）—— #295 / #292 / #296 虽保留首行 ready 字样，但标签分别为 `blocked` / `status:review` / `status:review`，以标签为准；#297（`auto-discovered`，第116轮明确规定须先经 Planner 分诊）、#299（bot 时长告警）均未分诊。
-- **只读复核（关键新事实）**：audit 门禁由第117轮的 2 条通告变为 **3 条**（新增 astro `GHSA-r3h5-4585-7x3w`，patched ≥7.4.7）；npm registry 实测上游修复版已全部发布（glob 14.0.6 / rimraf 6.1.4、minimatch 11.0.9 / @eslint/config-array 0.23.6 / eslint 10.15.0、astro 7.4.7 即 PR300）⇒ 按 D-021「有补丁即升级、不豁免」，#297 正文建议的带期豁免路径已不再必要，且其证据已过期。
-- **交接回写**：STATE 顶部快照刷新（历史追加节原样保留）、本文件整体重写、`docs/WORKFLOW.md:§7.4` 追加 `executor-round-118` 行、新建 `.agent/DIARY/2026-11-17.md`。
-- **收尾提交**：`6162dbf` @ main（`chore(agent)`，仅 `.agent/` 与 §7.4 文档）已 push；此后按追加式补记把推送与 CI 复核结果写入日报与 STATE / HANDOFF。
+1. **#304**（P2 · M5 · SW 与 HTTP 缓存重验证）：`agent/issue-304-sw-cache-freshness` @ `9ae44231a4c06c62b386d5f9a4e49b95139bb0b0` · [PR #333](https://github.com/HUAT-FSAC/Guidance-Astro/pull/333) · [CI `46279548928`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46279548928) `success` · 454 单测 + 真实 Chromium SW E2E 1/1 + 与 PR #315/#320 零冲突
+2. **#301**（P1 · 隔离本地预览、测试 Worker 与生产发布）：`agent/issue-301-deploy-isolation` @ `33368c321109f05a972c946e0857a42293d5d523` · [PR #334](https://github.com/HUAT-FSAC/Guidance-Astro/pull/334) · [CI `46280049717`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46280049717) `success` · 452 单测 + CLI fail-closed 实测 + 无凭据本地 SSR 冒烟 5/5 + 与 PR #324 零冲突
+3. **#327**（P1 · 自主发现 · 修复 Windows 搜索索引 Wrangler 启动/端口冲突/EPERM）：`fix/search/build-index-windows-spawn` @ `6465942389972d035502f2d5e0af51b86442f8d2` · [PR #335](https://github.com/HUAT-FSAC/Guidance-Astro/pull/335) · [CI `46280621106`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46280621106) `success` · 451 单测 + Windows 本机完整 `pnpm build`（143 篇真实索引）端到端通过
+4. **#328**（P1 · 自主发现 · 修复全局 ErrorBoundary 首屏自注销与 CSP 内联 onclick）：`fix/frontend/error-boundary-lifecycle-csp` @ `3b2899a1946bfb1b2b6d6be038c95c2c9b7195b7` · [PR #336](https://github.com/HUAT-FSAC/Guidance-Astro/pull/336) · [CI `46280881051`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46280881051) `success` · 449 单测 + 构建预算全绿
+5. **#329**（P2 · 自主发现 · 修复 ThemeToggle 跨导航重复监听与主题存储不同步）：`fix/frontend/theme-toggle-navigation-sync` @ `1ea54aa0bdddf2470504c67917f84a3e8d1f1c66` · [PR #337](https://github.com/HUAT-FSAC/Guidance-Astro/pull/337) · [CI `46281108263`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46281108263) `success` · 448 单测 + 构建预算全绿
+6. **#330**（P2 · 自主发现 · 修复英文首页 `/en/` 未识别为首页导致 FAB 重叠与组件泄漏）：`fix/i18n/en-homepage-detection` @ `c18a0bb66037cd9b62e01e4bd4ccfbec6c2570f1` · [PR #338](https://github.com/HUAT-FSAC/Guidance-Astro/pull/338) · [CI `46281353882`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46281353882) `success` · 461 单测 + Chromium `component-conflict.spec.ts` 3/3 + `/en/` 首屏 JS 降 5.54 KB
+7. **#332**（P1 · 自主发现 · 修复搜索历史/建议 HTML 引号转义缺口与空列表键盘事件）：`fix/security/search-escaping-keyboard` @ `48f442c0190f387735912507ac2beaf8b92e8e47` · [PR #339](https://github.com/HUAT-FSAC/Guidance-Astro/pull/339) · [CI `46281624089`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46281624089) `success` · 449 单测 + 构建预算全绿
+8. **#331**（P2 · 自主发现 · 修复首页 KeyboardNav 劫持浏览器组合键与语言切换路径冻结）：`fix/frontend/keyboard-nav-modifiers-locale` @ `7cb1d23e5cc00370a3040264307944a66a49d777` · [PR #340](https://github.com/HUAT-FSAC/Guidance-Astro/pull/340) · [CI `46281960122`](https://github.com/HUAT-FSAC/Guidance-Astro/actions/runs/46281960122) `success` · 447 单测 + 构建预算全绿
 
 ## 未完成 / 进行中（下一棒最优先看这里）
 
-- **无任务执行、无中断实现现场**；不需要从某个文件 / 函数继续写代码。
-- **队列不足**：需要 Planner 补今日队列并整体重写 `TASKS.md`（该文件仍停留在 2026-11-04 第116轮：「全部开放 Issue（6 项）」与当前 8 个开放非 PR Issue + 5 张开放 PR 不符；按 1.6 由 Planner 整体重写，Executor 未改）。
-- **#297 待分诊**：3 条通告 + 上游补丁齐备，main `CI/CD Pipeline` `42245424825` = failure、5 张开放 PR 全 `BLOCKED`（PR300 仅 `Audit Dependencies` fail，Build / E2E / LHCI / Lint / Budget 全 pass）。#295 发版继续 blocked；#292 / #296 仍待 Planner 验收；#299 未分诊。
-- **外来 4 个未提交改动**（来源不明，按 2.1.4 绕开）：`.nvmrc` 22.23.2→24.22.3、`mise.toml` node 22→24、`.github/workflows/collect-metrics.yml` 与 `openwiki-update.yml` 的 `node-version` 22→24。mtime 均为 2026-11-17 13:24–13:25Z，无对应 Issue / 日报 / 分支 / 提交 / reflog 记录（reflog 最后一条为 11-06 `b04c3e6`）。**下一棒须先确认归属，勿提交、勿 stash、勿 checkout、勿 reset**；正是这 4 个文件使 `git pull --rebase` 返回 128（HEAD 与 origin/main 相同，故本轮无需同步）。
+- **当前 `ready=0`、`in-progress=0`**：无半成品代码现场，临时工作树 `.tmp/wt-304` 已清理。
+- **待独立审查与 Planner 验收**：
+    - 本轮交付 8 单：PR #333（`#304`）、PR #334（`#301`）、PR #335（`#327`）、PR #336（`#328`）、PR #337（`#329`）、PR #338（`#330`）、PR #339（`#332`）、PR #340（`#331`）均已通过完整 SHA CI 并处于 `status:review`。
+    - 既有待审：PR #322（`#321`）、PR #324（`#323`）、PR #325（`#318`）、PR #326（CI 治理）、PR #315（`#305`）、PR #316（`#312`）、PR #317（`#313`）、PR #319（`#306`）、PR #320（`#303`）。
 
 ## 验证情况
 
-- `git fetch --all --prune` → 退出码 0 · 新增 dependabot 分支 2 个，main 无新提交
-- `git rev-parse HEAD origin/main` → 退出码 0 · 两者均 `b04c3e6f413e02f2c4804ea78a06c7da2d11df0f`
-- `git pull --rebase` → 退出码 128 · `error: cannot pull with rebase: You have unstaged changes.`（外来 WIP，未处理）
-- `gh api repos/HUAT-FSAC/Guidance-Astro/issues?state=open&per_page=100` → 退出码 0 · 开放非 PR Issue 8 个，`status:backlog` 命中 0，ready=0
-- `node scripts/quality/audit-gate.mjs` → 退出码 1 · `❌ 3 advisory not covered by the allowlist`：glob `GHSA-3g3m-2fjr-6pw4`、minimatch `GHSA-g3hv-75wg-m249`、astro `GHSA-r3h5-4585-7x3w`（patched ≥7.4.7）；`.config/audit-allowlist.json` 仍 `entries: []`
-- `curl -s https://registry.npmjs.org/<pkg>/latest`（5 个包）→ 退出码 0 · glob 14.0.6（engines `18||20||>=22`）、minimatch 11.0.9、@eslint/config-array 0.23.6（deps `minimatch ^11.0.5`）、rimraf 6.1.4（deps `glob ^14.0.3`）、eslint 10.15.0（engines `^20.19||^22.13||>=24`；当前 `.nvmrc` 22.23.2 满足）
-- `gh pr checks 300` → 退出码 1 · 仅 `Audit Dependencies` fail，其余 Build / Quality E2E(1/2,2/2) / LHCI / Budget / Lint and Format 全 pass
-- `gh api .../actions/runs?head_sha=<完整SHA>` → 退出码 0 · main `CI/CD Pipeline` `42245424825` = failure（10-30 起既有 audit 红，非本轮引入）
-- `curl -s -D .tmp/exec118-headers.txt -o .tmp/exec118-body.html https://huat-fsac.eu.org/` → 退出码 0 · **同一请求** CSP `'nonce-xevWu1bMWsh8Xk10By5BLg'` 与 HTML 27 个 `script nonce` 完全一致、`cache-control: private, no-cache, must-revalidate`
-- `git diff --stat main wsyhuat/main -- <路径>` → 退出码 0 · `.nvmrc` / `mise.toml` 差异为空；两个 workflow 差异为 fork 侧旧 action 版本（对落后，不引入）；`src/utils/toast.ts` 仅 fork 侧存在；inbound `f98be0d` / `d89b87e` 为已知 squash 吸收误报
-- `pnpm exec prettier --check docs/WORKFLOW.md .agent/STATE.md .agent/HANDOFF.md` → 退出码 0（写入前基线）；`pnpm format:check` → 退出码 0；`git diff --check` → 退出码 0
-- `git push origin HEAD` → 退出码 0 · `b04c3e6`→`6162dbf`，GitHub 回显 admin bypass（PR 要求与 `quality-gate` 检查被绕过）
-- `gh api .../actions/runs/44104863406/jobs` → 退出码 0 · run `44104863406` = `completed/failure`，12 job 中仅 `Audit Dependencies` failure；Lint / Tests / Type Check / Build / Preview Build / E2E(1/2,2/2) / LHCI / Budget / Quality Gate 全 success；`Secret Scan` 与 `Release Please` 同 SHA success
-- `gh run view 44104863406 --log` → 退出码 0 · 失败日志 `❌ 3 advisory not covered by the allowlist`（glob / minimatch / astro），与本地门禁一致
-- **本地未执行**：全量单测 / E2E / lint / typecheck / build / bundle / theme / routes / 部署 —— 本轮零代码变更、无就绪任务；**远端 CI 已对本提交实跑**上述门禁且除 audit 外全通过，不把远端结果冒充本地实跑。生产 nonce 为现状核验，**不是**部署验收（本轮只有文档变更，不触发 AGENTS.md 的部署义务）。
+- `git push origin main` → 同步 `d05ca0c..b722893` 成功。
+- `git fetch --all --prune` & `git diff --stat main wsyhuat/main -- <7 paths>` → 输出空，无新入站提交。
+- 8 项任务各自在独立分支通过全套本地静态检查、单测、Astro 构建、包/路由/主题预算、`quality:audit`（零豁免）及对应专项 E2E / 完整 Windows `pnpm build`，全部 8 张 PR 远端完整 SHA `CI/CD Pipeline` 与 `Secret Scan (gitleaks)` 均 `completed / success`。
+- 未执行生产部署、PR 合并或关单（遵循协作契约与 D-006）。
 
 ## 风险与注意事项
 
-1. **#297 证据过期、处置路线应改变**：正文与第117轮报告均写「2 条通告、建议带期豁免」，但现为 3 条且上游补丁已发布；按 D-021 应走「有补丁即升级、不豁免」。分诊时请优先核查 astro 7.4.7（PR300，minor）、rimraf 6.1.4（patch）、eslint 10.15.0（minor）的兼容性与 Node engines，勿盲合 PR300 或沿用旧豁免建议；D-015 只约束 majors 组。
-2. **5 张开放 PR 全 BLOCKED、主干 CI 红**：#295 发版、`PR293` 常态 metrics、`PR300` astro 安全修复、`PR298` / `PR186` majors 均被同一 audit 门禁拦住。主干在本轮之前（`b04c3e6`，run `42245424825`）已 failure，本轮文档提交 `6162dbf`（run `44104863406`）复现同一失败且其余 job 全绿 ⇒ revert 不会让主干变绿、修它需依赖变更（属未分诊的 ready 缺口），故本轮不回滚、不改门禁。
-3. **外来 WIP 归属未知**：Node 24 改动可能与依赖升级意图相关，但没有任何任务载体佐证；它同时让 `git pull --rebase` 报错。未经确认不得纳入任何提交或发版。
-4. **生产站点健康但本轮未部署**：`docs/WORKFLOW.md` 与 `.agent/` 变更不影响线上 SSR 产物；不执行 `pnpm deploy:worker`，不把 curl 现状核验冒充部署验收。
-5. `.agent/LOCK` 不存在（无需提示删除）；`.agent/PLAN.md` / `DECISIONS.md` 只读未动。
+1. **主工作树存在 3 个外来未暂存异常改动**：`docs/DEPLOYMENT.md`、`src/components/docs/ReadingProgress.astro`、`src/utils/reading-progress.ts`（修改时间为 2026-11-29 22:21，内容呈重复拼接/语法损坏态，疑似 PR #324/#325 外部合并残留）。本轮未触碰或丢弃，提交记录仅暂存 `.agent/**` 与 `docs/WORKFLOW.md`；请人类确认后清理。
+2. **本机端口 `8787` / `8788` 被外部 `uvicorn`（PID 4788）占用**：本地跑 Playwright SSR E2E 时需指定空闲端口（如 `PLAYWRIGHT_BASE_URL=http://127.0.0.1:8791`）避免 `reuseExistingServer` 误连 `uvicorn`；`scripts/search/build-index.ts` 已在 PR #335 改为动态申请空闲端口。
+3. **文件互斥**：本轮 8 张 PR 之间及与既有 9 张待审 PR（#315–#326）均无文件冲突面。
 
 ## 给下一棒的第一步建议
 
-1. Planner：先从真实 Issue 整体重写 `TASKS.md`，补今日队列；验收 #292 / #296。
-2. Planner：优先分诊 #297 —— 以本轮 3 条通告 + 上游修复版证据产出升级型 `ready` 单（含 AC 与门禁验证要求），再排 #299 与 #295 解阻。
-3. Executor（待 ready 出现后）：从 `node scripts/quality/audit-gate.mjs` 复现开始，按 ENV 跑全量门禁；开工前先确认那 4 个外来 WIP 文件的归属，仍不得领取未标 `ready` 的任务。
+1. Planner / Reviewer：按优先级验收并合入已通过完整 CI 的 P1 与 M5 待审 PR（`#301`/#334、`#304`/#333、`#327`/#335、`#328`/#336、`#332`/#339、`#321`/#322、`#323`/#324、`#306`/#319、`#303`/#320、`#305`/#315）。
+2. Planner：合入 `#306` 后解锁 `#302` → `#307`，并排期剩余 `backlog` 项（`#308`、`#309`、`#310`、`#311`）。
 
 ## 今日日报
 
-- 已写入 `.agent/DIARY/2026-11-17.md`
+- 已写入 `.agent/DIARY/2026-11-29.md`
 
 ## 给 Planner 的信号
 
-- **需要 Planner 介入**：`ready=0` 队列不足；#297 证据过期且已具备修复条件；#292 / #296 待验收；#299 未分诊；`TASKS.md` 镜像过期；4 个外来 WIP 待归属。
-- 本轮安静收尾：无任务执行、无 Issue 写操作、零代码变更、零部署；生产单请求 CSP nonce 头体一致。无需用户决策（D-021 已有升级路线，优先级与入队由 Planner 定）。
+- **需要 Planner / 独立 Reviewer 介入**：本轮批量交付 8 单（`#304`、`#301`、`#327`–`#332`）已全部通过完整远端 CI 并转 `status:review`，请验收并安排下一轮队列。
+
+## 规范重构交接（2026-12-01，docs 契约整理；仅追加）
+
+- 本会话执行「AGENTS.md 工程规范优化与重构」（用户直接下达）并直推 `main`：`AGENTS.md` 重写为工程契约（主干开发 / 分档验证 / 部署协议 / 自主性边界）；`docs/WORKFLOW.md` §1/§3/§5/§7/§8–§10 对齐主干开发，§4 冻结看板与 §7.4 的 2026-08~11 上旬日志**原样归档**至 `docs/reports/archive/`（503 行 → ~240 行）；`docs/VERSION_CONTROL_POLICY.md` 重写为分支保护实况；`PROJECT_MANAGEMENT_MODEL` / `ROADMAP` / `ARCHITECTURE` / `CONTRIBUTING*` 的冲突规则与断链指针已同步修正。
+- 新契约默认：常规改动验证 + 自审后直推 `main`（不建分支 / PR / Issue），PR 仅限重大架构 / 安全 / 破坏性 / 迁移 / 并行冲突 / 需独立审查；Issue 仅用于需持续跟踪的事项；STATE / HANDOFF 改为会话收尾按需写。
+- ⚠️ 本机主工作树仍有未提交 WIP（`.nvmrc` / `mise.toml` / `.github/actions/setup/action.yml` / `collect-metrics.yml` / `openwiki-update.yml` 的 Node 22→26 相关改动，以及 `.agent/HANDOFF.md` 里 2026-11-22「架构治理给 Executor」追加段——该段未随历史提交进入 origin，仅存于本机工作区），本会话按纪律未动、未 stash、未丢弃，请人类定夺去留（其中 11-22 指令或已过期）。
+- 既有 8 张 PR（#333–#340 等）等待 `wsyhuat` 审查的处置（继续等审查 / 关单改为直推重放）超出本会话授权，留给 Planner 与人类裁定；本会话未动任何 Issue / PR。

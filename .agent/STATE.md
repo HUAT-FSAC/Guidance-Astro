@@ -1,12 +1,12 @@
 # STATE
 
-- 更新时间：2026-11-17T14:41:42Z（UTC；Execution 第118轮收尾补记）
-- 当前任务：无 —— GitHub Issue 权威巡检 ready=0 / in-progress=0 / review=2（#292、#296）/ blocked=3（#295、#101、#280）/ needs-info=1（#197）/ 未分诊=2（#297、#299）；按 2.1.3 安静收尾
-- 分支：main @ `6162dbf`（= origin/main，已 push；admin bypass）
-- 未完成工作：无任务执行、零代码变更；**外来 4 个未提交改动**（`.nvmrc`、`mise.toml`、`.github/workflows/collect-metrics.yml`、`.github/workflows/openwiki-update.yml`，Node 22→24，mtime 2026-11-17 13:24–13:25Z）来源不明，按 2.1.4 绕开：未提交、未 stash、未 checkout、未 reset
-- 最近提交：`6162dbf` @ main（`chore(agent)` 第118轮文档交接，已 push）；本轮无生产代码变更
-- 今日日报：已写（.agent/DIARY/2026-11-17.md，含推送后 CI 复核追加节）
-- 已知环境限制：① `node scripts/quality/audit-gate.mjs` exit 1，现为 **3 条**通告（新增 astro GHSA-r3h5-4585-7x3w）；main `CI/CD Pipeline` `42245424825` 与本轮 `44104863406` 均 failure（仅 `Audit Dependencies`，其余 job 全 success）、5 张开放 PR 全 BLOCKED（PR300 仅 `Audit Dependencies` fail）；② `git pull --rebase` exit 128（外来 WIP 未提交），HEAD 与 origin/main 相同故未阻塞同步；③ 本机 build 的 `[search-index]` 阶段 wrangler dev 绑定限制（历史已知，本轮未复跑）。
+- 更新时间：2026-11-30T00:08:00+08:00（Execution 2026-11-29 批量收尾）
+- 当前任务：无（本轮完成 8 项独立任务并全部转 `status:review`：`#304` / `#301` / `#327` / `#328` / `#329` / `#330` / `#332` / `#331`，当前 `ready=0`、`in-progress=0`）
+- 分支：`main`（已同步上一棒遗留的 `chore(agent)` 至 `origin/main`；本轮 8 条独立任务分支均已推送并开 PR #333–#340，远端完整 SHA `CI/CD Pipeline` 与 `Secret Scan` 全部 `success`）
+- 未完成工作：无进行中代码实现；本轮 8 张新 PR（#333–#340）及既有待审 PR（#315–#317、#319–#320、#322、#324–#326）均等待独立审查（`REVIEW_REQUIRED`）与 Planner 验收
+- 最近提交：`7cb1d23` @ `fix/frontend/keyboard-nav-modifiers-locale`（PR #340）、`48f442c` @ `fix/security/search-escaping-keyboard`（PR #339）、`c18a0bb` @ `fix/i18n/en-homepage-detection`（PR #338）、`1ea54aa` @ `fix/frontend/theme-toggle-navigation-sync`（PR #337）、`3b2899a` @ `fix/frontend/error-boundary-lifecycle-csp`（PR #336）、`6465942` @ `fix/search/build-index-windows-spawn`（PR #335）、`33368c3` @ `agent/issue-301-deploy-isolation`（PR #334）、`9ae4423` @ `agent/issue-304-sw-cache-freshness`（PR #333）
+- 今日日报：已写（`.agent/DIARY/2026-11-29.md`）
+- 已知环境限制：① 本机端口 `8787`/`8788` 当前被外部 `uvicorn`（PID 4788）占用，本地跑 SSR E2E 需显式指定空闲端口（如 `8791`/`8792`）；② Windows 本机 `pnpm build` 原 `scripts/search/build-index.ts` 启动 `.bin/wrangler` 失败、8788 端口冲突及 `rename EPERM` 已在 PR #335（`#327`）端到端修复并通过实测（待合并进 `main`）；③ 主工作树留有 22:21 外部产生的 3 个未暂存损坏文件（`docs/DEPLOYMENT.md`、`ReadingProgress.astro`、`reading-progress.ts`），未动用或丢弃，请人类确认后清理；④ 仓库分支保护要求 1 个独立 approving review（`REVIEW_REQUIRED`），各 PR 已请求 `wsyhuat` 审查。
 
 ## Planner 第105轮接力补记（2026-10-23；仅追加，不覆盖上方Executor现场）
 
@@ -61,4 +61,9 @@
 - **M4 显式关闭**：REST milestone #3 成员 9（closed 9 / open 0），汇总与成员一致；按 D-020 由 Planner 显式关闭（`open=0 / closed=9`）。PR274 `1.4.0` minor 持合解除，发版由新建 #295 承接。
 - **今日 3 ready**：#295（P1 发版与四方一致性）→ #292（P2 SPA/CSP 内联脚本只读定位，已分诊）→ #296（P3 跨 attempt 采样口径只读报告）。开放 Issue 6：ready3、blocked2（#101/#280）、needs-info1（#197）；P0=0。PR293 常态 metrics 顺手项（+46/-46），PR186/209 majors 暂缓。
 - **开工前置**：下一棒先以追加式更正补记第115轮交接链 —— 在 `.agent/DIARY/2026-10-27.md` 末尾追加标注「补记于 2026-11-04，非当日写入」的新行、刷新本文件与 HANDOFF 顶部快照、在 `WORKFLOW §7.4` 表格末尾追加第115轮 execution 行；不编辑 / 重排历史行，不伪造当日验证。
-- 本轮独立核验：`git show 26f333a` / `54cdf01`（5 文件 +76/-10 与报告一致）、PR291 head `8ccb7fb` Pipeline `40495541570` success 且 MERGED、生产单请求 CSP 头 `nonce-evZykEnu6MaSff5vingMlQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]` 阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连 `/labs/` / `/en/join/` 也 404、仅 `/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
+- 本轮独立核验：`git show 26f333a` / `54cdf01`（5 文件 +76/-10 与报告一致）、PR291 head `8ccb7fb` Pipeline `40495541570` success 且 MERGED、生产单请求 CSP 头 `nonce-evZykEnu6MaSff5vingM
+
+## 规范重构会话补记（2026-12-01；仅追加，不覆盖上方现场）
+
+- 「AGENTS.md 工程规范优化与重构」已直推 `main`：流程默认改为主干开发（常规改动验证 + 自审后直推，不建分支 / PR / Issue），详见新 `AGENTS.md` §1 与 HANDOFF 2026-12-01 段。
+- 本机（Linux）主工作树未提交 WIP 仍在（Node 22→26 五件套 + HANDOFF「架构治理给 Executor（2026-11-22）」追加段），本会话未动；上方「3 个未暂存损坏文件」事项系另一机器现场，仍待人类确认。lQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]`阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连`/labs/`/`/en/join/`也 404、仅`/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
