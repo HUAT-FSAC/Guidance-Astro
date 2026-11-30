@@ -1,21 +1,18 @@
 name: Setup Node & pnpm
-description: Checkout + pnpm (from package.json packageManager) + Node (from .nvmrc, cache pnpm) + pnpm install --frozen-lockfile
+description: Setup pnpm (from package.json packageManager) + Node (from .nvmrc, cache pnpm) + pnpm install --frozen-lockfile (requires prior actions/checkout)
 
 runs:
-  using: composite
-  steps:
-    - name: Checkout code
-      uses: actions/checkout@v7.0.1
+    using: composite
+    steps:
+        - name: Setup pnpm
+          uses: pnpm/action-setup@v6.1.0
 
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v6.1.0
+        - name: Setup Node.js
+          uses: actions/setup-node@v7.0.0
+          with:
+              node-version-file: .nvmrc
+              cache: pnpm
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v7.0.0
-      with:
-        node-version-file: .nvmrc
-        cache: pnpm
-
-    - name: Install dependencies
-      shell: bash
-      run: pnpm install --frozen-lockfile
+        - name: Install dependencies
+          shell: bash
+          run: pnpm install --frozen-lockfile
