@@ -88,7 +88,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Check formatting
               run: pnpm format:check
@@ -124,7 +124,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Run tests
               run: pnpm test:coverage
@@ -152,7 +152,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Build project
               run: pnpm build
@@ -192,7 +192,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Download build artifacts
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -234,7 +234,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Download build artifacts
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
