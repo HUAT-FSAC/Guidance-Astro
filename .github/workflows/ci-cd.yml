@@ -11,6 +11,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 jobs:
     # 路径变更检测：仅改治理记录/非构建文档时跳过重型 build/test/E2E/LHCI，
     # 仍跑 format:check 与 quality-gate（保持分支保护 required check 始终回报绿灯）。
@@ -21,8 +24,9 @@ jobs:
             code_changed: ${{ steps.filter.outputs.code_changed }}
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
+                  persist-credentials: false
                   fetch-depth: 0
 
             - name: Classify changed files
@@ -79,7 +83,9 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
@@ -113,7 +119,9 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
@@ -139,7 +147,9 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
@@ -177,7 +187,9 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
@@ -217,7 +229,9 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
@@ -294,7 +308,7 @@ jobs:
             issues: write
         steps:
             - name: Open flaky-candidate issue
-              uses: actions/github-script@v9
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
               env:
                   E2E_RESULT: ${{ needs.quality-e2e.result }}
                   LHCI_RESULT: ${{ needs.quality-lhci.result }}
