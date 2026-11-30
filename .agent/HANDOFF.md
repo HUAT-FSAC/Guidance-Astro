@@ -47,3 +47,10 @@
 ## 给 Planner 的信号
 
 - **需要 Planner / 独立 Reviewer 介入**：本轮批量交付 8 单（`#304`、`#301`、`#327`–`#332`）已全部通过完整远端 CI 并转 `status:review`，请验收并安排下一轮队列。
+
+## 规范重构交接（2026-12-01，docs 契约整理；仅追加）
+
+- 本会话执行「AGENTS.md 工程规范优化与重构」（用户直接下达）并直推 `main`：`AGENTS.md` 重写为工程契约（主干开发 / 分档验证 / 部署协议 / 自主性边界）；`docs/WORKFLOW.md` §1/§3/§5/§7/§8–§10 对齐主干开发，§4 冻结看板与 §7.4 的 2026-08~11 上旬日志**原样归档**至 `docs/reports/archive/`（503 行 → ~240 行）；`docs/VERSION_CONTROL_POLICY.md` 重写为分支保护实况；`PROJECT_MANAGEMENT_MODEL` / `ROADMAP` / `ARCHITECTURE` / `CONTRIBUTING*` 的冲突规则与断链指针已同步修正。
+- 新契约默认：常规改动验证 + 自审后直推 `main`（不建分支 / PR / Issue），PR 仅限重大架构 / 安全 / 破坏性 / 迁移 / 并行冲突 / 需独立审查；Issue 仅用于需持续跟踪的事项；STATE / HANDOFF 改为会话收尾按需写。
+- ⚠️ 本机主工作树仍有未提交 WIP（`.nvmrc` / `mise.toml` / `.github/actions/setup/action.yml` / `collect-metrics.yml` / `openwiki-update.yml` 的 Node 22→26 相关改动，以及 `.agent/HANDOFF.md` 里 2026-11-22「架构治理给 Executor」追加段——该段未随历史提交进入 origin，仅存于本机工作区），本会话按纪律未动、未 stash、未丢弃，请人类定夺去留（其中 11-22 指令或已过期）。
+- 既有 8 张 PR（#333–#340 等）等待 `wsyhuat` 审查的处置（继续等审查 / 关单改为直推重放）超出本会话授权，留给 Planner 与人类裁定；本会话未动任何 Issue / PR。
