@@ -1,51 +1,51 @@
 {
-    "generatedAt": "2026-10-27T05:02:32.243Z",
+    "generatedAt": "2026-11-30T08:18:43.727Z",
     "repository": "HUAT-FSAC/Guidance-Astro",
     "windowDays": 30,
     "status": "ok",
     "metrics": {
-        "issueLeadTimeDays": 0.96,
-        "prCycleTimeDays": 0.67,
-        "issueCloseRatePercent": 98.86,
-        "prMergeRatePercent": 81.25,
-        "ciSuccessRatePercent": 58,
+        "issueLeadTimeDays": 12.79,
+        "prCycleTimeDays": 0.53,
+        "issueCloseRatePercent": 31.03,
+        "prMergeRatePercent": 4.35,
+        "ciSuccessRatePercent": 60,
         "wipIssueCount": 0,
-        "reviewIssueCount": 4,
-        "backlogIssueCount": 0
+        "reviewIssueCount": 11,
+        "backlogIssueCount": 6
     },
     "counts": {
-        "openIssueCount": 8,
-        "openPullRequestCount": 3,
-        "openedIssuesInWindow": 88,
-        "closedIssuesInWindow": 87,
-        "openedPullRequestsInWindow": 96,
-        "mergedPullRequestsInWindow": 78,
+        "openIssueCount": 29,
+        "openPullRequestCount": 24,
+        "openedIssuesInWindow": 29,
+        "closedIssuesInWindow": 9,
+        "openedPullRequestsInWindow": 23,
+        "mergedPullRequestsInWindow": 1,
         "ciRunsInWindow": 50,
-        "ciFailedRunsInWindow": 8
+        "ciFailedRunsInWindow": 7
     },
     "samples": {
-        "latestIssueUpdatedAt": "2026-10-26T13:34:35.000Z",
-        "latestMergedPullRequestAt": "2026-10-26T17:02:30.000Z"
+        "latestIssueUpdatedAt": "2026-11-30T05:50:46.000Z",
+        "latestMergedPullRequestAt": "2026-11-22T16:35:48.000Z"
     },
     "summary": {
-        "totalIssues": 119,
-        "closedIssues": 111,
-        "openIssues": 8,
-        "ciPassRate": 58
+        "totalIssues": 149,
+        "closedIssues": 120,
+        "openIssues": 29,
+        "ciPassRate": 60
     },
     "byStatus": {
-        "backlog": 0,
-        "ready": 2,
+        "backlog": 6,
+        "ready": 3,
         "inProgress": 0,
-        "review": 4,
-        "blocked": 2,
-        "done": 111
+        "review": 11,
+        "blocked": 9,
+        "done": 120
     },
     "byPriority": {
         "p0": 3,
-        "p1": 16,
-        "p2": 33,
-        "p3": 32
+        "p1": 17,
+        "p2": 40,
+        "p3": 27
     },
     "milestones": [
         {
@@ -65,8 +65,15 @@
         {
             "title": "M4 开发入口与能力声明一致性",
             "description": "收敛已有搜索、开发配置与双语入口事实，不启动新功能。实际八成员：#266/#264/#263/#268/#270已由Planner验收关闭；#262为搜索完整AC验收父单（第109轮不通过、in-progress），#279窄屏可见检索、#281真实Starlight路由/英文收录为唯一整改实现子任务（ready）。父子分工不重复实现，不降低原AC。进度按REST成员列表+GraphQL双源核实为5closed/3open。完成信号：八成员全经Planner验收关闭，生产双语正文检索/窄屏可见交互/真实路由收录与SSR nonce保持一致，核实实际open归零后显式关闭，方可合PR274 minor。#101/#197/#280与majors不计入。原六成员汇总曾恢复正常；新增整改子任务后REST汇总又为2open/5closed而实际3/5，不能据此漏父单或缩范围。",
+            "status": "completed",
+            "completionRate": 100,
+            "dueDate": null
+        },
+        {
+            "title": "M5 站点正确性与验证基线",
+            "description": "消除已证实的依赖审计、模板类型、SSR 错误页、新闻发布与索引陈旧问题。成员 #297、#302–#307。GitHub 成员验收关闭归零后由 Planner 显式收口。",
             "status": "in-progress",
-            "completionRate": 67,
+            "completionRate": 13,
             "dueDate": null
         }
     ],
@@ -82,52 +89,52 @@
     },
     "recentActivity": [
         {
-            "type": "issue",
-            "title": "消除搜索异步初始化重入导致的重复 PagefindUI",
+            "type": "pr",
+            "title": "fix(ci): resolve supply-chain watch zizmor findings",
             "status": "open",
-            "updatedAt": "2026-10-26T23:21:30.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "调查 Quality 时长告警中的浏览器安装与调度长尾",
-            "status": "open",
-            "updatedAt": "2026-10-26T23:21:27.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "[Bug] 站内搜索: Pagefind 索引未生成，Search UI 打开后无法加载",
-            "status": "open",
-            "updatedAt": "2026-10-26T17:26:51.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "恢复窄屏搜索的可见入口与完整查询交互",
-            "status": "open",
-            "updatedAt": "2026-10-26T17:26:48.000Z"
+            "updatedAt": "2026-11-30T08:18:30.000Z"
         },
         {
             "type": "pr",
-            "title": "chore(metrics): update project progress snapshot",
-            "status": "merged",
-            "updatedAt": "2026-10-26T17:21:12.000Z"
+            "title": "ci: pilot free security analysis workflows",
+            "status": "open",
+            "updatedAt": "2026-11-30T07:40:30.000Z"
+        },
+        {
+            "type": "pr",
+            "title": "docs(workflow): clarify commit and collaboration cadence (#343)",
+            "status": "open",
+            "updatedAt": "2026-11-30T06:04:46.000Z"
         },
         {
             "type": "issue",
-            "title": "[auto-discovered] 搜索已打开时 Ctrl/Cmd+K 被增强搜索拦截而无法关闭",
+            "title": "docs(workflow): clarify logical commits and reduce collaboration noise",
             "status": "open",
-            "updatedAt": "2026-10-26T17:21:10.000Z"
+            "updatedAt": "2026-11-30T05:50:58.000Z"
+        },
+        {
+            "type": "issue",
+            "title": "chore(ci): pilot free security analysis without disrupting CI governance",
+            "status": "open",
+            "updatedAt": "2026-11-30T05:38:09.000Z"
         },
         {
             "type": "pr",
-            "title": "chore(main): release 1.4.0",
+            "title": "chore(deps): bump the majors group across 1 directory with 3 updates",
             "status": "open",
-            "updatedAt": "2026-10-26T17:18:31.000Z"
+            "updatedAt": "2026-11-30T01:10:08.000Z"
         },
         {
             "type": "pr",
-            "title": "fix(search): prevent reentrant Pagefind UI initialization",
-            "status": "merged",
-            "updatedAt": "2026-10-26T17:17:59.000Z"
+            "title": "chore(deps): bump the majors group across 1 directory with 4 updates",
+            "status": "open",
+            "updatedAt": "2026-11-30T01:05:37.000Z"
+        },
+        {
+            "type": "pr",
+            "title": "fix(frontend): ignore modifier shortcuts and derive KeyboardNav locale dynamically (#331)",
+            "status": "open",
+            "updatedAt": "2026-11-29T16:06:13.000Z"
         }
     ]
 }
