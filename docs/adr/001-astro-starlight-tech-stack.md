@@ -39,4 +39,4 @@ HUAT FSAC 车队需要一个文档站点来承载技术文档、赛季归档、�
 - [Astro 文档](https://docs.astro.build)
 - [Starlight 文档](https://starlight.astro.build)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/)（现用） / [Cloudflare Pages](https://pages.cloudflare.com)（历史静态托管）
-- `docs/DEPLOYMENT.md:22` / `docs/PROJECT_MANAGEMENT_MODEL.md:189` / `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md:30`
+- `docs/DEPLOYMENT.md:22` / `docs/PROJECT_MANAGEMENT_MODEL.md`「发布与部署流程」 / `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md:30`

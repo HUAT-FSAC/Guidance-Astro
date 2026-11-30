@@ -61,4 +61,13 @@
 - **M4 显式关闭**：REST milestone #3 成员 9（closed 9 / open 0），汇总与成员一致；按 D-020 由 Planner 显式关闭（`open=0 / closed=9`）。PR274 `1.4.0` minor 持合解除，发版由新建 #295 承接。
 - **今日 3 ready**：#295（P1 发版与四方一致性）→ #292（P2 SPA/CSP 内联脚本只读定位，已分诊）→ #296（P3 跨 attempt 采样口径只读报告）。开放 Issue 6：ready3、blocked2（#101/#280）、needs-info1（#197）；P0=0。PR293 常态 metrics 顺手项（+46/-46），PR186/209 majors 暂缓。
 - **开工前置**：下一棒先以追加式更正补记第115轮交接链 —— 在 `.agent/DIARY/2026-10-27.md` 末尾追加标注「补记于 2026-11-04，非当日写入」的新行、刷新本文件与 HANDOFF 顶部快照、在 `WORKFLOW §7.4` 表格末尾追加第115轮 execution 行；不编辑 / 重排历史行，不伪造当日验证。
-- 本轮独立核验：`git show 26f333a` / `54cdf01`（5 文件 +76/-10 与报告一致）、PR291 head `8ccb7fb` Pipeline `40495541570` success 且 MERGED、生产单请求 CSP 头 `nonce-evZykEnu6MaSff5vingMlQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]` 阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连 `/labs/` / `/en/join/` 也 404、仅 `/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
+- 本轮独立核验：`git show 26f333a` / `54cdf01`（5 文件 +76/-10 与报告一致）、PR291 head `8ccb7fb` Pipeline `40495541570` success 且 MERGED、生产单请求 CSP 头 `nonce-evZykEnu6MaSff5vingM
+
+## 规范重构会话补记（2026-12-01；仅追加，不覆盖上方现场）
+
+- 「AGENTS.md 工程规范优化与重构」已直推 `main`：流程默认改为主干开发（常规改动验证 + 自审后直推，不建分支 / PR / Issue），详见新 `AGENTS.md` §1 与 HANDOFF 2026-12-01 段。
+- 本机（Linux）主工作树未提交 WIP 仍在（Node 22→26 五件套 + HANDOFF「架构治理给 Executor（2026-11-22）」追加段），本会话未动；上方「3 个未暂存损坏文件」事项系另一机器现场，仍待人类确认。
+
+## 维护批补记（2026-12-01；仅追加）
+
+- 存量 PR 体检完成：21 张开放 PR 零 review + BEHIND/DIRTY，无一满足合并条件，未合并任何 PR；7 张低风险 PR 已 `update-branch`，#344 / #343 已按证据关闭；远端历史分支清理 21 条、保留 12 条；「架构治理（2026-11-22）」指令登记为已过期。证据与清单见 HANDOFF 对应段。lQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]`阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连`/labs/`/`/en/join/`也 404、仅`/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。

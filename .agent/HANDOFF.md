@@ -47,3 +47,22 @@
 ## 给 Planner 的信号
 
 - **需要 Planner / 独立 Reviewer 介入**：本轮批量交付 8 单（`#304`、`#301`、`#327`–`#332`）已全部通过完整远端 CI 并转 `status:review`，请验收并安排下一轮队列。
+
+## 规范重构交接（2026-12-01，docs 契约整理；仅追加）
+
+- 本会话执行「AGENTS.md 工程规范优化与重构」（用户直接下达）并直推 `main`：`AGENTS.md` 重写为工程契约（主干开发 / 分档验证 / 部署协议 / 自主性边界）；`docs/WORKFLOW.md` §1/§3/§5/§7/§8–§10 对齐主干开发，§4 冻结看板与 §7.4 的 2026-08~11 上旬日志**原样归档**至 `docs/reports/archive/`（503 行 → ~240 行）；`docs/VERSION_CONTROL_POLICY.md` 重写为分支保护实况；`PROJECT_MANAGEMENT_MODEL` / `ROADMAP` / `ARCHITECTURE` / `CONTRIBUTING*` 的冲突规则与断链指针已同步修正。
+- 新契约默认：常规改动验证 + 自审后直推 `main`（不建分支 / PR / Issue），PR 仅限重大架构 / 安全 / 破坏性 / 迁移 / 并行冲突 / 需独立审查；Issue 仅用于需持续跟踪的事项；STATE / HANDOFF 改为会话收尾按需写。
+- ⚠️ 本机主工作树仍有未提交 WIP（`.nvmrc` / `mise.toml` / `.github/actions/setup/action.yml` / `collect-metrics.yml` / `openwiki-update.yml` 的 Node 22→26 相关改动，以及 `.agent/HANDOFF.md` 里 2026-11-22「架构治理给 Executor」追加段——该段未随历史提交进入 origin，仅存于本机工作区），本会话按纪律未动、未 stash、未丢弃，请人类定夺去留（其中 11-22 指令或已过期）。
+- 既有 8 张 PR（#333–#340 等）等待 `wsyhuat` 审查的处置（继续等审查 / 关单改为直推重放）超出本会话授权，留给 Planner 与人类裁定；本会话未动任何 Issue / PR。
+
+## 2026-11-22「架构治理给 Executor」指令处置（2026-12-01；仅追加）
+
+- 该段仅存在于本机未提交工作区、未入任何提交；按裁定**不改动原文件**，在此登记处置结论：**整段标记为「已过期，不再适用」**。
+- 依据：① 其队列顺序（#297→#306→#302→…→#313）基于 2026-11-22 队列状态，#297 的 PR #314 已合入（`1a4d677`）、PR #300 已关闭、11-28/29 批次已推进其余队列；② 其「独立分支 / 独立 PR、PR 不单独合并」的流程假设与 2026-12-01 主干开发契约（`ef6facd`）冲突；③ Astro / Node 版本对齐部分属独立的工具链迁移（Node 22→26 WIP），按用户裁定单独处理。
+- 仍然有效、且已被新契约吸收的边界：禁止用生产 Worker 命令做预览、不改凭据 / DNS / 生产路由、D-001 部署惯例不构成本批授权（见 `AGENTS.md` §3 / §6）。
+
+## 存量 PR 与远端分支维护（2026-12-01；独立维护批）
+
+- **PR 体检**（21 张开放 PR 逐个核对状态 / 内容 / CI / review）：全部 `REVIEW_REQUIRED`（零 review）且 BEHIND / DIRTY，**无一满足合并条件**（strict up-to-date + approving review）；按「不通过管理员权限绕过独立审查」，本轮未合并任何 PR。
+- **处置**：关闭 #344（前提被 `ef6facd` 取代、诉求已吸收，唯一未吸收点「例外路径 Squash Merge 优先」已补入 `WORKFLOW` §5）并关闭 #343；#293 / #324 / #325 / #335 / #337 / #338 / #340 已 `update-branch` 清除落后状态，待 review 后即可合并；#315 / #316 / #317 / #320 头分支被本机 worktree 占用未动；#333 / #334 / #336 / #339 / #342（安全 / 部署 / 架构）、#298（majors，受 D-003 / D-004 约束）、#274（release）、#186（actions bump，残值 setup-node v7.1.0 / create-pull-request v8.1.3 待按 D-005 批量处置）保留独立审查流程。
+- **远端分支清理 21 条**：16 条已合并 PR 分支（远端 tip == 合并时 `headRefOid`、无开放 PR、未被 worktree 占用：`agent/issue-228-flaky`、`agent/issue-262-search-index`、`agent/issue-270-readme-webp` + `auto/mimo-flash` 121–136 共 8 条 + `auto/muse-spark` 148–156 共 5 条）；5 条 `auto/mimo-flash` 138–146（无 PR；实质改动已入 main——sharp-cli 修复、format 脚本超集、§7.6 留痕，独有文件恰为 `d03129f`（#219）明确删除的凑覆盖率测试）。**保留 12 条**：开放 PR 关联、本机 worktree 占用（含 `agent/issue-297-audit-deps`，虽 tip==合并 SHA 但被占用）或无法确认者。
