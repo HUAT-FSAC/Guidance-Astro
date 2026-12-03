@@ -17,8 +17,8 @@ const parseThreshold = (raw) => {
 const GATE_P95_BUDGET_SECONDS = parseThreshold(process.env.DURATION_BUDGET_GATE_P95_S) ?? 360
 const E2E_STEP_BUDGET_SECONDS = parseThreshold(process.env.DURATION_BUDGET_E2E_STEP_S) ?? 90
 const DEFAULT_RUNS = 20 // 采样最近 N 次成功 run；P95 需要足够样本才有统计意义
-const QUALITY_JOB_KEYWORD = 'Quality' // ci-cd.yml 中 quality-budget/e2e/lhci/gate 四个 job 名共有的前缀
-const E2E_STEP_PREFIX = 'Run E2E tests (shard' // quality-e2e 矩阵分片步骤（TEST_PERF 基线 46s）
+const QUALITY_JOB_KEYWORD = 'Quality' // ci-cd.yml 中 quality-e2e/lhci/gate 三个 job 名共有的前缀
+const E2E_STEP_PREFIX = 'Run E2E tests' // 兼容历史分片步骤（Run E2E tests (shard ...)）与合并后单 runner 步骤
 const CI_WORKFLOW_FILE = 'ci-cd.yml'
 const OUTPUT_DELIMITER = 'BUDGET_OUTPUT_EOF'
 
