@@ -20,7 +20,11 @@ describe('news publication contract (#302)', () => {
         },
         {
             id: 'news/new',
-            data: { title: '新文', draft: false, news: { locale: 'zh', publishedAt: '2026-01-02' } },
+            data: {
+                title: '新文',
+                draft: false,
+                news: { locale: 'zh', publishedAt: '2026-01-02' },
+            },
         },
         {
             id: 'news/hidden',

@@ -117,7 +117,6 @@ export const achievements: AchievementItem[] = [
     },
 ]
 
-
 // ==================== Formula Student 介绍 ====================
 export const formulaStudentInfo = {
     title: '探索 Formula Student 的世界',
