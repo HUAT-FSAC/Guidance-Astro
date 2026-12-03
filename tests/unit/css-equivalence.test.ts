@@ -21,13 +21,12 @@ describe('CSS deduplication must preserve cascade semantics (#311)', () => {
     })
 
     it('preserves media conditions, layer order and quoted whitespace', () => {
-        expect(
-            plan('@media(min-width:1px){.x{color:red}}', '@media(min-width:2px){.x{color:red}}')
-                .size
-        ).toBe(0)
-        expect(
-            plan('@layer a,b;@layer a{.x{color:red}}', '@layer b,a;@layer a{.x{color:red}}').size
-        ).toBe(0)
+        const firstMedia = '@media(min-width:1px){.x{color:red}}'
+        const secondMedia = '@media(min-width:2px){.x{color:red}}'
+        const firstLayer = '@layer a,b;@layer a{.x{color:red}}'
+        const secondLayer = '@layer b,a;@layer a{.x{color:red}}'
+        expect(plan(firstMedia, secondMedia).size).toBe(0)
+        expect(plan(firstLayer, secondLayer).size).toBe(0)
         expect(plan('.x::after{content:"a b"}', '.x::after{content:"ab"}').size).toBe(0)
     })
 
