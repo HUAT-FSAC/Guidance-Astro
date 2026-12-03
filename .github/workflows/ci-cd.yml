@@ -103,31 +103,6 @@ jobs:
               if: needs.changes.outputs.code_changed == 'true'
               run: pnpm exec astro check
 
-            # Temporary verification for #306; remove this step after collecting CI evidence.
-            - name: Verify Astro rejects an invalid template
-              if: needs.changes.outputs.code_changed == 'true'
-              shell: bash
-              run: |
-                  set -euo pipefail
-                  probe=src/components/AstroCheckTypeProbe.astro
-                  test ! -e "$probe"
-                  trap 'rm -f "$probe"' EXIT
-                  cat > "$probe" <<'EOF'
-                  ---
-                  const translation = Astro.locals.t(123)
-                  ---
-                  <p>{translation}</p>
-                  EOF
-                  if pnpm exec astro check > /tmp/astro-check-probe.log 2>&1; then
-                      cat /tmp/astro-check-probe.log
-                      echo "Astro check incorrectly accepted the invalid template"
-                      exit 1
-                  fi
-                  cat /tmp/astro-check-probe.log
-                  grep -F 'AstroCheckTypeProbe.astro' /tmp/astro-check-probe.log
-                  grep -E '2345|not assignable' /tmp/astro-check-probe.log
-                  echo "Expected template type diagnostic observed"
-
             - name: Run audit gate
               if: needs.changes.outputs.code_changed == 'true'
               # #173: pnpm audit @ moderate + 带到期日的显式豁免清单（.config/audit-allowlist.json）。
