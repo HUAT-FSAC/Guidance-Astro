@@ -25,3 +25,15 @@ news:
 
 发布前运行仓库规定的完整门禁；另需以生产形态 SSR 检查中英文首页、列表、旧正文
 URL、草稿直连与 fallback、真实 Pagefind 查询及 sitemap。
+
+### 内容单文件发布探针
+
+在安装依赖及 Chromium 的独立 Linux/macOS 测试工作树运行：
+
+```bash
+node scripts/quality/check-news-publication.mjs
+```
+
+脚本独占创建一篇合成测试内容，仅使用本地 Worker，执行生产形态构建及新闻 E2E；
+结束后删除测试内容并重新构建普通产物。若中断或清理构建失败，丢弃该测试工作树的
+产物，不得发布。常规 CI 不创建该样本；草稿负例和已发布正对照仍随常规 E2E 执行。
