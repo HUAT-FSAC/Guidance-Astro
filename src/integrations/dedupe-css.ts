@@ -3,26 +3,7 @@ import { readdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-/**
- * 构建后 CSS 去重
- *
- * Vite 在 cssCodeSplit 下会为不同入口产出内容重叠的样式资产
- * （实测：同一份 Hero 样式被打进两个文件，其一为另一的规则子集），
- * SSR manifest 会把两份同时挂到页面上，造成双倍传输。
- *
- * 本集成在 build:done 时：
- *   1. 对 _astro/*.css 做规则级子集比较（压缩后按 `}` 切分、去空白）；
- *   2. 若 B ⊆ A，则把全构建产物中对 B 的引用改写到 A；
- *   3. 删除 B，记录节省的字节数。
- */
-function ruleSet(css: string): Set<string> {
-    return new Set(
-        css
-            .split('}')
-            .map((rule) => rule.replace(/\s+/g, ''))
-            .filter(Boolean)
-    )
-}
+import { planExactCssRedirects } from './css-equivalence'
 
 async function listFilesRecursively(directory: string): Promise<string[]> {
     const entries = await readdir(directory, { withFileTypes: true })
@@ -36,6 +17,11 @@ async function listFilesRecursively(directory: string): Promise<string[]> {
     return files.flat()
 }
 
+/**
+ * Only byte-identical, co-located CSS files can be deduplicated. Rule sets lose
+ * cascade order, nesting, whitespace in strings, and additional declarations.
+ * Keep client assets immutable; only known UTF-8 server references may be rewritten.
+ */
 export default function dedupeCss(): AstroIntegration {
     return {
         name: 'dedupe-css',
@@ -53,65 +39,69 @@ export default function dedupeCss(): AstroIntegration {
                     return
                 }
 
-                const contents = new Map<string, string>(
+                const contents = new Map<string, Buffer>(
                     await Promise.all(
-                        cssFiles.map(async (file) => [file, await readFile(file, 'utf8')] as const)
+                        cssFiles.map(async (file) => [file, await readFile(file)] as const)
                     )
                 )
-                const sets = new Map<string, Set<string>>(
-                    [...contents].map(([file, css]) => [file, ruleSet(css)])
-                )
-
-                // 为每个冗余文件挑选最小的超集作为改写目标，减少对只引用冗余文件的页面带来的额外字节
-                const redirect = new Map<string, string>()
-                for (const [candidate, candidateSet] of sets) {
-                    if (redirect.has(candidate)) continue
-                    let best: string | null = null
-                    for (const [other, otherSet] of sets) {
-                        if (other === candidate || redirect.has(other)) continue
-                        if (otherSet.size < candidateSet.size) continue
-                        let covered = true
-                        for (const rule of candidateSet) {
-                            if (!otherSet.has(rule)) {
-                                covered = false
-                                break
-                            }
-                        }
-                        if (!covered) continue
-                        if (!best || otherSet.size < sets.get(best)!.size) best = other
-                    }
-                    if (best) redirect.set(candidate, best)
-                }
-
-                if (redirect.size === 0) {
-                    logger.info('CSS assets already deduplicated')
+                const redirects = planExactCssRedirects(contents)
+                if (redirects.size === 0) {
+                    logger.info('No byte-identical CSS assets to deduplicate')
                     return
                 }
 
-                // 引用可能出现在 SSR 入口、chunks 以及 HTML 里；统一做精确文件名替换
-                const serverDir = join(clientDir, '../server')
-                const redirectedNames = new Set([...redirect.keys()].map((file) => basename(file)))
-                const referenceFiles = (
-                    await Promise.all([
-                        listFilesRecursively(serverDir),
-                        listFilesRecursively(assetsDir),
-                    ])
-                ).flat()
-                let savedBytes = 0
-                for (const [redundant, target] of redirect) {
-                    const redundantName = basename(redundant)
-                    const targetName = basename(target)
-                    for (const file of referenceFiles) {
-                        if (file === redundant || redirectedNames.has(basename(file))) continue
-                        const text = await readFile(file, 'utf8')
-                        if (!text.includes(redundantName)) continue
-                        await writeFile(file, text.replaceAll(redundantName, targetName), 'utf8')
+                const clientFiles = await listFilesRecursively(clientDir)
+                const serverFiles = await listFilesRecursively(join(clientDir, '../server'))
+                const blocked = new Set<string>()
+                const referenced = new Set<string>()
+                const serverEdits = new Map<string, string>()
+                const needles = [...redirects.keys()].map((file) => [file, basename(file)] as const)
+
+                // Preflight the entire client tree, including binary files, without changing it.
+                for (const file of clientFiles) {
+                    const bytes = await readFile(file)
+                    for (const [redundant, name] of needles) {
+                        if (bytes.includes(Buffer.from(name))) blocked.add(redundant)
                     }
-                    savedBytes += contents.get(redundant)!.length
-                    await unlink(redundant)
-                    logger.info(`Deduped ${redundantName} into ${targetName}`)
                 }
-                logger.info(`CSS dedupe saved ${(savedBytes / 1024).toFixed(1)} KB`)
+
+                // A filename in a non-text or non-UTF-8 server asset is not safe to rewrite.
+                for (const file of serverFiles) {
+                    const bytes = await readFile(file)
+                    const hits = needles.filter(([, name]) => bytes.includes(Buffer.from(name)))
+                    if (hits.length === 0) continue
+                    const text = bytes.toString('utf8')
+                    if (
+                        !/\.(?:[cm]?js|json|html?|map|txt)$/i.test(file) ||
+                        !Buffer.from(text, 'utf8').equals(bytes)
+                    ) {
+                        for (const [redundant] of hits) blocked.add(redundant)
+                        continue
+                    }
+                    for (const [redundant] of hits) referenced.add(redundant)
+                    serverEdits.set(file, text)
+                }
+
+                const eligible = [...redirects].filter(
+                    ([file]) => !blocked.has(file) && referenced.has(file)
+                )
+
+                // Retain all assets with uncertain references. Apply edits before deleting files.
+                for (const [file, original] of serverEdits) {
+                    let updated = original
+                    for (const [redundant, target] of eligible) {
+                        updated = updated.replaceAll(basename(redundant), basename(target))
+                    }
+                    if (updated !== original) await writeFile(file, updated, 'utf8')
+                }
+
+                let savedBytes = 0
+                for (const [redundant, target] of eligible) {
+                    await unlink(redundant)
+                    savedBytes += contents.get(redundant)!.byteLength
+                    logger.info(`Deduped ${basename(redundant)} into ${basename(target)}`)
+                }
+                logger.info(`Exact CSS dedupe saved ${(savedBytes / 1024).toFixed(1)} KB`)
             },
         },
     }
