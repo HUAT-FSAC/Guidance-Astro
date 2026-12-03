@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { unlinkSync, writeFileSync } from 'node:fs'
+import { rmSync, unlinkSync, writeFileSync } from 'node:fs'
 
 const fixture = 'src/content/docs/news/publication-contract-probe.mdx'
 const content = [
@@ -46,5 +46,10 @@ try {
 } finally {
     unlinkSync(fixture)
     // Restore the ordinary build, including the search index and sitemap.
-    run(['build'])
+    try {
+        run(['build'])
+    } catch (error) {
+        rmSync('dist', { recursive: true, force: true })
+        throw error
+    }
 }

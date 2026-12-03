@@ -11,12 +11,10 @@ async function searchUrls(page: Page, query: string): Promise<string[]> {
         const modulePath = '/pagefind/pagefind.js'
         const pagefind = await import(modulePath)
         const response = await pagefind.search(term)
-        return Promise.all(
-            response.results.map(async (result: { data: () => Promise<{ url: string }> }) => {
-                const data = await result.data()
-                return new URL(data.url, location.origin).pathname
-            })
-        )
+        type SearchResult = { data: () => Promise<{ url: string }> }
+        const results: SearchResult[] = response.results
+        const pages = await Promise.all(results.map((result) => result.data()))
+        return pages.map((data) => new URL(data.url, location.origin).pathname)
     }, query)
 }
 
@@ -35,14 +33,14 @@ for (const prefix of ['', '/en']) {
         const index = page.locator('[data-news-index]')
         for (const slug of slugs) {
             await expect(index.locator(`a[href="${prefix}/news/${slug}/"]`)).toHaveCount(1)
-            const article = await page.request.get(`${prefix}/news/${slug}/`, { maxRedirects: 0 })
+            const url = `${prefix}/news/${slug}/`
+            const article = await page.request.get(url, { maxRedirects: 0 })
             expect(article.status()).toBe(200)
             expect(await article.text()).toContain('data-pagefind-body')
         }
         await expect(index.locator('a[href*="2026-season-preview"]')).toHaveCount(0)
-        const draft = await page.request.get(`${prefix}/news/2026-season-preview/`, {
-            maxRedirects: 0,
-        })
+        const draftUrl = `${prefix}/news/2026-season-preview/`
+        const draft = await page.request.get(draftUrl, { maxRedirects: 0 })
         expect(draft.status()).toBe(404)
         expect(await draft.text()).not.toContain('待车队确认：正式报名表单链接')
         const response = await page.request.get('/sitemap-0.xml')
@@ -62,9 +60,9 @@ for (const prefix of ['', '/en']) {
         const input = page.locator('site-search .pagefind-ui__search-input')
         await expect(input).toBeVisible({ timeout: 30_000 })
         await input.fill(prefix ? 'Path Planning Methods Explained' : '路径规划算法详解')
-        await expect(
-            page.locator(`site-search a[href="${prefix}/news/path-planning/"]`)
-        ).toBeVisible({ timeout: 20_000 })
+        const publishedUrl = `${prefix}/news/path-planning/`
+        const match = page.locator(`site-search a[href="${publishedUrl}"]`)
+        await expect(match).toBeVisible({ timeout: 20_000 })
         const positive = await searchUrls(page, prefix ? 'path planning' : '路径规划')
         expect(positive).toContain(`${prefix}/news/path-planning/`)
         // Search actual draft text in the same loaded index; an empty index fails above.
@@ -88,5 +86,6 @@ test('content-only temporary published probe updates the entire site (#302)', as
     expect(sitemap.ok()).toBe(true)
     expect(await sitemap.text()).toContain(`${probePath}</loc>`)
     await page.goto('/en/')
-    await expect(page.locator(`[data-news-feed] a[href*="publication-contract-probe"]`)).toHaveCount(0)
+    const englishFeed = page.locator('[data-news-feed]')
+    await expect(englishFeed.locator('a[href*="publication-contract-probe"]')).toHaveCount(0)
 })
