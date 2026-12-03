@@ -7,7 +7,7 @@
 ## 背景
 
 - 全站 `og:image` / `twitter:image` 固定为 `https://huat-fsac.eu.org/og-image.jpg`（`public/og-image.jpg`，64KB，1200×630 JPEG），满足 `TODOLIST.md:216` P1.1 静态 OG/Twitter 已完成。
-- `TODOLIST.md:218` 动态 `og:image`（按页面标题/封面生成个性化预览图）标记为“待按需生成”，`docs/WORKFLOW.md:65` T-003 要求文档化延期方案。
+- `TODOLIST.md:218` 动态 `og:image`（按页面标题/封面生成个性化预览图）标记为“待按需生成”，`docs/reports/archive/WORKFLOW-board-T001-T038.md`（T-003）要求文档化延期方案。
 - 站点已切 Workers SSR（`docs/adr/001-astro-starlight-tech-stack.md:7`），具备按请求动态生成图片的运行时能力，但当前流量以站内文档为主，社交分享以固定品牌图已可接受；引入动态生成会增加依赖与构建/运行时成本。
 
 ## 决策
@@ -44,7 +44,7 @@
 ## 参考
 
 - `astro.config.mjs`（`og:image` / `og:image:width` / `og:image:height` / `og:image:alt` / `og:site_name`）/ `public/og-image.jpg`
-- `docs/TODOLIST.md:214` P1.1 / `docs/WORKFLOW.md:65` T-003 / `docs/adr/001-astro-starlight-tech-stack.md:7`
+- `docs/TODOLIST.md:214` P1.1 / 归档看板 T-003（`docs/reports/archive/WORKFLOW-board-T001-T038.md`） / `docs/adr/001-astro-starlight-tech-stack.md:7`
 - `docs/DEPLOYMENT.md:103` 分享验证（静态 OG 已满足 `Open Graph Checker`）
 
 ## 变更（2026-09-24 事实修正）
