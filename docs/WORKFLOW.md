@@ -90,6 +90,7 @@
 - **默认主干直推：** 常规改动（修复、文档、小功能）完成 `§6` 适用验证并自审后，直接提交并推送 `main`，不建分支、不建 PR、不建 Issue。维护者与获其授权的 Agent 同权。
 - **提交信息：** Conventional Commits（commitlint 强制），`feat: ...` / `fix: ...` / `chore: ...` / `docs: ...`；按完整逻辑变更组织提交，集中推送，不机械拆分、不频繁推送。
 - **PR 例外（才开分支 + PR + 独立审查）：** 重大架构变更、安全关键修改、破坏性变更（`BREAKING CHANGE`）、复杂迁移、与并行任务冲突、需要独立审查的改动。此时分支命名 `type/area/desc`（如 `feat/worker/auto-deploy`），PR 标题简述、正文含 `Ref: <Issue>`（有 Issue 时）+ 改动摘要 + 验证证据（`lint/typecheck/test/build` 日志粘贴）。
+- **PR 例外路径默认 Squash Merge**：与仓内历史一致（保留独立审计与回滚点，不改写共享历史；源自 #343 的未吸收点，2026-12-01 补入）。
 - **禁止：** force-push 或改写已推送历史；无验证证据的推送；一个 PR 混多个不相关变更；绕过质量门禁、分支保护或安全约束（简化流程不得以门禁为代价）。
 - **分支保护实况（2026-12）：** PR 路径要求 `quality-gate` 通过 + 1 个 approving review；`enforce_admins` 关闭，维护者/获授权 Agent 可直推 `main`，直推后仍须盯 `quality-gate`，红了立即修复或回滚。
 
@@ -152,6 +153,7 @@ pnpm quality:audit     # 依赖审计门禁（见下）——取代旧的 `pnpm 
 | 2026-11-28 | antigravity-executor         | 串行清空今日队列（恢复 #321 + 完成 #323 + 完成 #318）：①#321 原分支 `fix/ci/lighthouse-credential-isolation` 修复 Prettier 格式（`0e4b252`），PR #322 转 Ready 并请求独立审查，CI `46161199434` 全绿，留报告 `7241720557` 转 `status:review`；②#323 分支 `agent/issue-323-deployment-preview` 修正 `docs/DEPLOYMENT.md` 分支预览与回滚指引（`6551cea`，PR #324），本机 `127.0.0.1:8787` 实测 200 且同请求头/体 26 个 script nonce 一致，CI `46161623509` 全绿，留报告 `7241774464` 转 `status:review`；③#318 分支 `agent/issue-318-reading-progress` 抽离 `src/utils/reading-progress.ts` 复用 `setupComponentLifecycle` 产出外部同源模块并补齐跨文档/离场 scroll 监听清理与单测/E2E（`a18c485`，PR #325），CI `46162544219` 全绿，留报告转 `status:review`                                                   | 验证：lint / format:check / tsc / test:run（449 passed / 42 files）/ quality:audit（0 豁免）/ quality:bundle / quality:theme / quality:routes / Playwright Chromium SSR E2E（10 passed）全部 exit 0；PR #322↔#319、PR #325↔#317/#320 均通过 `git merge-tree` 零冲突校验；inbound `wsyhuat/main` 仍仅已登记的 `f98be0d`/`d89b87e`；今日队列归零（`ready=0`、`in-progress=0`），回写 `TASKS.md` / `STATE.md` / `HANDOFF.md` / `DIARY/2026-11-28.md`。                                                                                                                             |
 | 2026-11-29 | antigravity-executor         | 批量自主执行 8 项任务并全部转 `status:review`（2 项无阻塞积压单 + 6 项主动代码审查缺陷建单与修复，零文件重叠且零冲突）：①#304 SW/HTTP 缓存重验证（`9ae4423`，PR #333，CI `46279548928`）；②#301 隔离测试 Worker fail-closed 守卫（`33368c3`，PR #334，CI `46280049717`）；③#327 Windows 搜索索引跨平台启动/动态端口/防 EPERM（`6465942`，PR #335，CI `46280621106`）；④#328 ErrorBoundary 跨 SPA 生命周期与移除内联 onclick（`3b2899a`，PR #336，CI `46280881051`）；⑤#329 ThemeToggle 去重监听与双存储同步（`1ea54aa`，PR #337，CI `46281108263`）；⑥#330 `/en/` 首页识别消除 FAB 重叠与组件泄漏（`c18a0bb`，PR #338，CI `46281353882`）；⑦#332 搜索引号转义与空列表键盘事件（`48f442c`，PR #339，CI `46281624089`）；⑧#331 KeyboardNav 忽略组合键与动态推导语言前缀（`7cb1d23`，PR #340，CI `46281960122`） | 开局先推送前棒遗留 `b722893` 至 `origin/main` 并复核 inbound `wsyhuat/main` 7 路径 diff 空；全部 8 张 PR 本地门禁（lint/format/tsc/test:run/astro build/bundle/theme/routes/audit）及专项 E2E（#304 Chromium SW 1/1、#301 SSR smoke 5/5、#330 component-conflict 3/3、#327 Windows 完整 `pnpm build` 143 篇索引）全绿，远端完整 SHA `CI/CD Pipeline` 与 `Secret Scan` 8/8 `success`；均已留执行报告并请求 `wsyhuat` 审查，未自行验收/合并/部署/关单；主工作树 3 个 22:21 外来未暂存异常文件保留未动；已更新 `STATE.md`/`HANDOFF.md`/`ENV.md`/`TASKS.md`/`DIARY/2026-11-29.md`。 |
 | 2026-12-01 | docs-spec-refactor           | 重构 Agent 工程契约：`AGENTS.md` 重写为主干开发契约；`WORKFLOW` §1/§3/§5/§7/§8–§10 对齐主干开发，§4 冻结看板与 §7.4 的 2026-08~11 上旬日志原样归档至 `docs/reports/archive/`；`VERSION_CONTROL_POLICY` 重写为分支保护实况；`PROJECT_MANAGEMENT_MODEL`/`ROADMAP`/`ARCHITECTURE`/`CONTRIBUTING*` 冲突同步修正                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 验证 `pnpm format:check` ✅ + 全量 diff 自审；未动业务代码/CI/分支保护/部署；本机既有 WIP（Node 22→26 五件套等）保留未动；详见 `.agent/HANDOFF.md` 2026-12-01 段                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 2026-12-01 | docs-spec-refactor（维护批） | 存量 PR 体检与远端分支清理：21 张开放 PR 逐个取证，无一满足合并条件（零 review + BEHIND/DIRTY），7 张低风险 PR `update-branch` 推进现有流程、#344/#343 按「前提失效 / 已被主干吸收」关闭（证据见关闭评论）、安全/架构/majors/release/actions PR 保留独立审查；删除 21 条已验证远端历史分支（16 条 tip==合并 `headRefOid`、5 条独有内容系 `d03129f`（#219）已删除的凑覆盖率测试），保留 12 条                                                                                                                                                                                                                                                                                                                                                                                                                  | 未合并任何 PR（不绕过 approving review）；「架构治理（2026-11-22）」指令登记为已过期（原文件属未提交 WIP 未动）；Squash Merge 优先已补入 §5（源自 #343）                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 Agent 交接时，在 Issue 评论（有 Issue 时）或本节追加：
 
@@ -213,6 +215,24 @@ Handoff: #xxx 已完成开发（分支 feat/xxx 或直推 main），待验收
 - 一次 patch 发版后若紧接着又来 patch，允许连发；但**同一天内不重复发同一档**（避免版本噪音）。
 - 不追溯补发中间版本，不为"看起来有版本"而制造空发版。
 - rp 未自动更新 Release PR **不是故障**：`chore(deps)` / `docs:` / `test:` 不是 rp 的 changelog 可见类型，它会正确地保持原状（#167 实测）。
+
+#### Release PR 的 CI 验收（#197，方案 C）
+
+继续使用现有凭据配置，不新增 Secret，不修改 workflow。自动创建 Release PR
+不代表当前 head 已经完成 PR 级 CI；方案 C 仍需要维护者处理缺失检查。
+
+- 先核对 Release PR 的完整 head SHA、分支状态、检查结果与审查状态。
+- 若已有运行，核对其 head SHA 和实际结果；若运行等待人工批准，由有权限的
+  维护者检查来源并按 GitHub 正常审批流程处理。
+- 若缺失 PR 级检查且分支落后于 main，由维护者通过正常的更新分支操作触发
+  检查；更新后重新获取 head SHA。同基且无法更新时，记录异常，由维护者
+  按 #197 已记录的人工触发方案处理，不修改版本文件或生产配置。
+- 只有当前 head 的全部必需检查和适用独立审批满足后，才进入 §11.1 发版流程；
+  失败或缺失的检查不是通过。本节不授权合并、发版或生产部署。
+- 保留 CI 链接及完整 head SHA；实际版本的四方一致性与祖先检查仍按 §11.2。
+
+此方案是零新增凭据的人工验收规程，不宣称 Release PR 已可自动触发 PR 级 CI。
+只有发版频率形成持续瓶颈时，才另行评估 GitHub App 方案和最小权限。
 
 ### 11.2 发版后必须做的核验（两步，缺一不可）
 
