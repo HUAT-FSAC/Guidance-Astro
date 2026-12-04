@@ -320,13 +320,17 @@ test.describe('Service Worker cache freshness and migration (#304)', () => {
             const offlineContent = await page.content()
             expect(offlineContent).toContain('离线')
 
-            // Reconnect and switch server to C: verify immediate refresh + foreign cache still intact
+            // Reconnect and switch server to C: verify immediate refresh + foreign cache still intact.
+            // Close the offline page first so its pending navigation cannot interrupt this check;
+            // caches and the service worker are shared by the whole browser context.
             state.release = 'C'
             await context.setOffline(false)
-            await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' })
-            await expect(page.locator('#release')).toHaveText('C')
+            await page.close()
+            const onlinePage = await context.newPage()
+            await onlinePage.goto(`${baseUrl}/`, { waitUntil: 'networkidle' })
+            await expect(onlinePage.locator('#release')).toHaveText('C')
 
-            const phaseC = await page.evaluate(async () => {
+            const phaseC = await onlinePage.evaluate(async () => {
                 const imgBuf = Array.from(
                     new Uint8Array(await (await fetch('/assets/2025-car.jpg')).arrayBuffer())
                 )
