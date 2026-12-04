@@ -176,17 +176,18 @@ export function renderSearchSuggestions(
         }
 
         li.innerHTML = `
-            <button class="search-suggestions-button" data-query="${escapeHtml(suggestion.query)}">
+            <button class="search-suggestions-button" type="button">
                 <span class="search-suggestions-icon">${icon}</span>
                 <span class="search-suggestions-text">${highlightMatch(suggestion.query, query)}</span>
                 <span class="search-suggestions-type">${typeLabel}</span>
             </button>
         `
 
-        const button = li.querySelector('.search-suggestions-button')
+        const button = li.querySelector<HTMLButtonElement>('.search-suggestions-button')
         if (button) {
+            button.dataset.query = suggestion.query
             button.addEventListener('click', () => {
-                const selectedQuery = button.getAttribute('data-query') || ''
+                const selectedQuery = button.dataset.query || ''
                 onSelect(selectedQuery)
             })
         }
@@ -223,13 +224,19 @@ export function highlightMatch(text: string, query: string): string {
     return `${escapeHtml(before)}<mark class="search-match">${escapeHtml(match)}</mark>${escapeHtml(after)}`
 }
 
+const HTML_ESCAPE_MAP: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+}
+
 /**
- * HTML 转义
+ * HTML 转义（完整覆盖文本节点与属性上下文）
  */
 export function escapeHtml(text: string): string {
-    const div = document.createElement('div')
-    div.textContent = text
-    return div.innerHTML
+    return text.replace(/[&<>"']/g, (ch) => HTML_ESCAPE_MAP[ch])
 }
 
 /**
@@ -263,16 +270,18 @@ export function initSearchSuggestions(
 
         switch (e.key) {
             case 'ArrowDown':
+                if (items.length === 0) return
                 e.preventDefault()
                 activeIndex = (activeIndex + 1) % items.length
                 break
             case 'ArrowUp':
+                if (items.length === 0) return
                 e.preventDefault()
                 activeIndex = (activeIndex - 1 + items.length) % items.length
                 break
             case 'Enter':
-                e.preventDefault()
                 if (activeItem) {
+                    e.preventDefault()
                     const button = activeItem.querySelector('.search-suggestions-button')
                     if (button && button instanceof HTMLElement) {
                         button.click()
@@ -281,6 +290,8 @@ export function initSearchSuggestions(
                 return
             case 'Escape':
                 container.innerHTML = ''
+                return
+            default:
                 return
         }
 
