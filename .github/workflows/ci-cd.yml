@@ -11,6 +11,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 jobs:
     # 路径变更检测：仅改治理记录/非构建文档时跳过重型 build/test/E2E/LHCI，
     # 仍跑 format:check 与 quality-gate（保持分支保护 required check 始终回报绿灯）。
@@ -21,8 +24,9 @@ jobs:
             code_changed: ${{ steps.filter.outputs.code_changed }}
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
+                  persist-credentials: false
                   fetch-depth: 0
 
             - name: Classify changed files
@@ -79,10 +83,12 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Check formatting
               run: pnpm format:check
@@ -113,16 +119,18 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Run tests
               run: pnpm test:coverage
 
             - name: Upload coverage
-              uses: codecov/codecov-action@v7
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
               continue-on-error: true
               with:
                   files: ./coverage/lcov.info
@@ -139,10 +147,12 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Build project
               run: pnpm build
@@ -161,7 +171,7 @@ jobs:
               run: pnpm quality:routes
 
             - name: Upload build artifacts
-              uses: actions/upload-artifact@v7
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
                   name: dist
                   path: dist
@@ -177,13 +187,15 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Download build artifacts
-              uses: actions/download-artifact@v8
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
               with:
                   name: dist
                   path: dist
@@ -191,7 +203,7 @@ jobs:
             # 缓存 Playwright Chromium（~270MB），key 绑定版本号；升级 Playwright 时同步更新后缀
             - name: Cache Playwright browsers
               id: playwright-cache
-              uses: actions/cache@v6
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
               with:
                   path: ~/.cache/ms-playwright
                   key: ${{ runner.os }}-playwright-chromium-1243
@@ -217,13 +229,15 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v7.0.1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+              uses: $/.github/actions/setup
 
             - name: Download build artifacts
-              uses: actions/download-artifact@v8
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
               with:
                   name: dist
                   path: dist
@@ -294,7 +308,7 @@ jobs:
             issues: write
         steps:
             - name: Open flaky-candidate issue
-              uses: actions/github-script@v9
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
               env:
                   E2E_RESULT: ${{ needs.quality-e2e.result }}
                   LHCI_RESULT: ${{ needs.quality-lhci.result }}
