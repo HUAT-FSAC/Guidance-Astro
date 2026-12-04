@@ -127,6 +127,10 @@ describe('sitemap-paths: 针对真实仓库目录', () => {
         expect(contentPaths).toContain('/en/')
         expect(contentPaths).toContain('/cars/')
         expect(contentPaths).toContain('/en/news/new-car-development/')
+        expect(contentPaths).toContain('/news/')
+        expect(contentPaths).toContain('/en/news/')
+        expect(contentPaths).not.toContain('/news/2026-season-preview/')
+        expect(contentPaths).not.toContain('/en/news/2026-season-preview/')
         expect(contentPaths).toContain('/en/archive/sensing/resource-roundup/')
     })
 

@@ -1,0 +1,21 @@
+---
+import { getNewsFeed } from '../../../data/news'
+import type { NewsLocale } from '../../../data/news-publication'
+
+interface Props {
+    locale: NewsLocale
+}
+
+const { locale } = Astro.props
+const news = await getNewsFeed(locale)
+---
+
+<ul data-news-index>
+    {news.map((item) => (
+        <li>
+            <time datetime={item.date}>{item.date}</time>
+            {' — '}
+            {item.href ? <a href={item.href}>{item.title}</a> : <span>{item.title}</span>}
+        </li>
+    ))}
+</ul>
