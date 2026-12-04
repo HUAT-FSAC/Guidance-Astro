@@ -23,7 +23,12 @@ export function getNavItems(locale: 'zh' | 'en' = 'zh'): NavItem[] {
 }
 
 export function isEnglishPath(pathname: string): boolean {
-    return pathname.startsWith('/en/')
+    return pathname === '/en' || pathname.startsWith('/en/')
+}
+
+export function isHomePath(pathname: string): boolean {
+    const normalized = pathname.replace(/\/+$/, '') || '/'
+    return normalized === '/' || normalized === '/en'
 }
 
 export function getMobileNavItems(locale: 'zh' | 'en' = 'zh'): { label: string; link: string }[] {

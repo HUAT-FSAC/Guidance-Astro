@@ -7,6 +7,6 @@ import { generateNonce } from '../config/security'
  */
 export const injectNonce = defineMiddleware(async (context, next) => {
     const nonce = generateNonce()
-    ;(context.locals as Record<string, unknown>).cspNonce = nonce
+    context.locals.cspNonce = nonce
     return next()
 })

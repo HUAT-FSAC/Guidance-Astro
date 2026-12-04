@@ -10,13 +10,17 @@
  *   不进入发布资产，也不进入 sitemap（注入路由不在 docs 内容页清单内）。
  */
 import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
 import { routes } from '@astrojs/starlight/utils/routing'
 
+import { selectPublishedNews } from '../data/news-publication'
 import { classifyRoutes } from './search-manifest-filter'
 
 export const prerender = true
 
 export const GET: APIRoute = async () => {
+    // Validate metadata for all news entries, including drafts, before indexing.
+    selectPublishedNews(await getCollection('docs'), 'zh')
     const classified = classifyRoutes(routes)
 
     return new Response(JSON.stringify(classified), {
