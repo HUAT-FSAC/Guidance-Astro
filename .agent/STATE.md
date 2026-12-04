@@ -62,3 +62,14 @@
 - **今日 3 ready**：#295（P1 发版与四方一致性）→ #292（P2 SPA/CSP 内联脚本只读定位，已分诊）→ #296（P3 跨 attempt 采样口径只读报告）。开放 Issue 6：ready3、blocked2（#101/#280）、needs-info1（#197）；P0=0。PR293 常态 metrics 顺手项（+46/-46），PR186/209 majors 暂缓。
 - **开工前置**：下一棒先以追加式更正补记第115轮交接链 —— 在 `.agent/DIARY/2026-10-27.md` 末尾追加标注「补记于 2026-11-04，非当日写入」的新行、刷新本文件与 HANDOFF 顶部快照、在 `WORKFLOW §7.4` 表格末尾追加第115轮 execution 行；不编辑 / 重排历史行，不伪造当日验证。
 - 本轮独立核验：`git show 26f333a` / `54cdf01`（5 文件 +76/-10 与报告一致）、PR291 head `8ccb7fb` Pipeline `40495541570` success 且 MERGED、生产单请求 CSP 头 `nonce-evZykEnu6MaSff5vingMlQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]` 阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连 `/labs/` / `/en/join/` 也 404、仅 `/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
+
+## 架构审查规划接力（2026-11-22；仅追加）
+
+- GitHub 为权威：新建 #301–#313；#297 已分诊为 P0/ready，#295/#101 仍 blocked，#292 留 review，PR #300 与 #274 未合入。
+- 只读 fetch：`origin/main` = `26de9c7ca761468d3e9da697d75a9e8854ce36dd`，同审查基线；fork `f98be0d` 七路径内容无差异（`6a80906`），`d89b87e` 为旧合流、剩余差异属落后，不移植。现有四个 Node 24 WIP 文件未动。
+- 首个本地任务 #297（复用 PR #300 补丁证据）；随后 #306 → #302 → #305。#303 等 #292 报告验收，#307 等 #302 发布契约。生产发布须独立授权，本轮未实现或部署。
+
+## PR #314 合并核对（2026-11-23）
+
+- PR #314 的 head `1504753` 通过 CI `44982778242`，Node `22.23.4` 上重跑 `pnpm quality:audit` 零豁免通过。评论型 Review `6013292875` 记录了复核。GitHub 拒绝作者自批，按维护者指示用现有管理员权限 squash 合入 `origin/main`，合并提交为 `1a4d677`，对应主干 CI `45044729130` 已通过。
+- 入站 `wsyhuat/main` 的 `f98be0d` 七个路径与合并前主干内容一致（已吸收为 `6a80906`），`d89b87e` 的剩余差异为 fork 落后。#297 保持开放，已回写审查结果。本次未执行生产部署或发版。

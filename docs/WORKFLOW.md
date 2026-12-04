@@ -18,8 +18,8 @@
     - **本文件 `§4 任务看板`** = **历史看板**：T-001..T-038 已冻结，只读不改不新增行。
     - **本文件 `§7.4 协作日志`** 与 **`.agent/STATE.md` / `.agent/HANDOFF.md`** = 接力记录（追加式，只增不减）。
       冲突时的优先级：**真实代码与配置 > 已落盘的 `DECISIONS.md`（D-\*）> Issue 正文与最新评论 > `PLAN.md` > 本文件 `§4`。**
-3. **小步提交：** 每个任务独立分支、独立 PR，PR 描述必须关联看板任务编号（`Closes #xxx` 或 `Ref: WORKFLOW-Tx`）。
-4. **门禁不绕：** 未通过 `§6 质量门禁` 不得标记 Done，不直接 push 到 `main`。
+3. **小步提交：** 每个任务独立分支、独立 PR，PR 描述必须关联看板任务编号（`Closes #xxx` 或 `Ref: WORKFLOW-Tx`）。维护者本人直推的例外见 §5。
+4. **门禁不绕：** 未通过 `§6 质量门禁` 不得标记 Done，推送 `main` 须符合 §5。
 5. **多 Agent 互斥：** 同一任务同一时间只允许一个 Agent 认领（见 `§7`）。
 6. **入站远程巡检（inbound）：** 「同步远程」不等于「追平 `origin`」。**每一轮开工必须逐 remote 列出「对方有、我没有」的提交**，输出非空则**必须**登记为以下三者之一（写进 `.agent/STATE.md` 或建/更新 Issue），**不允许无声略过**：
 
@@ -137,7 +137,8 @@
 - **分支命名：** `type/area/desc`，如 `feat/worker/auto-deploy`、`fix/docs/theme-light`、`chore/ci/bundle-budget`
 - **提交信息：** Conventional Commits，`feat: ...` / `fix: ...` / `chore: ...` / `docs: ...`
 - **PR 要求：** 标题 `[T-xxx] 简述`，正文含 `Ref: T-xxx` + 改动摘要 + 验证证据（`lint/typecheck/test/build` 日志粘贴）
-- **禁止：** 直接 push `main`；一个 PR 混多个 T-xxx；无验证证据的 PR
+- **禁止：** Agent 直接 push `main`（协作记录按 D-008 执行）；一个 PR 混多个 T-xxx；无验证证据的 PR
+- **维护者本人直推：** `zhangjszs` 可用管理员账号直接 push 自己的提交到 `main`，无需开 PR。§6 适用的验证仍须通过。
 
 ---
 
@@ -413,6 +414,8 @@ pnpm quality:audit     # 依赖审计门禁（见下）——取代旧的 `pnpm 
 | 2026-10-27 | executor-round-115（补记，写入于2026-11-06） | 第115轮执行会话交接链补记：PR291（#289快捷键切换）合入54cdf01、PR290（metrics）合入d3d04f9；#289 1.7全字段报告（2026-10-27T11:48:26Z）与#279/#262补充报告当时已留，会话未正常收尾，漏写日报/STATE/HANDOFF/本节行 | 本行系Planner第116轮指令要求的追加式更正，据其核验结果转述（评论6634076909–6634081684、git log/HEAD reflog），非当日写入；DIARY/2026-10-27.md同日追加同源补记，历史行不改写不重排。 |
 | 2026-11-06 | executor-round-117 | 第117轮执行会话串行推进今日3队列：①#295因上游10-30新出glob/minimatch安全通告致PR274 Audit Dependencies门禁红线拦截转blocked（报告6688407297，零代码修改，新建auto-discovered #297）；②#292只读定位完成转in-review（报告6688629454，7条内联脚本逐条定位sha256/组件映射，证实ReadingProgress受损，评估4修法方向，零代码修改）；③#296只读对照报告完成转in-review（报告6688733164，dry-run exit0，明确双口径P95均为632s>360s持续超标实证，定义3条触发条件，零代码修改） | git diff src为空，零生产代码变更；本地check-duration-budget.mjs --dry-run exit0、pnpm quality:audit实测exit1复现门禁拦截；Playwright实测原生Chromium证实CSP SPA导航拦截7条及ReadingProgress失效；TASKS.md镜像同步；STATE/HANDOFF整体重写；创建DIARY/2026-11-06.md；无部署（发版未合入）；收尾无未提交代码。 |
 | 2026-11-17 | executor-round-118 | 第118轮执行会话：真实Issue巡检ready=0/in-progress=0（#295 blocked、#292/#296 review、#297与#299未分诊、#101/#280 blocked、#197 needs-info），按2.1.3安静收尾，不领取任务、不改Issue状态、零代码/零部署 | 只读复核：audit-gate exit1且由2条变3条（新增astro GHSA-r3h5-4585-7x3w，patched≥7.4.7）；registry实测上游修复版glob14.0.6/rimraf6.1.4、minimatch11.0.9/@eslint/config-array0.23.6/eslint10.15.0、astro7.4.7(PR300)；main Pipeline42245424825 failure、PR300仅Audit Dependencies fail；生产单请求CSP nonce-xevWu1bMWsh8Xk10By5BLg与HTML27script一致、private；fetch0/pull --rebase128（外来4文件WIP）、HEAD=origin/main=b04c3e6；inbound两条为已知误报、fork workflow差异属对落后；无全量门禁/部署（零代码变更）。 |
+| 2026-11-22 | planning-architecture | 架构审查分诊：复用 #297/#295/#101/#292 与 PR #300，新建 #301–#313；未认领或实施 | `origin/main` 与审查基线同为 `26de9c7`；分页去重 125 个 Issue、174 个 PR；精准 SHA 审计仍有三条阻塞，#297 先行，#306 待其依赖/Node 基线；#303 等 #292 报告验收，#307 等 #302 发布契约。生产只读确认 404 头体 nonce 不一致且声明公开缓存、未审核新闻可达；暂停任何部署，预览不得使用生产命令。inbound `f98be0d` 七路径无差异（已吸收于 `6a80906`），`d89b87e` 的剩余差异为 fork 落后，不移植。未提交、未推送、未改代码、未开 PR 或合并。 |
+| 2026-11-23 | codex | 复核并合并 #297 的 PR #314 | PR head `1504753` 全量 CI `44982778242` 通过，重跑审计零豁免通过。作者账号自批被 GitHub 拒绝，评论型 Review `6013292875` 留痕，经维护者指示用现有管理员权限 squash 为 `1a4d677`。主干 CI `45044729130` 通过。本次未执行生产部署或发版。维护者本人使用 `zhangjszs` 可直接推送自己的提交。 |
 
 Agent 交接时，在 PR 评论或本节追加：
 
