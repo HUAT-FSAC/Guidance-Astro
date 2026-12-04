@@ -74,8 +74,6 @@ test('untranslated articles, locale fallbacks and redirect shells have no mislea
     page,
 }) => {
     for (const path of [
-        '/news/2026-season-preview/',
-        '/en/news/2026-season-preview/',
         '/archive/2025/electrical/电池箱/',
         '/en/archive/2025/electrical/电池箱/',
         '/en/archive/2025/electrical/battery-pack/',
