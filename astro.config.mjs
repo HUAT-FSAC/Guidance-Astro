@@ -6,13 +6,13 @@ import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
 import sidebar from './.config/sidebar.mjs'
 import filterKnownBuildWarnings from './src/integrations/filter-known-build-warnings'
-import dedupeCss from './src/integrations/dedupe-css'
 import searchRoutes from './src/integrations/search-routes'
 import {
     collectContentPagePaths,
     collectNonIndexablePagePaths,
 } from './src/integrations/sitemap-paths'
 import { siteRedirects } from './src/config/redirects'
+import { brandMetadata } from './src/config/brand-metadata'
 import purgecss from 'vite-plugin-purgecss'
 
 /** 站点正式域名（`site` 与 sitemap 的 `customPages` 共用同一来源） */
@@ -82,6 +82,21 @@ export default defineConfig({
     vite: {
         build: {
             cssCodeSplit: true,
+            rolldownOptions: {
+                output: {
+                    codeSplitting: {
+                        groups: [
+                            {
+                                // Keep the shared theme chooser separate from home styles in both builds.
+                                // Astro can then reuse the same CSS module groups without replacing
+                                // generated stylesheets or combining their cascade positions.
+                                name: 'theme-switcher-styles',
+                                test: /(?:^|[/\\])ThemeSwitcher\.astro\?.*\btype=style\b/,
+                            },
+                        ],
+                    },
+                },
+            },
         },
         resolve: {
             alias: {
@@ -169,7 +184,6 @@ export default defineConfig({
     redirects: siteRedirects,
     integrations: [
         filterKnownBuildWarnings(),
-        dedupeCss(),
         // 构建期搜索路由清单（#262 / D-022）：仅在 build 注入 /_search-manifest.json，
         // 索引由 scripts/search/build-index.ts 在 astro build 之后生成到 dist/client/pagefind。
         searchRoutes(),
@@ -207,15 +221,8 @@ export default defineConfig({
                 {
                     tag: 'meta',
                     attrs: {
-                        property: 'og:url',
-                        content: 'https://huat-fsac.eu.org',
-                    },
-                },
-                {
-                    tag: 'meta',
-                    attrs: {
                         property: 'og:image',
-                        content: 'https://huat-fsac.eu.org/og-image.jpg',
+                        content: new URL(brandMetadata.imagePath, SITE_URL).href,
                     },
                 },
                 /* 补齐 og:image 的尺寸与替代文本：
@@ -225,28 +232,28 @@ export default defineConfig({
                     tag: 'meta',
                     attrs: {
                         property: 'og:image:width',
-                        content: '1200',
+                        content: brandMetadata.imageWidth,
                     },
                 },
                 {
                     tag: 'meta',
                     attrs: {
                         property: 'og:image:height',
-                        content: '630',
+                        content: brandMetadata.imageHeight,
                     },
                 },
                 {
                     tag: 'meta',
                     attrs: {
                         property: 'og:image:alt',
-                        content: 'HUAT FSAC 东风 HUAT 无人驾驶车队',
+                        content: brandMetadata.imageAlt.zh,
                     },
                 },
                 {
                     tag: 'meta',
                     attrs: {
                         property: 'og:site_name',
-                        content: 'HUAT FSAC',
+                        content: brandMetadata.siteName,
                     },
                 },
                 {
@@ -260,7 +267,7 @@ export default defineConfig({
                     tag: 'meta',
                     attrs: {
                         name: 'twitter:image',
-                        content: 'https://huat-fsac.eu.org/og-image.jpg',
+                        content: new URL(brandMetadata.imagePath, SITE_URL).href,
                     },
                 },
                 // 性能优化：DNS 预解析
@@ -377,6 +384,7 @@ export default defineConfig({
             tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
             // 自定义组件覆盖
             components: {
+                Head: './src/components/overrides/Head.astro',
                 Header: './src/components/overrides/Header.astro',
                 Hero: './src/components/overrides/Hero.astro',
                 // 搜索弹窗生命周期修复（#262）：SPA 导航后重新初始化 PagefindUI 并清理监听

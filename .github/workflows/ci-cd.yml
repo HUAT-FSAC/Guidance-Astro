@@ -99,6 +99,10 @@ jobs:
               if: needs.changes.outputs.code_changed == 'true'
               run: pnpm exec tsc --noEmit
 
+            - name: Check Astro templates
+              if: needs.changes.outputs.code_changed == 'true'
+              run: pnpm exec astro check
+
             - name: Run audit gate
               if: needs.changes.outputs.code_changed == 'true'
               # #173: pnpm audit @ moderate + 带到期日的显式豁免清单（.config/audit-allowlist.json）。

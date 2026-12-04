@@ -6,9 +6,10 @@
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import ReadingProgress from "../docs/ReadingProgress.astro";
 import EditPageLink from "../docs/EditPageLink.astro";
+import { isHomePath } from "../../utils/navigation";
 
-// 检查是否是首页（不显示额外辅助组件）
-const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '';
+// 检查是否是首页（中英文首页均不显示文档辅助组件）
+const isHomePage = isHomePath(Astro.url.pathname);
 ---
 
 {/* 阅读进度条 - 仅在文档正文页面显示 */}
