@@ -180,4 +180,60 @@ describe('keyboard-nav-controller', () => {
         expect(isComponentInitialized('[data-keyboard-nav]')).toBe(true)
         document.dispatchEvent(new Event('astro:after-preparation'))
     })
+
+    it('ignores browser modifier shortcuts (Ctrl/Meta/Alt) and IME composition events', () => {
+        const navigate = vi.fn()
+        const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+        const cleanup = initKeyboardNavigation(root, {
+            isSmallScreen: () => false,
+            navigate,
+        })
+
+        for (const mod of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }]) {
+            for (const key of ['h', 'H', 'j', 'J', 't', 'T', '?', '/']) {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key, ...mod }))
+            }
+        }
+
+        const composingEvent = new KeyboardEvent('keydown', { key: 'j', isComposing: true })
+        document.dispatchEvent(composingEvent)
+
+        expect(navigate).not.toHaveBeenCalled()
+        expect(scrollToSpy).not.toHaveBeenCalled()
+        expect(root.dataset.visible).toBe('false')
+
+        if (typeof cleanup === 'function') cleanup()
+    })
+
+    it('derives basePath dynamically from data-keyboard-nav-locale across SPA locale switches', () => {
+        const navigate = vi.fn()
+        const zhRoot = document.createElement('div')
+        zhRoot.dataset.keyboardNavLocaleTest = 'true'
+        zhRoot.dataset.keyboardNavLocale = 'zh'
+        document.body.appendChild(zhRoot)
+
+        setupKeyboardNavLifecycle('[data-keyboard-nav-locale-test]', {
+            isSmallScreen: () => false,
+            navigate,
+        })
+
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'j' }))
+        expect(navigate).toHaveBeenLastCalledWith('/join/')
+
+        // Simulate ClientRouter navigation from '/' to '/en/'
+        document.dispatchEvent(new Event('astro:after-preparation'))
+        zhRoot.remove()
+        const enRoot = document.createElement('div')
+        enRoot.dataset.keyboardNavLocaleTest = 'true'
+        enRoot.dataset.keyboardNavLocale = 'en'
+        document.body.appendChild(enRoot)
+        document.dispatchEvent(new Event('astro:page-load'))
+
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'j' }))
+        expect(navigate).toHaveBeenLastCalledWith('/en/join/')
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'h' }))
+        expect(navigate).toHaveBeenLastCalledWith('/en/')
+
+        document.dispatchEvent(new Event('astro:after-preparation'))
+    })
 })
