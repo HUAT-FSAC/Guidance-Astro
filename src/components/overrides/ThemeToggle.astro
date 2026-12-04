@@ -35,61 +35,10 @@ const t = getTranslations(getLocaleFromPath(Astro.url.pathname))
     </span>
 </button>
 
-<script is:inline>
-;(function () {
-    function getStoredTheme() {
-        try {
-            return localStorage.getItem('starlight-theme') || 'dark';
-        } catch {
-            return 'dark';
-        }
-    }
+<script>
+    import { setupNavThemeToggleLifecycle } from '../../utils/theme-toggle-controller'
 
-    function getEffectiveTheme() {
-        const stored = getStoredTheme();
-        if (stored === 'auto') {
-            return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
-        return stored;
-    }
-
-    function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try {
-            localStorage.setItem('starlight-theme', theme);
-        } catch {}
-    }
-
-    function updateButtonState() {
-        const theme = getEffectiveTheme();
-        document.querySelectorAll('[data-nav-theme-toggle]').forEach((btn) => {
-            btn.setAttribute('data-current-scheme', theme);
-        });
-    }
-
-    function toggleTheme() {
-        const current = getEffectiveTheme();
-        const next = current === 'dark' ? 'light' : 'dark';
-        setTheme(next);
-        updateButtonState();
-    }
-
-    updateButtonState();
-    document.querySelectorAll('[data-nav-theme-toggle]').forEach((btn) => {
-        btn.addEventListener('click', toggleTheme);
-    });
-
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateButtonState);
-    }
-
-    document.addEventListener('astro:page-load', () => {
-        updateButtonState();
-        document.querySelectorAll('[data-nav-theme-toggle]').forEach((btn) => {
-            btn.addEventListener('click', toggleTheme);
-        });
-    });
-})()
+    setupNavThemeToggleLifecycle()
 </script>
 
 <style>
