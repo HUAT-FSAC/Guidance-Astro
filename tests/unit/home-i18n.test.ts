@@ -28,7 +28,7 @@ describe('home i18n', () => {
         const en = getHomeContent('en')
 
         expect(zh.sectionHeaders.features.label).not.toBe(en.sectionHeaders.features.label)
-        expect(zh.newsItems[0].title).not.toBe(en.newsItems[0].title)
+        expect(zh.hero.ctaText).not.toBe(en.hero.ctaText)
     })
 
     it('returns localized sponsor groups and falls back when En is missing', () => {
