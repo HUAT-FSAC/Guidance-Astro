@@ -5,6 +5,11 @@ import { z } from 'astro/zod'
 
 import { isNewsDate } from './data/news-publication'
 
+const uiTranslationsSchema = i18nSchema()
+
+export type StarlightTranslationKey = keyof typeof uiTranslationsSchema.shape
+export type StarlightTranslations = ReturnType<typeof uiTranslationsSchema.parse>
+
 export const collections = {
     docs: defineCollection({
         loader: docsLoader(),
@@ -19,5 +24,5 @@ export const collections = {
             }),
         }),
     }),
-    i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
+    i18n: defineCollection({ loader: i18nLoader(), schema: uiTranslationsSchema }),
 }
