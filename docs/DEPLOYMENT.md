@@ -54,7 +54,7 @@ pnpm build && pnpm exec wrangler deploy --config dist/server/wrangler.json
 
 (see `scripts/patch-cf-pages.mjs:22` and `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md:23`)
 
-This path also requires **Pages → Settings → Environment variables** `CLOUDFLARE_API_TOKEN` (Encrypt) + `CLOUDFLARE_ACCOUNT_ID` (Plaintext) for **both Production and Preview**. Agent-local `pnpm deploy:worker` is the current primary path; the Pages-build path is kept as fallback and for `Retry deployment` from the Dashboard.
+This path only applies to **Production (`main`)** fallback deployments and requires **Pages → Settings → Environment variables** `CLOUDFLARE_API_TOKEN` (Encrypt) + `CLOUDFLARE_ACCOUNT_ID` (Plaintext) on the **Production** environment only. Do **not** configure or use this command for Pages **Preview** builds, because `dist/server/wrangler.json` targets the production Worker `huat-fsac` (branch previews must use local `pnpm preview:ssr` on `http://127.0.0.1:8787/`, and isolated remote test deployments await `#301` and separate authorization). Agent-local `pnpm deploy:worker` is the current primary production path; the Pages-build path is kept only as a production fallback.
 
 ---
 
@@ -127,13 +127,23 @@ If `curl -sI https://huat-fsac.pages.dev/` returns 404, it is expected — SSR H
 
 ## Preview Deployments
 
-- PRs do **not** auto-deploy to Workers. CI runs `quality-gate` against `pnpm preview:ssr` (Playwright `tests/e2e/smoke.spec.ts`).
-- To preview a branch manually: `pnpm build && wrangler deploy --config dist/server/wrangler.json` from that branch (requires `wrangler login`) or use `wrangler dev`.
-- Workers preview URL: `https://huat-fsac.<account>.workers.dev/` (Response Headers should also contain CSP nonce).
+- **Local branch preview (current supported path)**: PRs and branches do **not** auto-deploy to Cloudflare Workers. CI runs `quality-gate` against local `pnpm preview:ssr`. To preview any checkout locally on loopback (`127.0.0.1:8787`):
+
+    ```bash
+    pnpm build
+    pnpm preview:ssr
+    # serves dist/server/entry.mjs locally at http://127.0.0.1:8787/
+    curl -sI http://127.0.0.1:8787/ | grep -i content-security-policy
+    ```
+
+- **Remote test Worker deployments (pending `#301`)**: Do **not** use `pnpm deploy:worker` or `wrangler deploy --config dist/server/wrangler.json` to preview a branch, and do **not** treat the production Worker, `https://huat-fsac.eu.org`, or its `workers.dev` subdomain as a branch preview target. Remote test Worker isolation and production-target rejection are tracked by `#301`; any remote test deployment must wait for `#301`'s isolated configuration and separate authorization.
+- **Production deployment (`main` only)**: Production releases continue to use the existing `main` flow (`pnpm deploy:worker` under existing production configuration and authorization, documented in **Deployment Path** and **Agent Auto-Deploy** above).
 
 ---
 
 ## Rollback
+
+Rollback applies to **production (`main`)** deployments on the production Worker `huat-fsac` (local branch previews via `pnpm preview:ssr` on `127.0.0.1:8787` do not publish remote Worker versions).
 
 ### Via Dashboard
 
@@ -147,27 +157,27 @@ wrangler deployments list --config dist/server/wrangler.json
 wrangler rollback --config dist/server/wrangler.json <deployment-id>
 ```
 
-For Pages-managed fallback: Pages → `huat-fsac` → Deployments → Retry / Rollback (re-invokes the Git build that runs `wrangler deploy`).
+For Pages-managed production fallback: Pages → `huat-fsac` → Deployments (**Production / `main` only**, never a branch Preview deployment) → Retry / Rollback (re-invokes the production Git build that runs `wrangler deploy`).
 
 ---
 
 ## Troubleshooting
 
-| Symptom                                  | Cause                                                         | Fix                                                                                                                        |
-| ---------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `Authentication error` in deploy job     | `CLOUDFLARE_API_TOKEN` missing or lacks Workers/KV/Pages Edit | Recreate token per task above; re-add to GitHub Secrets (and Pages env vars if using that path)                            |
-| `KV namespace` error                     | Token missing Workers KV Edit                                 | Add permission and recreate token                                                                                          |
-| `pages.dev` 404                          | SSR has no static HTML                                        | Expected — use `huat-fsac.eu.org` or `workers.dev`                                                                         |
-| CSP header missing after deploy          | Deployed static Pages bundle, not Worker                      | Ensure `wrangler deploy --config dist/server/wrangler.json` ran; check `dist/server/wrangler.json` `assets.binding` exists |
-| `pnpm: command not found` in Pages build | pnpm not in image                                             | Pages uses pnpm when `pnpm-lock.yaml` exists; retry build                                                                  |
+| Symptom                                  | Cause                                                         | Fix                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Authentication error` in deploy job     | `CLOUDFLARE_API_TOKEN` missing or lacks Workers/KV/Pages Edit | Recreate token per task above; re-add to GitHub Secrets (and Pages Production env vars if using the production fallback path) |
+| `KV namespace` error                     | Token missing Workers KV Edit                                 | Add permission and recreate token                                                                                             |
+| `pages.dev` 404                          | SSR has no static HTML                                        | Expected — use `https://huat-fsac.eu.org` for production, or `pnpm build && pnpm preview:ssr` (`http://127.0.0.1:8787/`)      |
+| CSP header missing after deploy          | Deployed static Pages bundle, not Worker                      | Ensure `wrangler deploy --config dist/server/wrangler.json` ran; check `dist/server/wrangler.json` `assets.binding` exists    |
+| `pnpm: command not found` in Pages build | pnpm not in image                                             | Pages uses pnpm when `pnpm-lock.yaml` exists; retry build                                                                     |
 
 ---
 
 ## Related Documentation
 
-- `docs/PROJECT_MANAGEMENT_MODEL.md:189` — release & deploy flow
+- `docs/PROJECT_MANAGEMENT_MODEL.md`「发布与部署流程」 — release & deploy flow
 - `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md` — step-by-step cutover (Tasks 1–6)
-- `docs/WORKFLOW.md:50` — stage 5 DoD (`curl -sI … nonce-`)
+- `docs/WORKFLOW.md` §3 阶段5 — stage 5 DoD (`curl -sI … nonce-`)
 - [Cloudflare Workers Docs](https://developers.cloudflare.com/workers/)
 - [Astro Cloudflare Adapter](https://docs.astro.build/en/guides/deploy/cloudflare/)
 - [Wrangler Deploy](https://developers.cloudflare.com/workers/wrangler/commands/#deploy)

@@ -2,19 +2,80 @@ name: CI/CD Pipeline
 
 on:
     push:
-        branches: [main, develop]
+        branches: [main]
     pull_request:
         branches: [main]
 
-# P0-5: 同分支新提交自动取消旧构建，同分支多次 push 不再全量跑完
+# 同分支新提交自动取消旧构建，避免多次 push 重复排队
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
-    lint:
-        name: Lint and Format
+    # 路径变更检测：仅改治理记录/非构建文档时跳过重型 build/test/E2E/LHCI，
+    # 仍跑 format:check 与 quality-gate（保持分支保护 required check 始终回报绿灯）。
+    changes:
+        name: Detect Changes
         runs-on: ubuntu-latest
+        outputs:
+            code_changed: ${{ steps.filter.outputs.code_changed }}
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7.0.1
+              with:
+                  fetch-depth: 0
+
+            - name: Classify changed files
+              id: filter
+              shell: bash
+              env:
+                  EVENT_NAME: ${{ github.event_name }}
+                  PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                  PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                  PUSH_BEFORE: ${{ github.event.before }}
+                  CURRENT_SHA: ${{ github.sha }}
+              run: |
+                  set -euo pipefail
+                  DOCS_ONLY_REGEX='^(\.agent/|docs/|openwiki/|\.github/.*\.md$|README(\.en)?\.md$|CHANGELOG\.md$|AGENTS\.md$|LICENSE$)'
+
+                  if [ "$EVENT_NAME" = "pull_request" ]; then
+                      CHANGED_FILES="$(git diff --name-only "${PR_BASE_SHA}...${PR_HEAD_SHA}" 2>/dev/null || git diff --name-only HEAD^1 HEAD 2>/dev/null || true)"
+                  else
+                      if [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+                          echo "code_changed=true" >> "$GITHUB_OUTPUT"
+                          echo "Base commit unavailable; falling back to full pipeline."
+                          exit 0
+                      fi
+                      CHANGED_FILES="$(git diff --name-only "$PUSH_BEFORE" "$CURRENT_SHA" || true)"
+                  fi
+
+                  if [ -z "$CHANGED_FILES" ]; then
+                      echo "code_changed=true" >> "$GITHUB_OUTPUT"
+                      echo "No diff list obtained; falling back to full pipeline."
+                      exit 0
+                  fi
+
+                  echo "Changed files:"
+                  echo "$CHANGED_FILES"
+
+                  CODE_CHANGED="false"
+                  while IFS= read -r file; do
+                      [ -z "$file" ] && continue
+                      if [[ ! "$file" =~ $DOCS_ONLY_REGEX ]]; then
+                          CODE_CHANGED="true"
+                          break
+                      fi
+                  done <<< "$CHANGED_FILES"
+
+                  echo "code_changed=${CODE_CHANGED}" >> "$GITHUB_OUTPUT"
+                  echo "Classified code_changed=${CODE_CHANGED}"
+
+    # 合并原 lint / typecheck / audit 三个短任务到单 runner，消除 2 次重复环境初始化与依赖安装，
+    # 全部门禁与严重级别不变（audit 仍按 D-011 走 moderate + allowlist）。
+    checks:
+        name: Static Checks (Lint/Format/Types/Audit)
+        runs-on: ubuntu-latest
+        needs: changes
 
         steps:
             - name: Checkout code
@@ -22,33 +83,37 @@ jobs:
 
             - name: Setup Node & pnpm
               uses: ./.github/actions/setup
-
-            - name: Run ESLint
-              run: pnpm lint
-
-            - name: Check theme text contrast tokens
-              run: pnpm quality:theme
 
             - name: Check formatting
               run: pnpm format:check
 
-    typecheck:
-        name: Type Check
-        runs-on: ubuntu-latest
+            - name: Run ESLint
+              if: needs.changes.outputs.code_changed == 'true'
+              run: pnpm lint
 
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
+            - name: Check theme text contrast tokens
+              if: needs.changes.outputs.code_changed == 'true'
+              run: pnpm quality:theme
 
             - name: Run type check
+              if: needs.changes.outputs.code_changed == 'true'
               run: pnpm exec tsc --noEmit
+
+            - name: Check Astro templates
+              if: needs.changes.outputs.code_changed == 'true'
+              run: pnpm exec astro check
+
+            - name: Run audit gate
+              if: needs.changes.outputs.code_changed == 'true'
+              # #173: pnpm audit @ moderate + 带到期日的显式豁免清单（.config/audit-allowlist.json）。
+              # 未知公告仍失败；条目到期也失败。
+              run: pnpm quality:audit
 
     test:
         name: Tests
         runs-on: ubuntu-latest
+        needs: changes
+        if: needs.changes.outputs.code_changed == 'true'
 
         steps:
             - name: Checkout code
@@ -68,27 +133,13 @@ jobs:
                   fail_ci_if_error: false
                   token: ${{ secrets.CODECOV_TOKEN }}
 
-    audit:
-        name: Audit Dependencies
-        runs-on: ubuntu-latest
-
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
-
-            - name: Run audit gate
-              # #173: pnpm audit @ moderate + 带到期日的显式豁免清单（.config/audit-allowlist.json）。
-              # 未知公告仍失败；条目到期也失败。级别与旧行为一致。
-              run: pnpm quality:audit
-
+    # 构建后原地校验 SSR 产物与 bundle/route 预算（合并原 preview 与 quality-budget 两个独立 runner），
+    # 预算超标在上传 dist 与拉起浏览器 job 前快速失败。
     build:
-        name: Build
+        name: Build & Budget
         runs-on: ubuntu-latest
-        # P0-6: 只等测试与类型（构建输入），lint/audit 并行跑但不阻塞构建
-        needs: [test, typecheck]
+        needs: [changes, checks, test]
+        if: needs.changes.outputs.code_changed == 'true'
 
         steps:
             - name: Checkout code
@@ -100,32 +151,12 @@ jobs:
             - name: Build project
               run: pnpm build
 
-            - name: Upload build artifacts
-              uses: actions/upload-artifact@v7
-              with:
-                  name: dist
-                  path: dist
-                  retention-days: 7
-
-    # P0-1: 原 quality-gate 单 job 串行（bundle+routes+E2E+LHCI 共 299s）拆为三并行 job，
-    # 耗时取 max 而非 sum；末尾 quality-gate 聚合 job 保留 job id（分支保护 required check）。
-    quality-budget:
-        name: Quality Budget
-        runs-on: ubuntu-latest
-        needs: build
-
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
-
-            - name: Download build artifacts
-              uses: actions/download-artifact@v8
-              with:
-                  name: dist
-                  path: dist
+            - name: Verify SSR build artifacts
+              shell: bash
+              run: |
+                  test -f dist/server/entry.mjs || (echo "Missing dist/server/entry.mjs" && exit 1)
+                  test -f dist/server/wrangler.json || (echo "Missing dist/server/wrangler.json" && exit 1)
+                  echo "SSR build artifacts verified."
 
             - name: Run bundle budget check
               run: pnpm quality:bundle
@@ -133,15 +164,20 @@ jobs:
             - name: Run route-level budget check
               run: pnpm quality:routes
 
+            - name: Upload build artifacts
+              uses: actions/upload-artifact@v7
+              with:
+                  name: dist
+                  path: dist
+                  retention-days: 7
+
+    # 单 runner + 4 workers 一次性跑完全量 E2E（当前共 ~52 用例）：
+    # 消除 2 分片重复初始化、重复跑 smoke.spec.ts 以及缓存命中时重复 apt-get install-deps 长尾（#299）。
     quality-e2e:
         name: Quality E2E
         runs-on: ubuntu-latest
-        needs: build
-        # P0-2: E2E 二分片并行（67s -> 约 35s）；fail-fast:false 让两分片独立上报
-        strategy:
-            fail-fast: false
-            matrix:
-                shard: ['1/2', '2/2']
+        needs: [changes, build]
+        if: needs.changes.outputs.code_changed == 'true'
 
         steps:
             - name: Checkout code
@@ -156,9 +192,9 @@ jobs:
                   name: dist
                   path: dist
 
-            # P0-3: 缓存 Playwright 浏览器（~150MB），命中时 install 约 2s（原 19s）
-            # key 绑定 chromium 版本，升级 Playwright 时同步改 key 后缀
+            # 缓存 Playwright Chromium（~270MB），key 绑定版本号；升级 Playwright 时同步更新后缀
             - name: Cache Playwright browsers
+              id: playwright-cache
               uses: actions/cache@v6
               with:
                   path: ~/.cache/ms-playwright
@@ -167,37 +203,21 @@ jobs:
                       ${{ runner.os }}-playwright-
 
             - name: Install Playwright browser
+              if: steps.playwright-cache.outputs.cache-hit != 'true'
               run: pnpm exec playwright install --with-deps chromium
 
-            - name: Verify dist contents
-              run: |
-                  echo "Current directory: $(pwd)"
-                  echo "Dist directory listing:"
-                  ls -la dist/client/ | head -n 20
-                  echo "---"
-                  ls -la dist/server/ | head -n 10
-                  test -f dist/server/entry.mjs && echo "dist/server/entry.mjs exists" || echo "dist/server/entry.mjs MISSING"
-              shell: bash
-
-            # P0-7: smoke 先行 fast-fail——冒烟失败则本分片直接停止，不跑全量
-            - name: Run E2E smoke (fast-fail)
+            - name: Run E2E tests
               env:
                   PLAYWRIGHT_BASE_URL: http://127.0.0.1:8787
                   PLAYWRIGHT_REUSE_SERVER: 'false'
                   PLAYWRIGHT_WEB_SERVER_COMMAND: 'pnpm preview:ssr'
-              run: pnpm exec playwright test smoke.spec.ts --config=.config/playwright.config.ts
-
-            - name: Run E2E tests (shard ${{ matrix.shard }})
-              env:
-                  PLAYWRIGHT_BASE_URL: http://127.0.0.1:8787
-                  PLAYWRIGHT_REUSE_SERVER: 'false'
-                  PLAYWRIGHT_WEB_SERVER_COMMAND: 'pnpm preview:ssr'
-              run: pnpm exec playwright test --config=.config/playwright.config.ts --shard=${{ matrix.shard }}
+              run: pnpm exec playwright test --config=.config/playwright.config.ts
 
     quality-lhci:
         name: Quality LHCI
         runs-on: ubuntu-latest
-        needs: build
+        needs: [changes, build]
+        if: needs.changes.outputs.code_changed == 'true'
 
         steps:
             - name: Checkout code
@@ -212,36 +232,63 @@ jobs:
                   name: dist
                   path: dist
 
-            # LHCI 分档：PR 只跑首页 1 URL x 1 次（约 15~30s），main/push 全量 4 URL x 3 次
+            - name: Check Lighthouse credential isolation
+              run: node scripts/quality/check-lhci-credentials.mjs
+
+            # LHCI 分档：PR 跑首页 1 URL x 3 次（~60s），main/push 跑全量 4 URL x 3 次（~150s）；
+            # upload.target=filesystem，无需 GitHub App 凭据。
             - name: Run Lighthouse CI (PR fast lane)
               if: github.event_name == 'pull_request'
               run: |
                   pnpm dlx @lhci/cli@0.15.1 collect --config=.config/lighthouserc.pr.json
                   pnpm dlx @lhci/cli@0.15.1 assert --config=.config/lighthouserc.pr.json
-              env:
-                  LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 
             - name: Run Lighthouse CI (full suite)
               if: github.event_name != 'pull_request'
               run: |
                   pnpm dlx @lhci/cli@0.15.1 collect --config=.config/lighthouserc.json
                   pnpm dlx @lhci/cli@0.15.1 assert --config=.config/lighthouserc.json
-              env:
-                  LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 
     # 聚合 job：job id 必须保持 quality-gate（分支保护 required check context），
-    # 本身不跑测试，只等三个并行 job 全绿。
+    # 显式核对所有必需上游结果：纯文档变更要求 changes+checks 全绿，代码变更要求全链路全绿。
     quality-gate:
         name: Quality Gate (E2E/LHCI/Budget)
         runs-on: ubuntu-latest
-        needs: [quality-budget, quality-e2e, quality-lhci]
+        needs: [changes, checks, test, build, quality-e2e, quality-lhci]
+        if: always() && !cancelled()
 
         steps:
             - name: Aggregate quality results
-              run: echo "quality-budget / quality-e2e / quality-lhci all passed"
+              shell: bash
+              env:
+                  CODE_CHANGED: ${{ needs.changes.outputs.code_changed }}
+                  CHANGES_RESULT: ${{ needs.changes.result }}
+                  CHECKS_RESULT: ${{ needs.checks.result }}
+                  TEST_RESULT: ${{ needs.test.result }}
+                  BUILD_RESULT: ${{ needs.build.result }}
+                  E2E_RESULT: ${{ needs.quality-e2e.result }}
+                  LHCI_RESULT: ${{ needs.quality-lhci.result }}
+              run: |
+                  set -euo pipefail
+                  if [ "$CHANGES_RESULT" != "success" ] || [ "$CHECKS_RESULT" != "success" ]; then
+                      echo "::error::Upstream gate failed (changes=${CHANGES_RESULT}, checks=${CHECKS_RESULT})"
+                      exit 1
+                  fi
+                  if [ "$CODE_CHANGED" = "true" ]; then
+                      for pair in "test:${TEST_RESULT}" "build:${BUILD_RESULT}" "quality-e2e:${E2E_RESULT}" "quality-lhci:${LHCI_RESULT}"; do
+                          name="${pair%%:*}"
+                          status="${pair#*:}"
+                          if [ "$status" != "success" ]; then
+                              echo "::error::Required job ${name} did not succeed (result=${status})"
+                              exit 1
+                          fi
+                      done
+                      echo "All required checks (checks / test / build+budget / quality-e2e / quality-lhci) passed."
+                  else
+                      echo "Docs-only change: format check passed; heavy build/test/e2e/lhci skipped."
+                  fi
 
     # #228: quality-e2e / quality-lhci 失败时自动开 flaky-candidate Issue(只上报,不处置)。
-    # 新增 job,不改既有 job id 与 quality-gate 的 needs,分支保护上下文不受影响。
     report-flaky:
         name: Report flaky candidate
         if: failure() && (needs.quality-e2e.result == 'failure' || needs.quality-lhci.result == 'failure')
@@ -274,36 +321,3 @@ jobs:
                           '本 Issue 带 `flaky` 标签,不受 stale 自动关闭打扰。',
                       ].join('\n')
                       await github.rest.issues.create({ owner, repo, title, body, labels: ['flaky', 'area:quality', 'area:devops', 'type:task'] })
-
-    # deploy job 已于 2026-09-19 移出 CI:Cloudflare API Token Secret 暂不配置,
-    # 留在流水线里只会让每次 push 的 main 长红。线上部署改由 Agent/维护者在
-    # 本机执行 `pnpm deploy:worker`(wrangler OAuth),命令与验收见 docs/DEPLOYMENT.md。
-    preview:
-        name: Preview Build
-        runs-on: ubuntu-latest
-        # P0-4: 只等 build，与 quality 链路并行；bundle 检查 quality-budget 已跑过，不重复
-        needs: [build]
-
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Node & pnpm
-              uses: ./.github/actions/setup
-
-            - name: Download build artifacts
-              uses: actions/download-artifact@v8
-              with:
-                  name: dist
-                  path: dist
-
-            - name: Check dist contents
-              run: |
-                  echo "Dist directory contents:"
-                  ls -la dist/client/
-                  echo "---"
-                  ls -la dist/server/
-                  test -f dist/server/entry.mjs || (echo "Missing dist/server/entry.mjs" && exit 1)
-                  test -f dist/server/wrangler.json || (echo "Missing dist/server/wrangler.json" && exit 1)
-                  echo "Build artifacts look good"
-              shell: bash

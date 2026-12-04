@@ -214,7 +214,7 @@ export default {
 - [ ] 中英文同步更新(或在 `en/` 加 `draft: true`)
 - [ ] 新增图片已压缩、已放到 `src/assets/docs/<年份>/<模块>/`
 - [ ] 修改了导航 → 已同步 `.config/sidebar.mjs`
-- [ ] 大改动 → 在 PR 描述里粘贴 `pnpm build` 输出最后 10 行
+- [ ] 大改动 → 在提交说明或 PR 描述里粘贴 `pnpm build` 输出最后 10 行
 
 ---
 
@@ -234,7 +234,7 @@ export default {
 ## 9. 测试编写规范
 
 > 来源:`docs/TEST_PERF.md` 阶段一(#219 清理 D1~D6、#223 重构 R1~R8)的血泪教训。
-> 新增测试默认遵守以下 5 条;违反需在 PR 描述中说明理由。
+> 新增测试默认遵守以下 5 条;违反需在提交说明或 PR 描述中说明理由。
 
 1. **纯函数 / 分支逻辑优先 Vitest** — 能不进浏览器就不进。
    实例:`tests/unit/sitemap-paths.test.ts:19`(纯函数 `docFilePathToSitePath` 直测,零 fixture)。

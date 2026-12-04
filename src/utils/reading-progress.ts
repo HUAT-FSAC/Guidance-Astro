@@ -1,262 +1,176 @@
-/**
- * 阅读进度持久化工具
- * 自动保存和恢复文档阅读位置
- */
+import { cleanupComponent, initComponent, setupComponentLifecycle } from './component-init'
 
-import { safeGetItem, safeSetItem } from './storage'
+export const READING_PROGRESS_SELECTOR = '.reading-progress-container'
 
-const STORAGE_KEY = 'huat-reading-progress'
-const MAX_ENTRIES = 100
-
-interface ReadingProgressEntry {
-    path: string
-    scrollPercent: number
-    scrollY: number
-    timestamp: number
-    title?: string
+export interface ReadingProgressElements {
+    progressFill: HTMLElement
+    progressPercent: HTMLElement
+    badge: HTMLElement | null
 }
 
-let progressCache: Map<string, ReadingProgressEntry> = new Map()
-let isSaving = false
-let saveTimeout: number | null = null
+let activeCleanup: (() => void) | null = null
+let lifecycleRegistered = false
+let lifecycleTeardown: (() => void) | null = null
 
 /**
- * 加载进度数据
+ * 计算当前文档阅读进度百分比（0–100）。
+ * 当可滚动高度 <= 0 时返回 100。
  */
-function loadProgress(): void {
-    try {
-        const stored = safeGetItem(STORAGE_KEY)
-        if (stored) {
-            const data: ReadingProgressEntry[] = JSON.parse(stored)
-            progressCache = new Map(data.map((entry) => [entry.path, entry]))
+export function computeScrollProgress(scrollTop: number, docHeight: number): number {
+    if (docHeight <= 0) {
+        return 100
+    }
+    const clampedScroll = Math.max(0, scrollTop)
+    return Math.min(100, Math.max(0, Math.round((clampedScroll / docHeight) * 100)))
+}
+
+/**
+ * 清理当前活动的阅读进度滚动监听与待执行帧。
+ */
+export function cleanupReadingProgress(): void {
+    if (activeCleanup) {
+        const fn = activeCleanup
+        activeCleanup = null
+        fn()
+    }
+}
+
+/**
+ * 在给定容器（或当前文档）初始化阅读进度条，返回清理函数。
+ */
+export function initReadingProgress(container?: HTMLElement): () => void {
+    cleanupReadingProgress()
+
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+        return () => {}
+    }
+
+    const scope: ParentNode = container ?? document
+    const progressFill =
+        scope.querySelector<HTMLElement>('#readingProgressFill') ??
+        document.getElementById('readingProgressFill')
+    const progressPercent =
+        scope.querySelector<HTMLElement>('#progressPercent') ??
+        document.getElementById('progressPercent')
+    const badge =
+        scope.querySelector<HTMLElement>('#readingTimeBadge') ??
+        document.getElementById('readingTimeBadge')
+
+    if (!progressFill || !progressPercent) {
+        return () => {}
+    }
+
+    let ticking = false
+    let rafId: number | null = null
+    let disposed = false
+
+    const updateProgress = () => {
+        if (disposed || !progressFill.isConnected || !progressPercent.isConnected) {
+            return
         }
-    } catch {
-        progressCache = new Map()
+
+        const scrollTop = window.scrollY
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight
+
+        if (docHeight <= 0) {
+            progressFill.style.width = '100%'
+            progressPercent.textContent = '100%'
+            return
+        }
+
+        const progress = computeScrollProgress(scrollTop, docHeight)
+        progressFill.style.width = `${progress}%`
+        progressPercent.textContent = `${progress}%`
+
+        if (badge) {
+            if (scrollTop > 200) {
+                badge.classList.add('scrolled')
+            } else {
+                badge.classList.remove('scrolled')
+            }
+        }
     }
-}
-
-/**
- * 保存进度数据
- */
-function saveProgress(): void {
-    if (isSaving) return
-    isSaving = true
-
-    try {
-        const entries = Array.from(progressCache.values())
-            .sort((a, b) => b.timestamp - a.timestamp)
-            .slice(0, MAX_ENTRIES)
-        safeSetItem(STORAGE_KEY, JSON.stringify(entries))
-    } catch {
-    } finally {
-        isSaving = false
-    }
-}
-
-/**
- * 防抖保存
- */
-function debouncedSave(): void {
-    if (saveTimeout) {
-        clearTimeout(saveTimeout)
-    }
-    saveTimeout = window.setTimeout(() => {
-        saveProgress()
-        saveTimeout = null
-    }, 500)
-}
-
-/**
- * 获取当前页面滚动百分比
- */
-function getScrollPercent(): number {
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
-    if (scrollHeight <= 0) return 0
-    return Math.round((window.scrollY / scrollHeight) * 100)
-}
-
-/**
- * 保存当前页面阅读进度
- */
-export function saveCurrentProgress(): void {
-    if (typeof window === 'undefined') return
-
-    const path = window.location.pathname
-    const scrollPercent = getScrollPercent()
-    const title = document.title
-
-    progressCache.set(path, {
-        path,
-        scrollPercent,
-        scrollY: window.scrollY,
-        timestamp: Date.now(),
-        title,
-    })
-
-    debouncedSave()
-}
-
-/**
- * 获取指定路径的阅读进度
- */
-export function getProgress(path: string): ReadingProgressEntry | undefined {
-    loadProgress()
-    return progressCache.get(path)
-}
-
-/**
- * 获取当前页面的阅读进度
- */
-export function getCurrentProgress(): ReadingProgressEntry | undefined {
-    if (typeof window === 'undefined') return undefined
-    return getProgress(window.location.pathname)
-}
-
-/**
- * 恢复当前页面的阅读进度
- */
-export function restoreCurrentProgress(options?: {
-    immediate?: boolean
-    threshold?: number
-}): boolean {
-    if (typeof window === 'undefined') return false
-
-    const { immediate = false, threshold = 5 } = options || {}
-    const progress = getCurrentProgress()
-
-    if (!progress || progress.scrollPercent < threshold) {
-        return false
-    }
-
-    const doRestore = () => {
-        window.scrollTo({
-            top: progress.scrollY,
-            behavior: immediate ? 'auto' : 'smooth',
-        })
-    }
-
-    if (immediate) {
-        doRestore()
-    } else {
-        requestAnimationFrame(() => {
-            setTimeout(doRestore, 100)
-        })
-    }
-
-    return true
-}
-
-/**
- * 获取所有阅读进度记录
- */
-export function getAllProgress(): ReadingProgressEntry[] {
-    loadProgress()
-    return Array.from(progressCache.values()).sort((a, b) => b.timestamp - a.timestamp)
-}
-
-/**
- * 清除指定路径的阅读进度
- */
-export function clearProgress(path: string): void {
-    loadProgress()
-    progressCache.delete(path)
-    saveProgress()
-}
-
-/**
- * 清除所有阅读进度
- */
-export function clearAllProgress(): void {
-    progressCache.clear()
-    saveProgress()
-}
-
-/**
- * 初始化阅读进度跟踪
- */
-export function initReadingProgress(): (() => void) | undefined {
-    if (typeof window === 'undefined') return undefined
-
-    loadProgress()
-
-    let scrollThrottle: number | null = null
 
     const handleScroll = () => {
-        if (scrollThrottle) return
-        scrollThrottle = window.setTimeout(() => {
-            saveCurrentProgress()
-            scrollThrottle = null
-        }, 200)
-    }
-
-    const handleBeforeUnload = () => {
-        saveCurrentProgress()
-        saveProgress()
+        if (disposed || ticking) {
+            return
+        }
+        ticking = true
+        rafId = window.requestAnimationFrame(() => {
+            rafId = null
+            ticking = false
+            updateProgress()
+        })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('beforeunload', handleBeforeUnload)
 
-    return () => {
-        window.removeEventListener('scroll', handleScroll)
-        window.removeEventListener('beforeunload', handleBeforeUnload)
-        if (scrollThrottle) clearTimeout(scrollThrottle)
-        if (saveTimeout) clearTimeout(saveTimeout)
-    }
-}
-
-/**
- * 格式化阅读进度显示
- */
-export function formatProgress(percent: number): string {
-    if (percent <= 0) return '未开始'
-    if (percent >= 100) return '已完成'
-    return `${percent}%`
-}
-
-/**
- * 格式化时间显示
- */
-export function formatTime(timestamp: number): string {
-    const now = Date.now()
-    const diff = now - timestamp
-
-    const minute = 60 * 1000
-    const hour = 60 * minute
-    const day = 24 * hour
-    const week = 7 * day
-
-    if (diff < minute) return '刚刚'
-    if (diff < hour) return `${Math.floor(diff / minute)} 分钟前`
-    if (diff < day) return `${Math.floor(diff / hour)} 小时前`
-    if (diff < week) return `${Math.floor(diff / day)} 天前`
-
-    const date = new Date(timestamp)
-    return date.toLocaleDateString('zh-CN', {
-        month: 'short',
-        day: 'numeric',
-    })
-}
-
-/**
- * 暴露到全局（便于调试）
- */
-if (typeof window !== 'undefined') {
-    ;(
-        window as unknown as {
-            huatReadingProgress?: {
-                save: typeof saveCurrentProgress
-                get: typeof getCurrentProgress
-                restore: typeof restoreCurrentProgress
-                getAll: typeof getAllProgress
-                clear: typeof clearAllProgress
-            }
+    const cleanup = () => {
+        if (disposed) {
+            return
         }
-    ).huatReadingProgress = {
-        save: saveCurrentProgress,
-        get: getCurrentProgress,
-        restore: restoreCurrentProgress,
-        getAll: getAllProgress,
-        clear: clearAllProgress,
+        disposed = true
+        window.removeEventListener('scroll', handleScroll)
+        if (rafId !== null) {
+            window.cancelAnimationFrame(rafId)
+            rafId = null
+        }
+        ticking = false
+        if (activeCleanup === cleanup) {
+            activeCleanup = null
+        }
     }
+
+    activeCleanup = cleanup
+    updateProgress()
+
+    return cleanup
+}
+
+/**
+ * 绑定阅读进度在整页加载与 Astro ClientRouter 客户端导航下的生命周期。
+ * 复用 setupComponentLifecycle 以确保构建产物走外部模块 chunk（符合 script-src 'self' CSP），
+ * 并在页面切换或离开文档页时必定清理上一页的 window scroll 监听。
+ */
+export function setupReadingProgressLifecycle(
+    selector: string = READING_PROGRESS_SELECTOR
+): () => void {
+    if (typeof document === 'undefined') {
+        return () => {}
+    }
+
+    if (lifecycleRegistered) {
+        initComponent(selector, initReadingProgress)
+        return lifecycleTeardown ?? (() => {})
+    }
+
+    lifecycleRegistered = true
+    setupComponentLifecycle(selector, initReadingProgress)
+
+    const handlePageLoad = () => {
+        if (!document.querySelector(selector)) {
+            cleanupReadingProgress()
+            return
+        }
+        initComponent(selector, initReadingProgress)
+    }
+
+    const handleBeforeLeave = () => {
+        cleanupComponent(selector)
+        cleanupReadingProgress()
+    }
+
+    document.addEventListener('astro:before-swap', handleBeforeLeave)
+    document.addEventListener('astro:page-load', handlePageLoad)
+
+    lifecycleTeardown = () => {
+        document.removeEventListener('astro:before-swap', handleBeforeLeave)
+        document.removeEventListener('astro:page-load', handlePageLoad)
+        cleanupComponent(selector)
+        cleanupReadingProgress()
+        lifecycleRegistered = false
+        lifecycleTeardown = null
+    }
+
+    return lifecycleTeardown
 }
