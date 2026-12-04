@@ -9,8 +9,9 @@ import Default from "@astrojs/starlight/components/PageFrame.astro";
 import ImageLightbox from "../docs/ImageLightbox.astro";
 import DocFloatingActions from "../docs/DocFloatingActions.astro";
 import ErrorBoundary from "../ErrorBoundary.astro";
+import { isHomePath } from "../../utils/navigation";
 
-const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const isHomePage = isHomePath(Astro.url.pathname);
 ---
 
 <ClientRouter />

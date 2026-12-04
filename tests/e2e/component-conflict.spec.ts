@@ -90,6 +90,17 @@ test.describe('首页组件协作', () => {
             expect(verticalDistance).toBeGreaterThanOrEqual(60) // 至少 60px 间距
         }
     })
+
+    test('英文首页 /en/ 识别为首页，不渲染文档悬浮组、阅读进度条或编辑链接', async ({ page }) => {
+        await page.goto('/en/')
+        await page.waitForLoadState('networkidle')
+
+        expect(await page.locator('.theme-switcher, .theme-toggle-container').count()).toBe(1)
+        expect(await page.locator('.doc-fab-group').count()).toBe(0)
+        expect(await page.locator('.scroll-progress').count()).toBe(1)
+        expect(await page.locator('.reading-progress-bar').count()).toBe(0)
+        expect(await page.locator('.edit-page-section, .edit-page-link').count()).toBe(0)
+    })
 })
 
 test.describe('文档页组件协作', () => {
