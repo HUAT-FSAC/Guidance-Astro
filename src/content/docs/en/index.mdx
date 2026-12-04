@@ -9,7 +9,6 @@ hero:
 
 import Hero from '../../../components/home/sections/Hero.astro'
 import Achievement from '../../../components/home/sections/Achievement.astro'
-import NewsSection from '../../../components/home/sections/NewsSection.astro'
 import FormulaStudentInfo from '../../../components/home/sections/FormulaStudentInfo.astro'
 import Stats from '../../../components/home/sections/Stats.astro'
 import Countdown from '../../../components/home/sections/Countdown.astro'
@@ -137,11 +136,7 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
     <Features items={home.featureCards} ariaLabel="Department navigation" />
 </section>
 
-<NewsSection
-    title="Latest News"
-    subtitle="Track the latest progress from the team"
-    news={home.newsItems}
-/>
+<TeamNews locale="en" />
 
 <section class="home-block">
     <div class="home-block-header">
@@ -152,8 +147,6 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
 </section>
 
 <Recruitment content={home.recruitment} href="/en/join/" />
-
-<TeamNews />
 
 <FormulaStudentInfo
     title={home.formulaStudentInfo.title}

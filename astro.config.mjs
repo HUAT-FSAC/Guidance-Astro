@@ -6,7 +6,6 @@ import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
 import sidebar from './.config/sidebar.mjs'
 import filterKnownBuildWarnings from './src/integrations/filter-known-build-warnings'
-import dedupeCss from './src/integrations/dedupe-css'
 import searchRoutes from './src/integrations/search-routes'
 import {
     collectContentPagePaths,
@@ -83,6 +82,21 @@ export default defineConfig({
     vite: {
         build: {
             cssCodeSplit: true,
+            rolldownOptions: {
+                output: {
+                    codeSplitting: {
+                        groups: [
+                            {
+                                // Keep the shared theme chooser separate from home styles in both builds.
+                                // Astro can then reuse the same CSS module groups without replacing
+                                // generated stylesheets or combining their cascade positions.
+                                name: 'theme-switcher-styles',
+                                test: /(?:^|[/\\])ThemeSwitcher\.astro\?.*\btype=style\b/,
+                            },
+                        ],
+                    },
+                },
+            },
         },
         resolve: {
             alias: {
@@ -170,7 +184,6 @@ export default defineConfig({
     redirects: siteRedirects,
     integrations: [
         filterKnownBuildWarnings(),
-        dedupeCss(),
         // 构建期搜索路由清单（#262 / D-022）：仅在 build 注入 /_search-manifest.json，
         // 索引由 scripts/search/build-index.ts 在 astro build 之后生成到 dist/client/pagefind。
         searchRoutes(),

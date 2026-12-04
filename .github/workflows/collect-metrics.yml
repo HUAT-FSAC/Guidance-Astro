@@ -2,8 +2,13 @@ name: Collect Project Metrics
 
 on:
   schedule:
-    - cron: '15 0 * * *'
+    # 每周一 00:15 UTC（与 dependabot / supply-chain-watch / duration-budget 统一周更节奏，减少每日自动 PR 噪音）
+    - cron: '15 0 * * 1'
   workflow_dispatch:
+
+concurrency:
+  group: collect-metrics
+  cancel-in-progress: true
 
 jobs:
   collect:
@@ -17,13 +22,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.0.0
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
 
       - name: Collect metrics snapshot
         run: node scripts/metrics/collect-github-metrics.mjs
