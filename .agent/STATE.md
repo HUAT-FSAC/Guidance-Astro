@@ -1,5 +1,17 @@
 # STATE
 
+## 2026-12-05 PR/分支清理（当前）
+
+- 更新时间：2026-12-05T00:59:44+08:00
+- 当前任务：无进行中实现。已合并 13 个 PR：#315–#317、#320、#324–#325、#333–#338、#340（#348 为本会话期间外部合并）；保留 5 个开放 PR：#293 metrics、#298/#186 dependabot majors、#274 release 1.4.0、#342 security pilot。
+- 分支：`main` @ `f875932`（与 `origin/main` 同步）；本地 WIP `wip/local-2026-12-04` @ `81fd058` 保存 Node 26 尝试与本地 agent 日志，未推送。
+- 清理：worktree 仅剩主树；本地分支 9 条；远端分支 16 条；已删除 28 条远端历史分支。批次验证 patch 保存在 `.tmp/batch-validation-staged-2026-12-04.patch`。
+- 阻塞：本机 wrangler OAuth 过期，设备流两次超时，生产尚未部署本轮变更；需在可交互终端 `wrangler login` 后执行 `pnpm deploy:worker`，并按 CSP nonce 判据验收。
+- 分支保护：required check 已从 `quality-gate` 修正为实际 check 名 `Quality Gate (E2E/LHCI/Budget)`；改 workflow job `name` 时需同步。
+- 注意：`main` 最新 CI 正在跑（#334 `f875932`），以 GitHub 结果为准。
+
+## 2026-11-30 快照（历史）
+
 - 更新时间：2026-11-30T00:08:00+08:00（Execution 2026-11-29 批量收尾）
 - 当前任务：无（本轮完成 8 项独立任务并全部转 `status:review`：`#304` / `#301` / `#327` / `#328` / `#329` / `#330` / `#332` / `#331`，当前 `ready=0`、`in-progress=0`）
 - 分支：`main`（已同步上一棒遗留的 `chore(agent)` 至 `origin/main`；本轮 8 条独立任务分支均已推送并开 PR #333–#340，远端完整 SHA `CI/CD Pipeline` 与 `Secret Scan` 全部 `success`）

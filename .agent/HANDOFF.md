@@ -1,6 +1,16 @@
 # HANDOFF
 
-## 本轮概要
+## 2026-12-05 PR/分支清理会话（当前）
+
+- 合并 13 个 PR：#315（搜索恢复）、#316（SEO 元数据）、#317（Web Vitals）、#320（SSR 500/404）、#324（部署文档）、#325（阅读进度）、#333（SW 缓存）、#334（部署隔离）、#335（搜索索引跨平台）、#336（ErrorBoundary）、#337（ThemeToggle）、#338（/en/ 首页）、#340（KeyboardNav）。#348 为本会话期间外部合并。
+- 保留 5 个开放 PR：#293 metrics、#298/#186 dependabot majors、#274 release-please 1.4.0、#342 security pilot（作者明确不合并）。
+- 清理：所有 worktree 已清除，仅剩主树；本地分支 9 条；远端分支 16 条；删除 28 条远端历史分支。
+- 主工作树原 9 个未提交文件已存 `wip/local-2026-12-04`（`81fd058`），`main` 已快进到 `f875932`。
+- 阻塞：Cloudflare wrangler OAuth 过期，设备授权两次超时；线上未部署本轮变更。下一步：`wrangler login` → `pnpm deploy:worker` → `curl -sI https://huat-fsac.eu.org/` 检查 `content-security-policy` 的 `script-src` 含 nonce。
+- 分支保护 required check 已修正为 `Quality Gate (E2E/LHCI/Budget)`；不要改回 `quality-gate`，除非 workflow job `name` 同步改回。
+- 待处理建议：#293 可等下次 metrics 调度覆盖；#298/#186 需专门升级；#274 按发版流程；#342 保持试点不动。
+
+## 本轮概要（2026-11-29 历史）
 
 2026-11-29 Execution 批量会话。开局同步推送上一棒遗留的 `chore(agent)` 提交（`2459ee5` / `b722893`）至 `origin/main` 并完成入站 `wsyhuat/main` 巡检（零新提交）。因 Planner `ready` 队列为空，按协作契约优先选取 2 项依赖满足且无冲突的高价值积压单（`#304` M5、`#301` P1），并经主动代码审查定位 6 项真实安全/正确性/跨平台构建缺陷建单（`#327`–`#332`），在隔离 `git worktree` 中串行交付全部 8 项独立 PR（#333–#340），8 张 PR 远端完整 `CI/CD Pipeline` 与 `Secret Scan` 全部 `success`，均已留执行报告、请求 `wsyhuat` 审查并转 `status:review`（未自行验收、合并、部署或关单）。
 
