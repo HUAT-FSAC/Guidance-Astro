@@ -56,14 +56,14 @@ const {
         )}
         <div class="error-actions">
             {allowRecover && (
-                <button class="error-recover" id="error-recover-btn">
+                <button class="error-recover" id="error-recover-btn" type="button">
                     🔄 {boundaryTexts.tryRecover}
                 </button>
             )}
-            <button class="error-retry" onclick="window.location.reload()">
+            <button class="error-retry" id="error-retry-btn" type="button">
                 {boundaryTexts.reloadPage}
             </button>
-            <button class="error-report" id="error-report-btn">
+            <button class="error-report" id="error-report-btn" type="button">
                 📝 {boundaryTexts.report}
             </button>
         </div>
@@ -71,137 +71,9 @@ const {
 </div>
 
 <script>
-    import { type ErrorInfo, ErrorType, registerErrorHandler, setupGlobalErrorHandlers } from "../utils/error-handler";
+    import { setupErrorBoundaryLifecycle } from "../utils/error-boundary-controller";
 
-    // 错误分类
-    type ErrorSeverity = 'recoverable' | 'fatal';
-
-    // 客户端所需的本地化文案（SSR 经容器 data-error-texts 注入，取不到时保持 DOM 原文案）
-    type BoundaryTexts = Partial<Record<
-        | 'badgeRecoverable' | 'badgeFatal' | 'title' | 'titleFatal'
-        | 'reportSubject' | 'reportErrorLabel' | 'reportPageLabel'
-        | 'reportTimeLabel' | 'reportBrowserLabel' | 'unknownError',
-        string
-    >>;
-
-    function readBoundaryTexts(): BoundaryTexts {
-        try {
-            const raw = document.getElementById("error-boundary")?.getAttribute("data-error-texts");
-            return raw ? (JSON.parse(raw) as BoundaryTexts) : {};
-        } catch {
-            return {};
-        }
-    }
-
-    const boundaryTexts = readBoundaryTexts();
-
-    function classifyError(error: ErrorInfo): ErrorSeverity {
-        // 网络错误和图片错误通常可恢复
-        if (error.type === ErrorType.NETWORK_ERROR || error.type === ErrorType.IMAGE_ERROR) {
-            return 'recoverable';
-        }
-        // 脚本错误根据消息判断
-        if (error.message?.includes('ChunkLoadError') || 
-            error.message?.includes('Loading chunk')) {
-            return 'recoverable';
-        }
-        return 'fatal';
-    }
-
-    // 上报错误到 Umami
-    function reportErrorToUmami(error: ErrorInfo, severity: ErrorSeverity) {
-        const umami = (window as unknown as { umami?: { track: (e: string, d: Record<string, unknown>) => void } }).umami;
-        if (umami?.track) {
-            umami.track('error-boundary', {
-                type: error.type,
-                severity,
-                message: error.message?.slice(0, 100),
-                url: error.url,
-            });
-        }
-    }
-
-    // 设置全局错误处理器
-    setupGlobalErrorHandlers();
-
-    // 使用 Symbol 防止重复清理
-    const cleanupSymbol = Symbol.for('errorBoundaryCleanup');
-    const controller = new AbortController();
-    let currentError: ErrorInfo | null = null;
-
-    // 注册错误处理器
-    const unregister = registerErrorHandler(ErrorType.COMPONENT_ERROR, (error: ErrorInfo) => {
-        const errorBoundary = document.getElementById("error-boundary");
-        if (!errorBoundary) return;
-
-        currentError = error;
-        const severity = classifyError(error);
-        
-        // 更新 UI 基于错误严重程度
-        const badge = document.getElementById("error-badge");
-        const icon = document.getElementById("error-icon");
-        const title = document.getElementById("error-title");
-        const recoverBtn = document.getElementById("error-recover-btn");
-        
-        if (severity === 'fatal') {
-            if (badge) {
-                if (boundaryTexts.badgeFatal) badge.textContent = boundaryTexts.badgeFatal;
-                badge.classList.add('fatal');
-            }
-            if (icon) icon.textContent = '💥';
-            if (title && boundaryTexts.titleFatal) title.textContent = boundaryTexts.titleFatal;
-            if (recoverBtn) recoverBtn.style.display = 'none';
-        } else {
-            if (badge) {
-                if (boundaryTexts.badgeRecoverable) badge.textContent = boundaryTexts.badgeRecoverable;
-                badge.classList.remove('fatal');
-            }
-            if (icon) icon.textContent = '⚠️';
-            if (title && boundaryTexts.title) title.textContent = boundaryTexts.title;
-            if (recoverBtn) recoverBtn.style.display = 'inline-flex';
-        }
-
-        const errorStack = document.getElementById("error-stack");
-        if (errorStack && error.stack) {
-            errorStack.textContent = error.stack;
-        }
-
-        reportErrorToUmami(error, severity);
-        errorBoundary.style.display = "flex";
-    });
-
-    // 恢复按钮处理
-    document.getElementById("error-recover-btn")?.addEventListener("click", () => {
-        const errorBoundary = document.getElementById("error-boundary");
-        if (errorBoundary) {
-            errorBoundary.style.display = "none";
-            currentError = null;
-        }
-    });
-
-    // 报告问题按钮
-    document.getElementById("error-report-btn")?.addEventListener("click", () => {
-        const subject = encodeURIComponent(boundaryTexts.reportSubject ?? '');
-        const body = encodeURIComponent(
-            `${boundaryTexts.reportErrorLabel ?? ''}:\n${currentError?.message || boundaryTexts.unknownError || ''}\n\n` +
-            `${boundaryTexts.reportPageLabel ?? ''}: ${window.location.href}\n` +
-            `${boundaryTexts.reportTimeLabel ?? ''}: ${new Date().toISOString()}\n` +
-            `${boundaryTexts.reportBrowserLabel ?? ''}: ${navigator.userAgent}`
-        );
-        window.open(`mailto:support@huat-fsac.eu.org?subject=${subject}&body=${body}`, '_blank');
-    });
-
-    // 统一清理函数
-    function cleanup() {
-        const win = window as unknown as { [key: symbol]: boolean };
-        if (win[cleanupSymbol]) return;
-        win[cleanupSymbol] = true;
-        unregister();
-        controller.abort();
-    }
-
-    document.addEventListener("astro:page-load", cleanup, { signal: controller.signal });
-    window.addEventListener("beforeunload", cleanup, { signal: controller.signal });
+    setupErrorBoundaryLifecycle();
 </script>
 
 <style>
