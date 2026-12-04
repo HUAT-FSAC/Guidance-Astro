@@ -286,7 +286,7 @@ content collection
 新模块接入时,请:
 
 1. 在 `docs/adr/` 新增 ADR,说明决策/备选/影响。
-2. 在 `docs/WORKFLOW.md §4` 追加任务编号,登记负责人与状态。
+2. 建 GitHub Issue 登记任务编号、负责人与状态。
 3. 同步 `docs/ARCHITECTURE.md` 目录树 / 流程图(本文件)。
 
 > 本文档为"系统地图",不是"用户文档"。给最终用户看的内容放在 `src/content/docs/`,
