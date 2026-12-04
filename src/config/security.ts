@@ -130,14 +130,20 @@ export const securityHeaders: SecurityHeader[] = [
 ]
 
 const CACHE_CONTROL_DEFAULT = 'public, max-age=3600, must-revalidate' // 1小时
-const CACHE_CONTROL_IMMUTABLE = 'public, max-age=31536000, immutable' // 1年，仅用于带哈希的 /_astro /pagefind
+const CACHE_CONTROL_IMMUTABLE = 'public, max-age=31536000, immutable' // 1年，仅用于真正内容哈希的 /_astro 与 Pagefind 分片
+const CACHE_CONTROL_REVALIDATE = 'public, max-age=0, must-revalidate' // 稳定入口与可替换媒体每次重验证（ETag / 304）
 const CACHE_CONTROL_SERVICE_WORKER = 'no-cache, no-store, must-revalidate'
 const CACHE_CONTROL_STATIC = 'public, max-age=604800, must-revalidate' // 7天
-// 图片：长期缓存但未哈希命名时用 must-revalidate 避免永久 stale（_headers 对 /assets 也同步此策略）
-// 原错误：所有 /assets 图片返回 max-age=0, must-revalidate，导致每次重校验，LCP 重复下载
-// 注意：此值与 public/_headers 中 /assets/* 需保持一致（Shotgun Surgery 但因 Cloudflare 静态资源不经 Worker，需双处配置）
-const CACHE_CONTROL_IMAGES = 'public, max-age=31536000, must-revalidate' // 1年 must-revalidate（未哈希，immutable 风险）
-const CACHE_CONTROL_FONTS = 'public, max-age=31536000, immutable' // 1年，带哈希的字体文件
+// 图片与 /assets/* 路径未带内容哈希，需通过 max-age=0, must-revalidate 保证同 URL 替换后立即重验证
+const CACHE_CONTROL_IMAGES = CACHE_CONTROL_REVALIDATE
+const CACHE_CONTROL_FONTS = 'public, max-age=31536000, immutable' // 1年，字体文件
+
+const HASHED_PAGEFIND_ASSET_RE =
+    /^\/pagefind\/(?:fragment\/[^/]+\.pf_fragment|index\/[^/]+\.pf_index|pagefind\.[^/]+\.pf_meta)$/
+
+export function isHashedPagefindAsset(pathname: string): boolean {
+    return HASHED_PAGEFIND_ASSET_RE.test(pathname)
+}
 
 function withHeaders(response: Response, apply: (headers: Headers) => void): Response {
     const headers = new Headers(response.headers)
@@ -194,12 +200,20 @@ export function getCacheControlHeader(pathname: string | undefined): string {
         return CACHE_CONTROL_SERVICE_WORKER
     }
 
-    if (pathname.startsWith('/_astro/') || pathname.startsWith('/pagefind/')) {
+    if (pathname.startsWith('/_astro/')) {
         return CACHE_CONTROL_IMMUTABLE
     }
 
-    // 图片资源
-    if (pathname.match(/\.(png|jpg|jpeg|gif|webp|avif|svg)$/i)) {
+    if (pathname.startsWith('/pagefind/')) {
+        return isHashedPagefindAsset(pathname) ? CACHE_CONTROL_IMMUTABLE : CACHE_CONTROL_REVALIDATE
+    }
+
+    if (pathname.startsWith('/assets/')) {
+        return CACHE_CONTROL_IMAGES
+    }
+
+    // 未带内容哈希的图片资源
+    if (pathname.match(/\.(png|jpg|jpeg|gif|webp|avif|svg|ico)$/i)) {
         return CACHE_CONTROL_IMAGES
     }
 

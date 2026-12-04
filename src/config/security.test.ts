@@ -39,12 +39,27 @@ describe('security headers', () => {
         expect(getCacheControlHeader('/sw.js')).toBe('no-cache, no-store, must-revalidate')
     })
 
-    it('returns an immutable cache policy for fingerprinted build assets', () => {
+    it('returns an immutable cache policy for fingerprinted build assets and revalidates stable Pagefind entries', () => {
         expect(getCacheControlHeader('/_astro/app.12345.js')).toBe(
             'public, max-age=31536000, immutable'
         )
-        expect(getCacheControlHeader('/pagefind/pagefind.js')).toBe(
+        expect(getCacheControlHeader('/pagefind/fragment/zh_abc123.pf_fragment')).toBe(
             'public, max-age=31536000, immutable'
+        )
+        expect(getCacheControlHeader('/pagefind/index/zh_abc123.pf_index')).toBe(
+            'public, max-age=31536000, immutable'
+        )
+        expect(getCacheControlHeader('/pagefind/pagefind.zh_abc123.pf_meta')).toBe(
+            'public, max-age=31536000, immutable'
+        )
+        expect(getCacheControlHeader('/pagefind/pagefind.js')).toBe(
+            'public, max-age=0, must-revalidate'
+        )
+        expect(getCacheControlHeader('/pagefind/pagefind-entry.json')).toBe(
+            'public, max-age=0, must-revalidate'
+        )
+        expect(getCacheControlHeader('/assets/2025-car.jpg')).toBe(
+            'public, max-age=0, must-revalidate'
         )
     })
 
