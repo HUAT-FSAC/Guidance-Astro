@@ -5,12 +5,11 @@
  */
 import Default from "@astrojs/starlight/components/PageTitle.astro";
 import Breadcrumbs from "../docs/Breadcrumbs.astro";
+import { isHomePath } from "../../utils/navigation";
 
 // 检查是否是首页（不显示面包屑与多余 h1）
 // Starlight 的 PageTitle 会渲染 <h1 id="_top">，首页已由 Hero 提供唯一 h1，需彻底不渲染而非 display:none
-const rawPath = Astro.url.pathname;
-const normalized = rawPath.replace(/\/+$/, '') || '/';
-const isHomePage = normalized === '/' || normalized === '/en';
+const isHomePage = isHomePath(Astro.url.pathname);
 const entryTemplate = (Astro.props as { entry?: { data?: { template?: string } } })?.entry?.data
     ?.template;
 const starlightTemplate = (Astro.props as unknown as { starlightRoute?: { entry?: { data?: { template?: string } } } })
