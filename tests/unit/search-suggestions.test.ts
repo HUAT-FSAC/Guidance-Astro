@@ -231,7 +231,7 @@ describe('search-suggestions', () => {
             expect(getRelevanceScore('HELLO', 'hello')).toBe(100) // case-insensitive
         })
 
-        it('highlights matches and escapes html', () => {
+        it('highlights matches and escapes html including quotes', () => {
             expect(highlightMatch('hello world', '')).toBe('hello world')
             expect(highlightMatch('hello world', '   ')).toBe('hello world')
             expect(highlightMatch('hello world', 'xyz')).toBe('hello world')
@@ -239,6 +239,58 @@ describe('search-suggestions', () => {
             expect(highlightMatch('hello hello', 'hello')).toContain('<mark')
             expect(escapeHtml('<script>alert(1)</script>')).not.toContain('<script>')
             expect(escapeHtml('a & b')).toContain('&amp;')
+            expect(escapeHtml('"ROS 2" \'setup\'')).toBe('&quot;ROS 2&quot; &#39;setup&#39;')
+        })
+
+        it('preserves quoted queries and blocks attribute injection in rendered suggestions', async () => {
+            const searchHistoryModule = await import('../../src/utils/search-history')
+            const maliciousQuery = '"ROS 2" onclick="window.__xss=1" data-evil=\'1\''
+            const spy = vi
+                .spyOn(searchHistoryModule, 'filterSearchHistory')
+                .mockReturnValue([{ id: 'h-quote', query: maliciousQuery, timestamp: 100 }])
+
+            const container = document.createElement('div')
+            document.body.appendChild(container)
+            const onSelect = vi.fn()
+            renderSearchSuggestions(container, 'ROS', onSelect)
+
+            const button = container.querySelector<HTMLButtonElement>('.search-suggestions-button')!
+            expect(button.getAttribute('onclick')).toBeNull()
+            expect(button.getAttribute('data-evil')).toBeNull()
+            expect(button.dataset.query).toBe(maliciousQuery)
+
+            button.click()
+            expect(onSelect).toHaveBeenCalledWith(maliciousQuery)
+            spy.mockReturnValue([])
+        })
+
+        it('does not preventDefault on ArrowDown/ArrowUp/Enter when list is empty or no item is active', () => {
+            const container = document.createElement('div')
+            const input = document.createElement('input')
+            document.body.appendChild(input)
+            document.body.appendChild(container)
+
+            const onSelect = vi.fn()
+            const cleanup = initSearchSuggestions(input, container, onSelect)
+
+            // Empty suggestion list: ArrowDown, ArrowUp, Enter must not call preventDefault
+            for (const key of ['ArrowDown', 'ArrowUp', 'Enter']) {
+                const ev = new KeyboardEvent('keydown', { key, cancelable: true })
+                input.dispatchEvent(ev)
+                expect(ev.defaultPrevented).toBe(false)
+            }
+
+            // Non-empty list without an active item: Enter must not be swallowed
+            renderSearchSuggestions(container, 'ROS', onSelect)
+            const enterWithoutActive = new KeyboardEvent('keydown', {
+                key: 'Enter',
+                cancelable: true,
+            })
+            input.dispatchEvent(enterWithoutActive)
+            expect(enterWithoutActive.defaultPrevented).toBe(false)
+            expect(onSelect).not.toHaveBeenCalled()
+
+            cleanup()
         })
     })
 })

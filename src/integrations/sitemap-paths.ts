@@ -22,6 +22,8 @@ import { join, relative } from 'node:path'
 
 import { slug as githubSlug } from 'github-slugger'
 
+import { newsArticleLocale, newsSourceIsDraft } from '../data/news-publication'
+
 const MARKDOWN_EXTENSION = /\.mdx?$/i
 const ASTRO_PAGE_EXTENSION = /\.astro$/i
 
@@ -152,6 +154,11 @@ export function isNoIndexPage(source: string): boolean {
 /** 收集 `src/content/docs` 下应进入 sitemap 的站点路径（去重、排序） */
 export function collectContentPagePaths(contentDir: string): string[] {
     const paths = listFiles(contentDir)
+        .filter((file) => {
+            const path = docFilePathToSitePath(file)
+            if (!path || !newsArticleLocale(path.slice(1, -1))) return true
+            return !newsSourceIsDraft(readFileSync(join(contentDir, file), 'utf8'))
+        })
         .map((file) => docFilePathToSitePath(file))
         .filter((path): path is string => path !== null)
     return Array.from(new Set(paths)).sort()

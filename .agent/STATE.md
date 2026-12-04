@@ -66,4 +66,8 @@
 ## 规范重构会话补记（2026-12-01；仅追加，不覆盖上方现场）
 
 - 「AGENTS.md 工程规范优化与重构」已直推 `main`：流程默认改为主干开发（常规改动验证 + 自审后直推，不建分支 / PR / Issue），详见新 `AGENTS.md` §1 与 HANDOFF 2026-12-01 段。
-- 本机（Linux）主工作树未提交 WIP 仍在（Node 22→26 五件套 + HANDOFF「架构治理给 Executor（2026-11-22）」追加段），本会话未动；上方「3 个未暂存损坏文件」事项系另一机器现场，仍待人类确认。lQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]`阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连`/labs/`/`/en/join/`也 404、仅`/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
+- 本机（Linux）主工作树未提交 WIP 仍在（Node 22→26 五件套 + HANDOFF「架构治理给 Executor（2026-11-22）」追加段），本会话未动；上方「3 个未暂存损坏文件」事项系另一机器现场，仍待人类确认。
+
+## 维护批补记（2026-12-01；仅追加）
+
+- 存量 PR 体检完成：21 张开放 PR 零 review + BEHIND/DIRTY，无一满足合并条件，未合并任何 PR；7 张低风险 PR 已 `update-branch`，#344 / #343 已按证据关闭；远端历史分支清理 21 条、保留 12 条；「架构治理（2026-11-22）」指令登记为已过期。证据与清单见 HANDOFF 对应段。lQ` 与 HTML 27 个 script nonce 一致 / private 缓存 / 清单 404。`pnpm format:check` exit 0；`pnpm build` 两次 exit 1（Astro 主构建 Complete、`[search-index]`阶段本地 wrangler dev 4 路径 404，strip proxy / 热启复测后连`/labs/`/`/en/join/`也 404、仅`/` 200）——判为本机 wrangler dev ASSETS / 路由绑定限制，非代码回归，不 reopen #262、不改脚本 / 配置；发版以远端完整 SHA CI 为准（#295 已留提示 6634313277）。未重跑全量单测 / E2E / LHCI / 部署；无代码 / 测试 / 验证脚本 / 合并 / 部署动作。ENV / 旧日报只读，inbound f98be0d 七路径内容级 diff 空、其余 38 文件属 fork 落后不引入。无 LOCK。
