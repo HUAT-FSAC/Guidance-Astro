@@ -19,7 +19,7 @@
 docs/
 ├── README.md                      # 本索引
 ├── ARCHITECTURE.md                # 系统架构与模块全景
-├── WORKFLOW.md                    # 开发流程与任务看板 SSOT
+├── WORKFLOW.md                    # 开发流程 SSOT（历史看板/协作日志已归档至 reports/archive）
 ├── DEPLOYMENT.md                  # 部署与回滚
 ├── ROADMAP.md                     # 路线图与演进方向
 ├── VERSION_CONTROL_POLICY.md      # 分支与发布
