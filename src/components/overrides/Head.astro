@@ -2,8 +2,20 @@
 import { getEntry } from 'astro:content'
 import { htmlRedirectShell } from '../../integrations/search-manifest-filter'
 
-const { head, isFallback } = Astro.locals.starlightRoute
-type HeadTag = (typeof head)[number]
+interface HeadTag {
+    tag: string
+    attrs?: Record<string, string | undefined>
+    content?: string
+}
+
+interface StarlightRouteData {
+    head: HeadTag[]
+    isFallback: boolean
+}
+
+const { head, isFallback } = (
+    Astro.locals as unknown as { starlightRoute: StarlightRouteData }
+).starlightRoute
 
 function isLanguageAlternate({ tag, attrs }: HeadTag): boolean {
     return tag === 'link' && attrs?.rel === 'alternate' && typeof attrs.hreflang === 'string'
