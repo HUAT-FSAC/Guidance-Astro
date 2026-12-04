@@ -81,6 +81,21 @@ export default defineConfig({
     vite: {
         build: {
             cssCodeSplit: true,
+            rolldownOptions: {
+                output: {
+                    codeSplitting: {
+                        groups: [
+                            {
+                                // Keep the shared theme chooser separate from home styles in both builds.
+                                // Astro can then reuse the same CSS module groups without replacing
+                                // generated stylesheets or combining their cascade positions.
+                                name: 'theme-switcher-styles',
+                                test: /(?:^|[/\\])ThemeSwitcher\.astro\?.*\btype=style\b/,
+                            },
+                        ],
+                    },
+                },
+            },
         },
         resolve: {
             alias: {

@@ -1,47 +1,44 @@
 ---
-const news = [
-    {
-        date: '2025-09-11',
-        title: '东风HUAT无人车队算法部纳新',
-        link: '#',
-    },
-    {
-        date: '2025-07-30',
-        title: '暑期第三次例会',
-        link: '#',
-    },
-    {
-        date: '2025-07-07',
-        title: '暑期车队安全与工作会议召开',
-        link: '#',
-    },
-    {
-        date: '2025-05-16',
-        title: '东风商用车公司领导视察无人车队',
-        link: '#',
-    },
-];
+import { getNewsFeed } from '../../../data/news'
+import type { NewsLocale } from '../../../data/news-publication'
+
+interface Props {
+    locale?: NewsLocale
+}
+
+const { locale = 'zh' } = Astro.props
+const news = await getNewsFeed(locale)
+const heading = locale === 'en' ? 'Team News' : '车队动态'
+const moreLabel = locale === 'en' ? 'View all news' : '查看更多'
+const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 ---
 
-<section class="news-section" aria-label="车队动态">
+<section class="news-section" aria-label={heading} data-news-feed>
     <div class="news-container">
         <div class="news-header">
-            <h2 class="news-title">车队动态</h2>
+            <h2 class="news-title">{heading}</h2>
             <div class="news-divider"></div>
         </div>
 
         <div class="news-list">
             {news.map((item) => (
-                <a href={item.link} class="news-item">
-                    <span class="news-date">{item.date}</span>
-                    <span class="news-text">{item.title}</span>
-                </a>
+                item.href ? (
+                    <a href={item.href} class="news-item">
+                        <time class="news-date" datetime={item.date}>{item.date}</time>
+                        <span class="news-text">{item.title}</span>
+                    </a>
+                ) : (
+                    <div class="news-item">
+                        <time class="news-date" datetime={item.date}>{item.date}</time>
+                        <span class="news-text">{item.title}</span>
+                    </div>
+                )
             ))}
         </div>
 
         <div class="news-more">
-            <a href="/news/" class="news-more-btn fs-cta-clip">
-                查看更多
+            <a href={newsPath} class="news-more-btn fs-cta-clip">
+                {moreLabel}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
             </a>
         </div>
@@ -111,13 +108,13 @@ const news = [
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .news-item:hover {
+        a.news-item:hover {
             transform: translateX(4px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
     }
 
-    .news-item:active {
+    a.news-item:active {
         transform: scale(0.99);
     }
 
