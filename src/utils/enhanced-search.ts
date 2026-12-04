@@ -218,15 +218,15 @@ export function renderSearchHistory(
         const li = document.createElement('li')
         li.className = 'search-history-item'
         li.innerHTML = `
-            <button class="search-history-query" data-query="${escapeHtml(item.query)}">
+            <button class="search-history-query" type="button">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <span>${escapeHtml(item.query)}</span>
-                <time>${formatSearchTime(item.timestamp)}</time>
+                <span></span>
+                <time></time>
             </button>
-            <button class="search-history-delete" data-id="${item.id}" aria-label="删除">
+            <button class="search-history-delete" type="button" aria-label="删除">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 6 6 18"></path>
                     <path d="m6 6 12 12"></path>
@@ -234,10 +234,16 @@ export function renderSearchHistory(
             </button>
         `
 
-        const queryBtn = li.querySelector('.search-history-query')
+        const queryBtn = li.querySelector<HTMLButtonElement>('.search-history-query')
         if (queryBtn) {
+            queryBtn.dataset.query = item.query
+            const querySpan = queryBtn.querySelector('span')
+            if (querySpan) querySpan.textContent = item.query
+            const timeEl = queryBtn.querySelector('time')
+            if (timeEl) timeEl.textContent = formatSearchTime(item.timestamp)
+
             queryBtn.addEventListener('click', () => {
-                const query = queryBtn.getAttribute('data-query') || ''
+                const query = queryBtn.dataset.query || ''
                 if (onSelect) {
                     onSelect(query)
                 } else {
@@ -246,11 +252,12 @@ export function renderSearchHistory(
             })
         }
 
-        const deleteBtn = li.querySelector('.search-history-delete')
+        const deleteBtn = li.querySelector<HTMLButtonElement>('.search-history-delete')
         if (deleteBtn) {
+            deleteBtn.dataset.id = item.id
             deleteBtn.addEventListener('click', (e) => {
                 e.stopPropagation()
-                const id = deleteBtn.getAttribute('data-id') || ''
+                const id = deleteBtn.dataset.id || ''
                 removeSearchHistory(id)
                 renderSearchHistory(container, onSelect)
             })
@@ -274,15 +281,6 @@ export function renderSearchHistory(
         })
         container.appendChild(clearBtn)
     }
-}
-
-/**
- * HTML 转义
- */
-function escapeHtml(text: string): string {
-    const div = document.createElement('div')
-    div.textContent = text
-    return div.innerHTML
 }
 
 /**

@@ -67,14 +67,6 @@ export interface SponsorGroup {
     items: SponsorItem[]
 }
 
-export interface NewsItem {
-    title: string
-    description: string
-    image: string
-    link: string
-    date?: string
-}
-
 export interface AchievementItem {
     badge?: string
     title: string
@@ -122,34 +114,6 @@ export const achievements: AchievementItem[] = [
         ctaText: '认识团队',
         ctaLink: '/team/',
         image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
-    },
-]
-
-// ==================== 新闻动态 ====================
-export const newsItems: NewsItem[] = [
-    {
-        title: '2024赛季圆满收官',
-        description:
-            '在本赛季的最后一场比赛中，我们取得了优异的成绩。感谢所有团队成员的辛勤付出和赞助商的大力支持！',
-        image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600',
-        link: '/news/2024-season-finale/',
-        date: '2024年12月',
-    },
-    {
-        title: '新一代赛车研发启动',
-        description:
-            '我们正式开始了新一代无人驾驶赛车的设计与研发工作，采用全新的感知融合方案和控制策略。',
-        image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600',
-        link: '/news/new-car-development/',
-        date: '2024年11月',
-    },
-    {
-        title: '技术分享：路径规划算法详解',
-        description:
-            '本期技术分享会上，规控组的同学为大家详细讲解了我们采用的路径规划算法及其优化过程。',
-        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600',
-        link: '/news/path-planning/',
-        date: '2024年10月',
     },
 ]
 
@@ -268,7 +232,6 @@ export interface HomeContent {
         contributors: { label: string; title: string }
     }
     featureCards: FeatureCardItem[]
-    newsItems: NewsItem[]
     seasonsLabels: { label: string; subtitle: string }
     recruitment: RecruitmentContent
     formulaStudentInfo: {
@@ -375,7 +338,6 @@ const zhHomeContent: HomeContent = {
             description: '无论你擅长什么，这里都有属于你的位置。',
         },
     ],
-    newsItems,
     seasonsLabels: { label: '关于赛车', subtitle: 'ABOUT THE RACE CAR' },
     recruitment: {
         badge: 'JOIN US',
@@ -445,32 +407,6 @@ const enHomeContentData: HomeContent = {
             icon: 'document',
             title: 'Join Us',
             description: 'No matter what you are good at, there is a place for you here.',
-        },
-    ],
-    newsItems: [
-        {
-            title: '2024 Season Wraps Up Successfully',
-            description:
-                'We achieved excellent results in the final race of this season. Thanks to all team members for their hard work and sponsors for their strong support!',
-            image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600',
-            link: '/en/news/2024-season-finale/',
-            date: 'Dec 2024',
-        },
-        {
-            title: 'Next-Gen Car Development Kicks Off',
-            description:
-                'We have officially started the design and development of our new autonomous race car, adopting a brand-new perception fusion solution and control strategy.',
-            image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600',
-            link: '/en/news/new-car-development/',
-            date: 'Nov 2024',
-        },
-        {
-            title: 'Tech Talk: Path Planning Algorithm Explained',
-            description:
-                'At this tech talk, the planning group explained in detail the path planning algorithm we use and its optimization process.',
-            image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600',
-            link: '/en/news/path-planning/',
-            date: 'Oct 2024',
         },
     ],
     seasonsLabels: { label: 'About the Car', subtitle: 'ABOUT THE RACE CAR' },
