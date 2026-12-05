@@ -87,6 +87,9 @@ jobs:
             - name: Check formatting
               run: pnpm format:check
 
+            - name: Check docs & governance invariants
+              run: pnpm quality:docs
+
             - name: Run ESLint
               if: needs.changes.outputs.code_changed == 'true'
               run: pnpm lint
