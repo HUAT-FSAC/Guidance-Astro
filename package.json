@@ -57,6 +57,7 @@
         "test:e2e:smoke": "playwright test smoke.spec.ts --config=.config/playwright.config.ts",
         "quality:audit": "node scripts/quality/audit-gate.mjs",
         "quality:bundle": "node scripts/quality/check-bundle-budget.mjs",
+        "quality:docs": "node scripts/quality/check-docs-governance.mjs",
         "quality:routes": "node scripts/quality/check-route-budget.mjs",
         "quality:theme": "node scripts/quality/check-theme-contrast.mjs",
         "assets:logo": "node scripts/quality/optimize-logo.mjs",
