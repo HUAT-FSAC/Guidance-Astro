@@ -1,26 +1,9 @@
-<!-- OPENWIKI:START -->
+# CLAUDE.md
 
-## OpenWiki
+本仓库的唯一权威工程契约位于根目录 [`AGENTS.md`](../AGENTS.md)，所有开发、验证、部署与安全边界均以该文件为准。
 
-This repository has a generated `openwiki/` evidence index. It is optional just-in-time context, not required startup reading.
+## 辅助协作入口（按需读取）
 
-- Treat source code and tests as authoritative. A brief's unknowns and review items are verification gaps, not automatic requirements.
-- Prefer the narrowest quiet validation that proves the changed behavior. Preserve complete failure output.
-
-The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.
-
-<!-- OPENWIKI:END -->
-
-## Agent skills
-
-### Issue tracker
-
-Issues live in GitHub Issues for HUAT-FSAC/Guidance-Astro. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Five canonical roles mapped 1:1 to label strings (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context layout — one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+- Issue 跟踪约定：[`docs/agents/issue-tracker.md`](../docs/agents/issue-tracker.md)
+- 标签映射：[`docs/agents/triage-labels.md`](../docs/agents/triage-labels.md)
+- 领域与 ADR 约定：[`docs/agents/domain.md`](../docs/agents/domain.md)（注：当前仓库无根级 `CONTEXT.md`，直接读 `docs/adr/` 与 `docs/ARCHITECTURE.md`）
