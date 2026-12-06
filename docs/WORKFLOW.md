@@ -92,7 +92,7 @@
 - **PR 例外（才开分支 + PR + 独立审查）：** 重大架构变更、安全关键修改、破坏性变更（`BREAKING CHANGE`）、复杂迁移、与并行任务冲突、需要独立审查的改动。此时分支命名 `type/area/desc`（如 `feat/worker/auto-deploy`），PR 标题简述、正文含 `Ref: <Issue>`（有 Issue 时）+ 改动摘要 + 验证证据（`lint/typecheck/test/build` 日志粘贴）。
 - **PR 例外路径默认 Squash Merge**：与仓内历史一致（保留独立审计与回滚点，不改写共享历史；源自 #343 的未吸收点，2026-12-01 补入）。
 - **禁止：** force-push 或改写已推送历史；无验证证据的推送；一个 PR 混多个不相关变更；绕过质量门禁、分支保护或安全约束（简化流程不得以门禁为代价）。
-- **分支保护实况（2026-12）：** PR 路径要求 `quality-gate` 通过 + 1 个 approving review；`enforce_admins` 关闭，维护者/获授权 Agent 可直推 `main`，直推后仍须盯 `quality-gate`，红了立即修复或回滚。
+- **分支保护实况（2026-12）：** PR 路径要求 `Quality Gate (E2E/LHCI/Budget)`（job id `quality-gate`）通过 + 1 个 approving review；`enforce_admins` 关闭，维护者/获授权 Agent 可直推 `main`，直推后仍须盯 CI，红了立即修复或回滚。
 
 ---
 
@@ -103,6 +103,9 @@
 ```bash
 pnpm lint              # ESLint 无 error
 pnpm format:check      # Prettier 通过
+pnpm quality:docs      # 文档链接与仓库契约静态检查通过
+pnpm exec tsc --noEmit # TypeScript 类型检查通过
+pnpm exec astro check  # Astro 模板与类型检查通过
 pnpm test:run          # Vitest 通过
 pnpm test:e2e          # Playwright 关键路径通过（若改动涉及 UI/路由）
 pnpm build             # Astro 构建通过，产出 dist/server/entry.mjs

@@ -22,7 +22,7 @@
 
 经过全面代码审查，发现以下核心问题：
 
-1. **架构设计问题**: 首页([index.mdx](file:///d:/coding/FSAC/Guidance-Astro/src/content/docs/index.mdx))使用的[ShowcaseLab.astro](file:///d:/coding/FSAC/Guidance-Astro/src/components/home/sections/ShowcaseLab.astro)组件是一个**纯静态预览组件**，没有任何交互功能
+1. **架构设计问题**: 首页(`src/content/docs/index.mdx`)使用的`src/components/home/sections/ShowcaseLab.astro`组件是一个**纯静态预览组件**，没有任何交互功能
 2. **DOM结构不匹配**: 实际的交互式实验室在/showcase-dashboard/页面，但存在多个关键ID和data属性缺失
 3. **状态文本不一致**: 缓存状态显示"冷态"而非"缓存冷态"
 4. **命名不一致**: 紧急制动场景使用"执行确认"而非"执行器"
@@ -35,7 +35,7 @@
 
 #### 2.1.1 添加缺失的DOM元素
 
-**文件**: [showcase-dashboard.astro](file:///d:/coding/FSAC/Guidance-Astro/src/pages/showcase-dashboard.astro)
+**文件**: `src/pages/showcase-dashboard.astro`
 
 **修改内容**:
 
@@ -50,7 +50,7 @@
 
 #### 2.1.2 统一子系统命名
 
-**文件**: [showcase-lab.ts](file:///d:/coding/FSAC/Guidance-Astro/src/data/showcase-lab.ts)
+**文件**: `src/data/showcase-lab.ts`
 
 **修改内容**:
 
@@ -60,7 +60,7 @@
 
 #### 2.2.1 调整测试页面
 
-**文件**: [showcase-lab.spec.ts](file:///d:/coding/FSAC/Guidance-Astro/tests/e2e/showcase-lab.spec.ts)
+**文件**: `tests/e2e/showcase-lab.spec.ts`
 
 **修改内容**:
 
@@ -88,9 +88,9 @@
 
 ### 3.2 修改的文件清单
 
-1. [src/pages/showcase-dashboard.astro](file:///d:/coding/FSAC/Guidance-Astro/src/pages/showcase-dashboard.astro)
-2. [src/data/showcase-lab.ts](file:///d:/coding/FSAC/Guidance-Astro/src/data/showcase-lab.ts)
-3. [tests/e2e/showcase-lab.spec.ts](file:///d:/coding/FSAC/Guidance-Astro/tests/e2e/showcase-lab.spec.ts)
+1. `src/pages/showcase-dashboard.astro`
+2. `src/data/showcase-lab.ts`
+3. `tests/e2e/showcase-lab.spec.ts`
 
 ---
 
@@ -168,8 +168,8 @@ Running 16 tests using 16 workers
 
 ### 8.1 相关文档
 
-- [showcase-lab-design.md](file:///d:/coding/FSAC/Guidance-Astro/docs/plans/2026-03-18-showcase-lab-design.md)
-- [showcase-lab-plan.md](file:///d:/coding/FSAC/Guidance-Astro/docs/plans/2026-03-18-showcase-lab-plan.md)
+- `docs/plans/archive/2026-03-18-showcase-lab-design.md`
+- `docs/plans/archive/2026-03-18-showcase-lab-plan.md`
 
 ### 8.2 测试命令
 

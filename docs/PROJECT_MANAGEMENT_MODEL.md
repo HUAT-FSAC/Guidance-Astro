@@ -211,8 +211,8 @@ curl -sI https://huat-fsac.eu.org/ | grep -i content-security-policy
 ### 恢复全自动部署（当前未启用；T-001 曾完成，2026-09-19 按 T-033 移出 CI）
 
 - GitHub Actions 方案：按 `docs/DEPLOYMENT.md` 的「Restoring GitHub Actions auto-deploy」小节在仓库 Secrets 配置 `CLOUDFLARE_API_TOKEN`（`CLOUDFLARE_ACCOUNT_ID` **不需要**——`account_id` 已在 `wrangler.json:3`），把 deploy job 加回 `ci-cd.yml`（`git show 8475f88:.github/workflows/ci-cd.yml`），`push main` 即自动部署。
-- Pages Build 兜底：Pages 项目 → Settings → Environment variables 写入同名变量（Production + Preview 均勾选），`Retry deployment` 也会触发 `wrangler deploy`。
-- 详细切流与验 Mas: 见 [Worker SSR 部署计划](plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md) Task 1–5，验 收以 `curl -sI https://huat-fsac.eu.org/` 含 `nonce-` 为准。
+- Pages Build 兜底：Pages 项目 → Settings → Environment variables 仅在 **Production** 环境写入同名变量（切勿用于 Preview，见 `docs/DEPLOYMENT.md`），`Retry deployment` 也会触发 `wrangler deploy`。
+- 详细切流与验收：见 [Worker SSR 部署计划](plans/archive/2026-08-13-cloudflare-worker-ssr-deploy-plan.md) Task 1–5，验收以 `curl -sI https://huat-fsac.eu.org/` 的 `script-src` 含 `'nonce-…'` 为准。
 
 ---
 

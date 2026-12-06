@@ -24,22 +24,19 @@ docs/
 ├── ROADMAP.md                     # 路线图与演进方向
 ├── VERSION_CONTROL_POLICY.md      # 分支与发布
 ├── PROJECT_MANAGEMENT_MODEL.md    # 项目管理模型
-├── TODOLIST.md                    # 历史任务清单
 ├── CONTRIBUTING-content.md        # 内容编写指南（面向写文档的贡献者）
-├── HANDOFF-2026-09-19.md          # 历史交接快照（2026-09-19）
+├── TEST_PERF.md                   # CI 时长与测试性能基线
 ├── adr/                           # 架构决策记录
 ├── agents/                        # Agent 协作文档（domain / issue-tracker / triage-labels）
 ├── guides/                        # 操作指南
-├── plans/                         # 功能计划与设计（历史归档见 archive/）
-├── reports/                       # 实施 / 完成 / 归档报告
-└── components/                    # 组件说明
+├── plans/archive/                 # 历史功能计划与设计归档
+└── reports/                       # 历史归档报告与索引
 ```
 
 ## 常用入口
 
 - [部署说明](./DEPLOYMENT.md)
 - [分支与发布策略](./VERSION_CONTROL_POLICY.md)
-- [文档编写规范](./guides/document-management.md)
 - [技术报告索引](./reports/README.md)
 - [ADR 模板](./adr/000-template.md)
 

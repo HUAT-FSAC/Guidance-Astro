@@ -37,7 +37,7 @@ HUAT FSAC（湖北汽车工业学院方程式赛车队 / 东风 HUAT 无人驾�
 
 | 类别     | 选型                                                          |
 | -------- | ------------------------------------------------------------- |
-| 框架     | Astro 7.3（`output: 'server'`）                               |
+| 框架     | Astro 7.4（`output: 'server'`）                               |
 | 文档主题 | Starlight 0.41                                                |
 | 部署适配 | `@astrojs/cloudflare` 14 / Cloudflare Workers                 |
 | 语言     | TypeScript 6                                                  |
@@ -102,6 +102,8 @@ UMAMI_WEBSITE_ID=your-umami-website-id
 | `pnpm lint` / `pnpm lint:fix`       | ESLint 检查 / 自动修复                                                 |
 | `pnpm format` / `pnpm format:check` | Prettier 格式化 / 校验                                                 |
 | `pnpm exec tsc --noEmit`            | TypeScript 类型检查                                                    |
+| `pnpm exec astro check`             | Astro 模板与类型检查                                                   |
+| `pnpm quality:docs`                 | 文档链接与仓库契约静态检查                                             |
 | `pnpm test:run`                     | Vitest 单次运行                                                        |
 | `pnpm test:coverage`                | 覆盖率报告（语句/分支/函数/行均为 80%）                                |
 | `pnpm build && pnpm test:e2e`       | 构建后运行 Playwright E2E                                              |

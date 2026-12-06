@@ -11,7 +11,7 @@
 
 GitHub Branch Protection 实际配置（2026-12 核对）：
 
-- PR 路径：required check = `quality-gate`（strict），需 1 个 approving review（stale review 自动撤销）。
+- PR 路径：required check = `Quality Gate (E2E/LHCI/Budget)`（job id `quality-gate`，strict），需 1 个 approving review（stale review 自动撤销）。
 - `enforce_admins` 关闭：维护者与获其授权的 Agent 可绕过 PR 路径直推 `main`（主干开发的合法通道）。
 - 禁止 force-push 与删除分支；不强制签名与线性历史。
 

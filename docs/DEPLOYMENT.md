@@ -52,9 +52,9 @@ The Pages project `huat-fsac` has its Build Command patched to:
 pnpm build && pnpm exec wrangler deploy --config dist/server/wrangler.json
 ```
 
-(see `scripts/patch-cf-pages.mjs:22` and `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md:23`)
+(see `scripts/patch-cf-pages.mjs:22` and `docs/plans/archive/2026-08-13-cloudflare-worker-ssr-deploy-plan.md:23`)
 
-This path only applies to **Production (`main`)** fallback deployments and requires **Pages → Settings → Environment variables** `CLOUDFLARE_API_TOKEN` (Encrypt) + `CLOUDFLARE_ACCOUNT_ID` (Plaintext) on the **Production** environment only. Do **not** configure or use this command for Pages **Preview** builds, because `dist/server/wrangler.json` targets the production Worker `huat-fsac` (branch previews must use local `pnpm preview:ssr` on `http://127.0.0.1:8787/`, and isolated remote test deployments await `#301` and separate authorization). Agent-local `pnpm deploy:worker` is the current primary production path; the Pages-build path is kept only as a production fallback.
+This path only applies to **Production (`main`)** fallback deployments and requires **Pages → Settings → Environment variables** `CLOUDFLARE_API_TOKEN` (Encrypt) + `CLOUDFLARE_ACCOUNT_ID` (Plaintext) on the **Production** environment only. Do **not** configure or use this command for Pages **Preview** builds, because `dist/server/wrangler.json` targets the production Worker `huat-fsac` (branch previews must use local `pnpm preview:ssr` on `http://127.0.0.1:8787/`, or isolated preview deployment via `pnpm deploy:preview` per `docs/guides/PREVIEW_WORKER_ISOLATION.md`). Agent-local `pnpm deploy:worker` is the current primary production path; the Pages-build path is kept only as a production fallback.
 
 ---
 
@@ -136,7 +136,7 @@ If `curl -sI https://huat-fsac.pages.dev/` returns 404, it is expected — SSR H
     curl -sI http://127.0.0.1:8787/ | grep -i content-security-policy
     ```
 
-- **Remote test Worker deployments (pending `#301`)**: Do **not** use `pnpm deploy:worker` or `wrangler deploy --config dist/server/wrangler.json` to preview a branch, and do **not** treat the production Worker, `https://huat-fsac.eu.org`, or its `workers.dev` subdomain as a branch preview target. Remote test Worker isolation and production-target rejection are tracked by `#301`; any remote test deployment must wait for `#301`'s isolated configuration and separate authorization.
+- **Isolated remote test Worker deployments (`#301`, implemented)**: Do **not** use `pnpm deploy:worker` or `wrangler deploy --config dist/server/wrangler.json` to preview a branch, and do **not** treat the production Worker, `https://huat-fsac.eu.org`, or its `workers.dev` subdomain as a branch preview target. Use `pnpm deploy:preview -- --config <isolated-config>` with a dedicated non-production Worker config (fail-closed guard in `scripts/deploy/deploy-preview-worker.mjs`; see [`docs/guides/PREVIEW_WORKER_ISOLATION.md`](./guides/PREVIEW_WORKER_ISOLATION.md)).
 - **Production deployment (`main` only)**: Production releases continue to use the existing `main` flow (`pnpm deploy:worker` under existing production configuration and authorization, documented in **Deployment Path** and **Agent Auto-Deploy** above).
 
 ---
@@ -176,7 +176,7 @@ For Pages-managed production fallback: Pages → `huat-fsac` → Deployments (**
 ## Related Documentation
 
 - `docs/PROJECT_MANAGEMENT_MODEL.md`「发布与部署流程」 — release & deploy flow
-- `docs/plans/2026-08-13-cloudflare-worker-ssr-deploy-plan.md` — step-by-step cutover (Tasks 1–6)
+- `docs/plans/archive/2026-08-13-cloudflare-worker-ssr-deploy-plan.md` — step-by-step cutover (Tasks 1–6)
 - `docs/WORKFLOW.md` §3 阶段5 — stage 5 DoD (`curl -sI … nonce-`)
 - [Cloudflare Workers Docs](https://developers.cloudflare.com/workers/)
 - [Astro Cloudflare Adapter](https://docs.astro.build/en/guides/deploy/cloudflare/)

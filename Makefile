@@ -72,8 +72,9 @@ format-check: ## Prettier 校验
 	@pnpm format:check
 
 .PHONY: typecheck
-typecheck: ## TypeScript 类型检查
+typecheck: ## TypeScript 与 Astro 模板类型检查
 	@pnpm exec tsc --noEmit
+	@pnpm exec astro check
 
 .PHONY: test
 test: ## 监听模式跑 Vitest
@@ -120,7 +121,7 @@ reset: clean install ## clean + install(依赖坏了时救场)
 
 # ──────────────── 部署 ────────────────
 .PHONY: deploy
-deploy: build ## 构建并部署到 Cloudflare Workers(需 CLOUDFLARE_API_TOKEN；ACCOUNT_ID 由 wrangler.json 提供)
+deploy: ## 构建并部署到 Cloudflare Workers(pnpm deploy:worker 内含 build；ACCOUNT_ID 由 wrangler.json 提供)
 	@pnpm deploy:worker
 
 .PHONY: whoami
@@ -140,5 +141,5 @@ secret-scan: ## 本地 gitleaks 扫描(需先 install:https://github.com/gitleak
 	@gitleaks detect --no-banner --config .gitleaks.toml --verbose
 
 .PHONY: audit
-audit: ## pnpm 安全审计(与 CI Audit 门禁同口径 moderate)
-	@pnpm audit --audit-level=moderate
+audit: ## 依赖安全审计门禁(与 CI Audit 门禁同口径，含到期豁免清单)
+	@pnpm quality:audit

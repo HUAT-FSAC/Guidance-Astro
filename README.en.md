@@ -37,7 +37,7 @@ The site is both the team's public portal and a technical reference for members 
 
 | Area                        | Technology                                                    |
 | --------------------------- | ------------------------------------------------------------- |
-| Framework                   | Astro 7.3 (`output: 'server'`)                                |
+| Framework                   | Astro 7.4 (`output: 'server'`)                                |
 | Documentation theme         | Starlight 0.41                                                |
 | Deployment adapter          | `@astrojs/cloudflare` 14 / Cloudflare Workers                 |
 | Language                    | TypeScript 6                                                  |
@@ -102,6 +102,8 @@ UMAMI_WEBSITE_ID=your-umami-website-id
 | `pnpm lint` / `pnpm lint:fix`       | Run ESLint / apply fixes                                                                  |
 | `pnpm format` / `pnpm format:check` | Format with Prettier / check formatting                                                   |
 | `pnpm exec tsc --noEmit`            | Check TypeScript types                                                                    |
+| `pnpm exec astro check`             | Check Astro templates and types                                                           |
+| `pnpm quality:docs`                 | Validate doc links and repository governance invariants                                   |
 | `pnpm test:run`                     | Run Vitest once                                                                           |
 | `pnpm test:coverage`                | Generate coverage; statements, branches, functions, and lines each have an 80% threshold  |
 | `pnpm build && pnpm test:e2e`       | Build, then run Playwright E2E tests                                                      |
