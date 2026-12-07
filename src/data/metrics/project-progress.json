@@ -1,51 +1,51 @@
 {
-    "generatedAt": "2026-10-27T05:02:32.243Z",
+    "generatedAt": "2026-12-07T07:56:36.035Z",
     "repository": "HUAT-FSAC/Guidance-Astro",
     "windowDays": 30,
     "status": "ok",
     "metrics": {
-        "issueLeadTimeDays": 0.96,
-        "prCycleTimeDays": 0.67,
-        "issueCloseRatePercent": 98.86,
-        "prMergeRatePercent": 81.25,
-        "ciSuccessRatePercent": 58,
+        "issueLeadTimeDays": 13.39,
+        "prCycleTimeDays": 5.2,
+        "issueCloseRatePercent": 15.63,
+        "prMergeRatePercent": 82.14,
+        "ciSuccessRatePercent": 40,
         "wipIssueCount": 0,
-        "reviewIssueCount": 4,
-        "backlogIssueCount": 0
+        "reviewIssueCount": 10,
+        "backlogIssueCount": 6
     },
     "counts": {
-        "openIssueCount": 8,
-        "openPullRequestCount": 3,
-        "openedIssuesInWindow": 88,
-        "closedIssuesInWindow": 87,
-        "openedPullRequestsInWindow": 96,
-        "mergedPullRequestsInWindow": 78,
+        "openIssueCount": 34,
+        "openPullRequestCount": 5,
+        "openedIssuesInWindow": 32,
+        "closedIssuesInWindow": 5,
+        "openedPullRequestsInWindow": 28,
+        "mergedPullRequestsInWindow": 23,
         "ciRunsInWindow": 50,
         "ciFailedRunsInWindow": 8
     },
     "samples": {
-        "latestIssueUpdatedAt": "2026-10-26T13:34:35.000Z",
-        "latestMergedPullRequestAt": "2026-10-26T17:02:30.000Z"
+        "latestIssueUpdatedAt": "2026-12-07T03:28:54.000Z",
+        "latestMergedPullRequestAt": "2026-12-04T16:58:50.000Z"
     },
     "summary": {
-        "totalIssues": 119,
-        "closedIssues": 111,
-        "openIssues": 8,
-        "ciPassRate": 58
+        "totalIssues": 156,
+        "closedIssues": 122,
+        "openIssues": 34,
+        "ciPassRate": 40
     },
     "byStatus": {
-        "backlog": 0,
-        "ready": 2,
+        "backlog": 6,
+        "ready": 9,
         "inProgress": 0,
-        "review": 4,
-        "blocked": 2,
-        "done": 111
+        "review": 10,
+        "blocked": 9,
+        "done": 122
     },
     "byPriority": {
         "p0": 3,
         "p1": 16,
-        "p2": 33,
-        "p3": 32
+        "p2": 39,
+        "p3": 27
     },
     "milestones": [
         {
@@ -65,13 +65,20 @@
         {
             "title": "M4 开发入口与能力声明一致性",
             "description": "收敛已有搜索、开发配置与双语入口事实，不启动新功能。实际八成员：#266/#264/#263/#268/#270已由Planner验收关闭；#262为搜索完整AC验收父单（第109轮不通过、in-progress），#279窄屏可见检索、#281真实Starlight路由/英文收录为唯一整改实现子任务（ready）。父子分工不重复实现，不降低原AC。进度按REST成员列表+GraphQL双源核实为5closed/3open。完成信号：八成员全经Planner验收关闭，生产双语正文检索/窄屏可见交互/真实路由收录与SSR nonce保持一致，核实实际open归零后显式关闭，方可合PR274 minor。#101/#197/#280与majors不计入。原六成员汇总曾恢复正常；新增整改子任务后REST汇总又为2open/5closed而实际3/5，不能据此漏父单或缩范围。",
+            "status": "completed",
+            "completionRate": 100,
+            "dueDate": null
+        },
+        {
+            "title": "M5 站点正确性与验证基线",
+            "description": "消除已证实的依赖审计、模板类型、SSR 错误页、新闻发布与索引陈旧问题。成员 #297、#302–#307。GitHub 成员验收关闭归零后由 Planner 显式收口。",
             "status": "in-progress",
-            "completionRate": 67,
+            "completionRate": 13,
             "dueDate": null
         }
     ],
     "qualityMetrics": {
-        "lintErrors": 0,
+        "lintErrors": 1,
         "typeErrors": 0,
         "testCoverage": 95,
         "bundleSize": {
@@ -83,51 +90,51 @@
     "recentActivity": [
         {
             "type": "issue",
-            "title": "消除搜索异步初始化重入导致的重复 PagefindUI",
+            "title": "[flaky-candidate] quality-e2e 失败(run 47742178548)",
             "status": "open",
-            "updatedAt": "2026-10-26T23:21:30.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "调查 Quality 时长告警中的浏览器安装与调度长尾",
-            "status": "open",
-            "updatedAt": "2026-10-26T23:21:27.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "[Bug] 站内搜索: Pagefind 索引未生成，Search UI 打开后无法加载",
-            "status": "open",
-            "updatedAt": "2026-10-26T17:26:51.000Z"
-        },
-        {
-            "type": "issue",
-            "title": "恢复窄屏搜索的可见入口与完整查询交互",
-            "status": "open",
-            "updatedAt": "2026-10-26T17:26:48.000Z"
+            "updatedAt": "2026-12-07T03:28:54.000Z"
         },
         {
             "type": "pr",
-            "title": "chore(metrics): update project progress snapshot",
-            "status": "merged",
-            "updatedAt": "2026-10-26T17:21:12.000Z"
+            "title": "feat(home): adopt an editorial race-team layout and retire the public lab",
+            "status": "open",
+            "updatedAt": "2026-12-07T03:24:55.000Z"
         },
         {
-            "type": "issue",
-            "title": "[auto-discovered] 搜索已打开时 Ctrl/Cmd+K 被增强搜索拦截而无法关闭",
+            "type": "pr",
+            "title": "chore(deps): bump the majors group across 1 directory with 3 updates",
+            "status": "closed",
+            "updatedAt": "2026-12-07T01:09:06.000Z"
+        },
+        {
+            "type": "pr",
+            "title": "chore(deps): bump the majors group across 1 directory with 4 updates",
             "status": "open",
-            "updatedAt": "2026-10-26T17:21:10.000Z"
+            "updatedAt": "2026-12-07T01:05:00.000Z"
         },
         {
             "type": "pr",
             "title": "chore(main): release 1.4.0",
             "status": "open",
-            "updatedAt": "2026-10-26T17:18:31.000Z"
+            "updatedAt": "2026-12-06T16:12:35.000Z"
         },
         {
             "type": "pr",
-            "title": "fix(search): prevent reentrant Pagefind UI initialization",
+            "title": "feat(deploy): isolate preview Worker targets with fail-closed guard (#301)",
             "status": "merged",
-            "updatedAt": "2026-10-26T17:17:59.000Z"
+            "updatedAt": "2026-12-04T16:58:52.000Z"
+        },
+        {
+            "type": "pr",
+            "title": "fix(sw): revalidate stable Pagefind entries and replaceable media (#304)",
+            "status": "merged",
+            "updatedAt": "2026-12-04T16:53:59.000Z"
+        },
+        {
+            "type": "issue",
+            "title": "[flaky-candidate] quality-e2e 失败(run 47379107217)",
+            "status": "open",
+            "updatedAt": "2026-12-04T16:47:33.000Z"
         }
     ]
 }
