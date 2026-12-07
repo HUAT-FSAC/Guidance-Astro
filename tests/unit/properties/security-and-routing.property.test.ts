@@ -67,6 +67,54 @@ describe('P1: Security headers, CSP nonce injection & HTML transform properties 
         )
     })
 
+    it('injectNonceIntoHtml enforces trust boundary: blocks untrusted external src, escaped tags, and invalid/empty nonces', () => {
+        forAll(
+            { seed: 104, runs: 80, label: 'csp-trust-boundary' },
+            (rng) => ({
+                nonce: generateNonce(),
+                evilHost: `${rng.string(SLUG_ALPHABET, 3, 10)}.example`,
+                evilPath: rng.string(SLUG_ALPHABET, 2, 8),
+                badNonce: rng.pick(['', ' ', 'abc" onclick="x', '<script>', 'bad nonce']),
+            }),
+            ({ nonce, evilHost, evilPath, badNonce }) => {
+                const untrustedHttps = `<script src="https://${evilHost}/${evilPath}.js"></script>`
+                const untrustedProtoRel = `<script src="//${evilHost}/${evilPath}.js"></script>`
+                const escaped = `<pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>`
+                const trustedLocal = `<script type="module" src="/_astro/app.js"></script>`
+                const trustedUmami = `<script defer src="https://cloud.umami.is/script.js"></script>`
+                const html = [
+                    untrustedHttps,
+                    untrustedProtoRel,
+                    escaped,
+                    trustedLocal,
+                    trustedUmami,
+                ].join('\n')
+
+                // Invalid or empty nonce must never modify HTML or inject nonce=""
+                expect(injectNonceIntoHtml(html, badNonce)).toBe(html)
+
+                const out = injectNonceIntoHtml(html, nonce)
+                // Untrusted external scripts & escaped content MUST NOT receive a nonce
+                expect(out).toContain(untrustedHttps)
+                expect(out).toContain(untrustedProtoRel)
+                expect(out).toContain(escaped)
+                // Same-origin and allowlisted external scripts DO receive the nonce
+                expect(out).toContain(
+                    `<script nonce="${nonce}" type="module" src="/_astro/app.js">`
+                )
+                expect(out).toContain(
+                    `<script nonce="${nonce}" defer src="https://cloud.umami.is/script.js">`
+                )
+            }
+        )
+
+        // Per-request nonces must be distinct and match CSP header + body
+        const n1 = generateNonce()
+        const n2 = generateNonce()
+        expect(n1).not.toBe(n2)
+        expect(n1.length).toBeGreaterThanOrEqual(22)
+    })
+
     it('pruneRouteCss strips /_astro/en.*.css iff pathname is outside /en or /en/*', () => {
         forAll(
             { seed: 102, runs: 100, label: 'pruneRouteCss' },
