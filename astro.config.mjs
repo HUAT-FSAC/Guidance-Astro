@@ -13,7 +13,6 @@ import {
 } from './src/integrations/sitemap-paths'
 import { siteRedirects } from './src/config/redirects'
 import { brandMetadata } from './src/config/brand-metadata'
-import purgecss from 'vite-plugin-purgecss'
 
 /** 站点正式域名（`site` 与 sitemap 的 `customPages` 共用同一来源） */
 const SITE_URL = 'https://huat-fsac.eu.org'
@@ -91,7 +90,7 @@ export default defineConfig({
                                 // Astro can then reuse the same CSS module groups without replacing
                                 // generated stylesheets or combining their cascade positions.
                                 name: 'theme-switcher-styles',
-                                test: /(?:^|[/\\])ThemeSwitcher\.astro\?.*\btype=style\b/,
+                                test: /(?:^|[/\\])(?:ThemeSwitcher|ThemeColorDropdown)\.astro\?.*\btype=style\b/,
                             },
                         ],
                     },
@@ -108,78 +107,6 @@ export default defineConfig({
                 ),
             },
         },
-        plugins: [
-            purgecss({
-                content: [
-                    './src/**/*.{astro,ts,tsx}',
-                    './node_modules/@astrojs/starlight/**/*.astro',
-                    './node_modules/@astrojs/starlight/**/*.ts',
-                ],
-                // 保留所有 @keyframes，防止 animation 引用断裂
-                keyframes: false,
-                // 保留 CSS 变量
-                variables: false,
-                // class 属性选择器（如 [class~="lg:sl-block"]）视为动态属性，不清理
-                dynamicAttributes: ['class', 'data-open-modal', 'data-close-modal'],
-                safelist: {
-                    standard: [
-                        /^lab-/,
-                        /^sl-/,
-                        /^starlight/,
-                        /^is-/,
-                        /^has-/,
-                        /^_astro/,
-                        'data-theme',
-                        // Starlight 布局（无前缀，易被误删）
-                        /^sidebar/,
-                        /^main-pane/,
-                        /^right-sidebar/,
-                        /^page/,
-                        /^content/,
-                        /^header/,
-                        /^pagination/,
-                        /^hero/,
-                        /^card/,
-                        /^not-content/,
-                        /^admonition/,
-                        /^starlight-aside/,
-                        /^kudos/,
-                        /^label-icon/,
-                        /^caret/,
-                        /^breadcrumbs/,
-                        /^reading-progress/,
-                        /^edit-page/,
-                        /^enhanced-content/,
-                        /^lightbox/,
-                        /^doc-fab/,
-                        /^fab-/,
-                        /^error-/,
-                        /^astro-/,
-                        // Starlight Search（pagefind-ui 被 /^pagefind/ 覆盖，不重复列）
-                        'site-search',
-                        /^pagefind/,
-                        /^dialog/,
-                        'data-search-modal-open',
-                    ],
-                    deep: [
-                        /sidebar/,
-                        /main-pane/,
-                        /page/,
-                        /header/,
-                        // /search/ 已覆盖 site-search，不重复列
-                        /search/,
-                        /sl-/,
-                        /pagefind/,
-                        /dialog/,
-                        // 全局美化层：伪类/通用选择器无 class 锚点，会被 purgecss 误删
-                        /focus-visible/,
-                        /scrollbar/,
-                        /::selection/,
-                    ],
-                    greedy: [/sl-/, /starlight/, /site-search/, /pagefind/, /sidebar/, /main-pane/],
-                },
-            }),
-        ],
     },
     redirects: siteRedirects,
     integrations: [
