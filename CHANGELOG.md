@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0](https://github.com/HUAT-FSAC/Guidance-Astro/compare/v1.3.1...v1.4.0) (2026-12-07)
+
+
+### Features
+
+* **deploy:** isolate preview Worker targets with fail-closed guard ([#334](https://github.com/HUAT-FSAC/Guidance-Astro/issues/334)) ([f875932](https://github.com/HUAT-FSAC/Guidance-Astro/commit/f875932588d7ba763acc74e5985b72d372ee5f13))
+* **quality:** add executable docs and governance invariant checks ([a846469](https://github.com/HUAT-FSAC/Guidance-Astro/commit/a8464698e64b3a473dcf5f66ff9ff532abcb9706))
+* **search:** rebuild Pagefind index from real SSR output ([#262](https://github.com/HUAT-FSAC/Guidance-Astro/issues/262)) ([#277](https://github.com/HUAT-FSAC/Guidance-Astro/issues/277)) ([8767c8f](https://github.com/HUAT-FSAC/Guidance-Astro/commit/8767c8f5b3dcbaf95b7ba149359d5720c1aab1bc))
+
+
+### Bug Fixes
+
+* **build:** restrict CSS dedupe to exact asset equivalence ([#311](https://github.com/HUAT-FSAC/Guidance-Astro/issues/311)) ([#348](https://github.com/HUAT-FSAC/Guidance-Astro/issues/348)) ([c46de38](https://github.com/HUAT-FSAC/Guidance-Astro/commit/c46de38dd712093b91b406637023404077552fe2))
+* **ci:** remove unused Lighthouse App credentials ([#321](https://github.com/HUAT-FSAC/Guidance-Astro/issues/321)) ([#322](https://github.com/HUAT-FSAC/Guidance-Astro/issues/322)) ([577328f](https://github.com/HUAT-FSAC/Guidance-Astro/commit/577328f2a6493f8883c4475fa66961d55c3c421c))
+* **deps:** bump zod, fast-uri and undici to patched releases ([161ab70](https://github.com/HUAT-FSAC/Guidance-Astro/commit/161ab708ac4a1a5c7d542d4d8715eed0d4e5742d)), closes [#272](https://github.com/HUAT-FSAC/Guidance-Astro/issues/272)
+* **deps:** patch cross-spawn override and remove obsolete vite-plugin-purgecss ([e3dcc77](https://github.com/HUAT-FSAC/Guidance-Astro/commit/e3dcc779084aa027ef81b2c5e3e0ae2c8bb1c90f))
+* **deps:** resolve audit findings with compatible upgrades ([#314](https://github.com/HUAT-FSAC/Guidance-Astro/issues/314)) ([1a4d677](https://github.com/HUAT-FSAC/Guidance-Astro/commit/1a4d677956422a252be4462a8ed4d2d9da1d9ef7)), closes [#297](https://github.com/HUAT-FSAC/Guidance-Astro/issues/297)
+* **deps:** update cross-spawn, ws and terser audit patches ([#346](https://github.com/HUAT-FSAC/Guidance-Astro/issues/346)) ([98579b9](https://github.com/HUAT-FSAC/Guidance-Astro/commit/98579b9b84edbbbf22becb202e01da7f7a299ed6))
+* **docs:** restore reading progress across client navigation ([#325](https://github.com/HUAT-FSAC/Guidance-Astro/issues/325)) ([1713b3e](https://github.com/HUAT-FSAC/Guidance-Astro/commit/1713b3e6603290b4223be4d2eb1f698341399b3a)), closes [#318](https://github.com/HUAT-FSAC/Guidance-Astro/issues/318)
+* **frontend:** deduplicate ThemeToggle SPA listeners and sync theme storage ([#337](https://github.com/HUAT-FSAC/Guidance-Astro/issues/337)) ([6b44bc1](https://github.com/HUAT-FSAC/Guidance-Astro/commit/6b44bc1928429a02df17789cdba643ffb76a73f6))
+* **frontend:** ignore modifier shortcuts and derive KeyboardNav locale dynamically ([#340](https://github.com/HUAT-FSAC/Guidance-Astro/issues/340)) ([6c0c180](https://github.com/HUAT-FSAC/Guidance-Astro/commit/6c0c180f26dc8496b352d15f7a6591734e864c07))
+* **frontend:** preserve ErrorBoundary across SPA navigation and remove inline onclick ([#336](https://github.com/HUAT-FSAC/Guidance-Astro/issues/336)) ([dda4d50](https://github.com/HUAT-FSAC/Guidance-Astro/commit/dda4d507f164b85184d67cbd09fd9300df23c628))
+* **i18n:** normalize existing locale prefixes in localePath and unify with resolveLocalizedPath ([c2623e4](https://github.com/HUAT-FSAC/Guidance-Astro/commit/c2623e492c7af2f60f2662782ffeb45ce288ec3d))
+* **i18n:** treat /en/ as homepage across PageFrame and MarkdownContent ([#338](https://github.com/HUAT-FSAC/Guidance-Astro/issues/338)) ([51fc18b](https://github.com/HUAT-FSAC/Guidance-Astro/commit/51fc18b9edd7dbc366dc76c3670eedca0c0e7a66))
+* **news:** unify bilingual publication and draft visibility ([#302](https://github.com/HUAT-FSAC/Guidance-Astro/issues/302)) ([#347](https://github.com/HUAT-FSAC/Guidance-Astro/issues/347)) ([da63910](https://github.com/HUAT-FSAC/Guidance-Astro/commit/da639104ff942e9fb05ca14850b42ba5f3a84696))
+* **search:** consume real Starlight routes and index English documents with distinct slugs ([#284](https://github.com/HUAT-FSAC/Guidance-Astro/issues/284)) ([a063e34](https://github.com/HUAT-FSAC/Guidance-Astro/commit/a063e34efe627d9c13e61f5bb7f9bd422307aded)), closes [#281](https://github.com/HUAT-FSAC/Guidance-Astro/issues/281)
+* **search:** escape quotes in search UI and guard empty-list keyboard events ([#339](https://github.com/HUAT-FSAC/Guidance-Astro/issues/339)) ([d69f29a](https://github.com/HUAT-FSAC/Guidance-Astro/commit/d69f29a5d6134acdcbe78d5b80988b777ec28c92))
+* **search:** make local wrangler indexing cross-platform and conflict-free ([#335](https://github.com/HUAT-FSAC/Guidance-Astro/issues/335)) ([e6d21c5](https://github.com/HUAT-FSAC/Guidance-Astro/commit/e6d21c5fe80953d3c65b0d06f2da31d6614b6dc3))
+* **search:** prevent reentrant Pagefind UI initialization ([#288](https://github.com/HUAT-FSAC/Guidance-Astro/issues/288)) ([26f333a](https://github.com/HUAT-FSAC/Guidance-Astro/commit/26f333a557a3273af2880d455bcc0b5bde375083))
+* **search:** recover from Pagefind UI load failures ([#305](https://github.com/HUAT-FSAC/Guidance-Astro/issues/305)) ([#315](https://github.com/HUAT-FSAC/Guidance-Astro/issues/315)) ([5d85c00](https://github.com/HUAT-FSAC/Guidance-Astro/commit/5d85c00446808234e1ce8524c019204321ea4e39))
+* **search:** restore visible search entry and full interaction on narrow viewports ([#283](https://github.com/HUAT-FSAC/Guidance-Astro/issues/283)) ([de758dc](https://github.com/HUAT-FSAC/Guidance-Astro/commit/de758dc7942ca4c39c0a93a349958df3e09ed342)), closes [#279](https://github.com/HUAT-FSAC/Guidance-Astro/issues/279)
+* **search:** 让 Ctrl/Cmd+K 真正切换搜索弹窗（[#289](https://github.com/HUAT-FSAC/Guidance-Astro/issues/289)） ([#291](https://github.com/HUAT-FSAC/Guidance-Astro/issues/291)) ([54cdf01](https://github.com/HUAT-FSAC/Guidance-Astro/commit/54cdf011032305fd5b232c102201b22671a4acbb))
+* **security:** enforce CSP nonce trust boundary for external scripts and invalid nonces ([1842a94](https://github.com/HUAT-FSAC/Guidance-Astro/commit/1842a941d0aeaa54cf3fd66b26a0b020182a66fb))
+* **security:** reject backslash and control-char URLs in CSP nonce injection ([b82ee87](https://github.com/HUAT-FSAC/Guidance-Astro/commit/b82ee87c7984f624db68ffe1492514e7b7f0adac))
+* **seo:** align page and lab metadata with canonical URLs ([#312](https://github.com/HUAT-FSAC/Guidance-Astro/issues/312)) ([#316](https://github.com/HUAT-FSAC/Guidance-Astro/issues/316)) ([610ee2a](https://github.com/HUAT-FSAC/Guidance-Astro/commit/610ee2a659c7a0fd6e6ee089a150554f0449e225))
+* **ssr:** preserve the error response contract ([#320](https://github.com/HUAT-FSAC/Guidance-Astro/issues/320)) ([f531c06](https://github.com/HUAT-FSAC/Guidance-Astro/commit/f531c066e80adcd60920d6af5421090f7a6919c7)), closes [#303](https://github.com/HUAT-FSAC/Guidance-Astro/issues/303)
+* **sw:** revalidate stable Pagefind entries and replaceable media ([#304](https://github.com/HUAT-FSAC/Guidance-Astro/issues/304)) ([#333](https://github.com/HUAT-FSAC/Guidance-Astro/issues/333)) ([723be84](https://github.com/HUAT-FSAC/Guidance-Astro/commit/723be84ff161d84b118c9ab83c1f1ba7abc95c02))
+* **types:** check Astro templates in CI ([#306](https://github.com/HUAT-FSAC/Guidance-Astro/issues/306)) ([#319](https://github.com/HUAT-FSAC/Guidance-Astro/issues/319)) ([0940901](https://github.com/HUAT-FSAC/Guidance-Astro/commit/09409016e55a7722880590e433908779bd4ac5da))
+* **vitals:** finalize one sample per document and score CLS windows ([#317](https://github.com/HUAT-FSAC/Guidance-Astro/issues/317)) ([a197baa](https://github.com/HUAT-FSAC/Guidance-Astro/commit/a197baa2d1a95a5bd950da6c536d072fd2a679dd)), closes [#313](https://github.com/HUAT-FSAC/Guidance-Astro/issues/313)
+
 ## [1.3.1](https://github.com/HUAT-FSAC/Guidance-Astro/compare/v1.3.0...v1.3.1) (2026-10-22)
 
 
