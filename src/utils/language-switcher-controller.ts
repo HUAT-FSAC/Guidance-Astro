@@ -1,5 +1,6 @@
 import { setupComponentLifecycle } from './component-init'
 import { announce, trapFocus } from './accessibility'
+import { localePath } from './i18n'
 
 const SELECTORS = {
     toggle: '[data-language-toggle]',
@@ -15,23 +16,8 @@ export interface LanguageSwitcherOptions {
     persistLocale?: (locale: LanguageOption) => void
 }
 
-function normalizePath(path: string): string {
-    if (!path) {
-        return '/'
-    }
-
-    return path.startsWith('/') ? path : `/${path}`
-}
-
 export function resolveLocalizedPath(currentPath: string, locale: LanguageOption): string {
-    const normalizedPath = normalizePath(currentPath)
-    const cleanPath = normalizedPath.replace(/^\/(?:en|zh)(?=\/|$)/, '') || '/'
-
-    if (locale === 'zh') {
-        return cleanPath
-    }
-
-    return cleanPath === '/' ? '/en/' : `/en${cleanPath}`
+    return localePath(currentPath, locale)
 }
 
 function persistPreferredLocale(locale: LanguageOption): void {

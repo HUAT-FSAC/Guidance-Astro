@@ -8,7 +8,7 @@ import {
     pageFilePathToSitePath,
 } from '../../../src/integrations/sitemap-paths'
 import { injectNonceIntoHtml, pruneRouteCss } from '../../../src/middleware/utils'
-import { getLocaleFromPath, getTranslations } from '../../../src/utils/i18n'
+import { getLocaleFromPath, getTranslations, localePath } from '../../../src/utils/i18n'
 import { resolveLocalizedPath } from '../../../src/utils/language-switcher-controller'
 import { isEnglishPath, isHomePath } from '../../../src/utils/navigation'
 import { forAll } from './arbitrary'
@@ -265,15 +265,18 @@ describe('P3: Locale partition, homepage detection & i18n parity (#338, #203, #2
                 expect(getLocaleFromPath(path)).toBe(isEn ? 'en' : 'zh')
                 expect(isHomePath(path)).toBe(isRoot)
 
-                // Idempotency: applying resolveLocalizedPath twice for the same locale yields identical output
-                const asEn = resolveLocalizedPath(path, 'en')
-                const asZh = resolveLocalizedPath(path, 'zh')
-                expect(resolveLocalizedPath(asEn, 'en')).toBe(asEn)
-                expect(resolveLocalizedPath(asZh, 'zh')).toBe(asZh)
+                // Idempotency & single-source equivalence: localePath and resolveLocalizedPath never double-prefix
+                const asEn = localePath(path, 'en')
+                const asZh = localePath(path, 'zh')
+                expect(resolveLocalizedPath(path, 'en')).toBe(asEn)
+                expect(resolveLocalizedPath(path, 'zh')).toBe(asZh)
+                expect(asEn).not.toMatch(/^\/en\/en(?:\/|$)/)
+                expect(localePath(asEn, 'en')).toBe(asEn)
+                expect(localePath(asZh, 'zh')).toBe(asZh)
 
                 // Round-trip: zh -> en -> zh preserves path
-                expect(resolveLocalizedPath(resolveLocalizedPath(asZh, 'en'), 'zh')).toBe(asZh)
-                expect(resolveLocalizedPath(resolveLocalizedPath(asEn, 'zh'), 'en')).toBe(asEn)
+                expect(localePath(localePath(asZh, 'en'), 'zh')).toBe(asZh)
+                expect(localePath(localePath(asEn, 'zh'), 'en')).toBe(asEn)
             }
         )
     })
