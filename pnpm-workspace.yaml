@@ -19,7 +19,7 @@ overrides:
   "yaml@<2.8.3": ">=2.8.3"
   "vitest@>=4.0.0 <4.1.12": ">=4.1.12 <5.0.0"
   "@vitest/mocker@<4.1.12": ">=4.1.12 <5.0.0"
-  # glob 7 uses minimatch 3, which calls the brace-expansion 1.x function.
+  # minimatch 3 callers use the brace-expansion 1.x function API.
   "minimatch@3>brace-expansion": "^1.1.21"
   brace-expansion: 5.0.12
   "postcss@>=8.0.0 <8.5.18": ">=8.5.18"
@@ -27,7 +27,9 @@ overrides:
   "devalue@<5.9.3": ">=5.9.3 <6.0.0"
   "fast-uri@<4.1.5": ">=4.1.5"
   "ws@<8.23.0": "8.23.0"
-  "cross-spawn@>=7.0.0 <7.1.0": "7.1.0"
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
+  # The Vite adapter calls PurgeCSS.purge(); use its maintained Fast Glob implementation.
+  "vite-plugin-purgecss>purgecss": "9.1.0"
   "vite@>=6.0.0 <6.4.3": ">=6.4.3"
   "vite@>=7.0.0 <7.3.5": ">=7.3.5"
   "vite@>=8.0.0 <8.3.3": ">=8.3.3 <9.0.0"
