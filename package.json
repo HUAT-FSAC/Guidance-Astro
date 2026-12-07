@@ -41,7 +41,6 @@
         "build": "astro build && node scripts/search/build-index.ts",
         "deploy:worker": "pnpm build && wrangler deploy --config dist/server/wrangler.json",
         "deploy:preview": "node scripts/deploy/deploy-preview-worker.mjs",
-        "patch:cf-pages": "node scripts/patch-cf-pages.mjs",
         "preview": "astro preview",
         "preview:ssr": "wrangler dev dist/server/entry.mjs --config dist/server/wrangler.json --port 8787",
         "astro": "astro",
@@ -63,7 +62,6 @@
         "assets:logo": "node scripts/quality/optimize-logo.mjs",
         "quality:lighthouse": "pnpm dlx @lhci/cli@0.15.1 collect --config=.config/lighthouserc.json && pnpm dlx @lhci/cli@0.15.1 assert --config=.config/lighthouserc.json",
         "metrics:collect": "node scripts/metrics/collect-github-metrics.mjs",
-        "dev:worker": "wrangler pages dev dist --compatibility-date=2024-04-01",
         "prepare": "husky"
     },
     "dependencies": {
