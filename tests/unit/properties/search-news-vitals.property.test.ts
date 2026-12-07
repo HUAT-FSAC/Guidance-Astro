@@ -72,13 +72,75 @@ describe('P4: CLS session-window mathematical properties (#317)', () => {
         )
     })
 
-    it('always splits session windows when gap > 1000ms or window span > 5000ms', () => {
+    it('enforces exact Web Vitals 1000ms adjacent-gap and 5000ms max-window boundaries, long continuous shifts, and recent-input isolation', () => {
+        // Exact 1000ms adjacent gap: 999ms stays in same window, 1000ms starts a new window
+        expect(
+            createClsTracker()([
+                { startTime: 0, value: 0.1, hadRecentInput: false },
+                { startTime: 999, value: 0.15, hadRecentInput: false },
+            ])
+        ).toBeCloseTo(0.25, 10)
+        expect(
+            createClsTracker()([
+                { startTime: 0, value: 0.1, hadRecentInput: false },
+                { startTime: 1000, value: 0.15, hadRecentInput: false },
+            ])
+        ).toBeCloseTo(0.15, 10)
+
+        // Exact 5000ms max session window: 4999ms stays in same window, 5000ms starts a new window
+        const baseChain: LayoutShiftSample[] = [
+            { startTime: 0, value: 0.05, hadRecentInput: false },
+            { startTime: 900, value: 0.05, hadRecentInput: false },
+            { startTime: 1800, value: 0.05, hadRecentInput: false },
+            { startTime: 2700, value: 0.05, hadRecentInput: false },
+            { startTime: 3600, value: 0.05, hadRecentInput: false },
+            { startTime: 4500, value: 0.05, hadRecentInput: false },
+        ]
+        expect(
+            createClsTracker()([
+                ...baseChain,
+                { startTime: 4999, value: 0.05, hadRecentInput: false },
+            ])
+        ).toBeCloseTo(0.35, 10)
+        expect(
+            createClsTracker()([
+                ...baseChain,
+                { startTime: 5000, value: 0.05, hadRecentInput: false },
+            ])
+        ).toBeCloseTo(0.3, 10)
+
+        // Long continuous shifts (> 5000ms): 24 shifts every 500ms (0..11500ms) => max 10 shifts per 5000ms window
+        const longStream: LayoutShiftSample[] = Array.from({ length: 24 }, (_, i) => ({
+            startTime: i * 500,
+            value: 0.04,
+            hadRecentInput: false,
+        }))
+        const oneShotLong = createClsTracker()(longStream)
+        expect(oneShotLong).toBeCloseTo(10 * 0.04, 10)
+
+        // Chunk-size consistency on long continuous stream
+        const batched = createClsTracker()
+        let batchedCls = 0
+        for (let i = 0; i < longStream.length; i += 3) {
+            batchedCls = batched(longStream.slice(i, i + 3))
+        }
+        expect(batchedCls).toBeCloseTo(oneShotLong, 10)
+
+        // hadRecentInput: true must neither add value nor bridge a >= 1000ms gap
+        expect(
+            createClsTracker()([
+                { startTime: 0, value: 0.1, hadRecentInput: false },
+                { startTime: 500, value: 0.9, hadRecentInput: true },
+                { startTime: 1000, value: 0.12, hadRecentInput: false },
+            ])
+        ).toBeCloseTo(0.12, 10)
+
         forAll(
             { seed: 402, runs: 60, label: 'cls-window-split' },
             (rng) => ({
                 v1: rng.int(1, 30) / 100,
                 v2: rng.int(1, 30) / 100,
-                gap: rng.int(1001, 4000),
+                gap: rng.int(1000, 4000),
             }),
             ({ v1, v2, gap }) => {
                 const tracker = createClsTracker()
@@ -86,7 +148,7 @@ describe('P4: CLS session-window mathematical properties (#317)', () => {
                     { startTime: 0, value: v1, hadRecentInput: false },
                     { startTime: gap, value: v2, hadRecentInput: false },
                 ])
-                // Separated by > 1000ms => two windows => max(v1, v2), never v1 + v2
+                // Separated by >= 1000ms => two windows => max(v1, v2), never v1 + v2
                 expect(cls).toBeCloseTo(Math.max(v1, v2), 10)
             }
         )
