@@ -79,12 +79,20 @@ describe('P1: Security headers, CSP nonce injection & HTML transform properties 
             ({ nonce, evilHost, evilPath, badNonce }) => {
                 const untrustedHttps = `<script src="https://${evilHost}/${evilPath}.js"></script>`
                 const untrustedProtoRel = `<script src="//${evilHost}/${evilPath}.js"></script>`
+                const untrustedBackslash = `<script src="/\\${evilHost}/${evilPath}.js"></script>`
+                const untrustedCtrlTab = `<script src="/\t/${evilHost}/${evilPath}.js"></script>`
+                const untrustedUserinfo = `<script src="https://cloud.umami.is@${evilHost}/x.js"></script>`
+                const untrustedData = `<script src="data:text/javascript,alert(1)"></script>`
                 const escaped = `<pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>`
                 const trustedLocal = `<script type="module" src="/_astro/app.js"></script>`
                 const trustedUmami = `<script defer src="https://cloud.umami.is/script.js"></script>`
                 const html = [
                     untrustedHttps,
                     untrustedProtoRel,
+                    untrustedBackslash,
+                    untrustedCtrlTab,
+                    untrustedUserinfo,
+                    untrustedData,
                     escaped,
                     trustedLocal,
                     trustedUmami,
@@ -94,9 +102,13 @@ describe('P1: Security headers, CSP nonce injection & HTML transform properties 
                 expect(injectNonceIntoHtml(html, badNonce)).toBe(html)
 
                 const out = injectNonceIntoHtml(html, nonce)
-                // Untrusted external scripts & escaped content MUST NOT receive a nonce
+                // Untrusted external scripts, malformed URLs & escaped content MUST NOT receive a nonce
                 expect(out).toContain(untrustedHttps)
                 expect(out).toContain(untrustedProtoRel)
+                expect(out).toContain(untrustedBackslash)
+                expect(out).toContain(untrustedCtrlTab)
+                expect(out).toContain(untrustedUserinfo)
+                expect(out).toContain(untrustedData)
                 expect(out).toContain(escaped)
                 // Same-origin and allowlisted external scripts DO receive the nonce
                 expect(out).toContain(

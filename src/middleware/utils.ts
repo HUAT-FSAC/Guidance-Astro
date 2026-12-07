@@ -12,7 +12,9 @@ function isTrustedScriptTag(openTag: string): boolean {
     const srcMatch = openTag.match(SCRIPT_SRC_ATTR_RE)
     if (!srcMatch) return true
     const src = (srcMatch[1] ?? srcMatch[2] ?? srcMatch[3] ?? '').trim()
-    if (!src) return false
+    // Reject empty, backslashes (WHATWG treats /\evil as //evil), or ASCII control chars (browsers strip \r\n\t)
+     
+    if (!src || src.includes('\\') || /[\u0000-\u001f]/.test(src)) return false
     // Same-origin relative paths (excluding protocol-relative //evil.example)
     if (src.startsWith('/') && !src.startsWith('//')) return true
     if (src.startsWith('./') || src.startsWith('../')) return true
