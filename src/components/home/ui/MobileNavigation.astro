@@ -17,14 +17,14 @@ const isEn = locale === 'en'
 const navItems = getMobileNavItems(isEn ? 'en' : 'zh');
 ---
 
-<div class="mobile-nav" id="mobileNav">
+<div class="mobile-nav" id="mobileNav" data-mobile-nav>
     <!-- 导航栏 -->
     <nav class="mobile-nav-bar">
         <a href={isEn ? '/en/' : '/'} class="mobile-nav-logo">
             <span class="logo-text">HUAT</span>
             <span class="logo-accent">FSAC</span>
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label={t.accessibility.openMenu}>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" data-mobile-menu-button aria-label={t.accessibility.openMenu} aria-expanded="false">
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -32,13 +32,13 @@ const navItems = getMobileNavItems(isEn ? 'en' : 'zh');
     </nav>
 
     <!-- 遮罩层 -->
-    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" data-mobile-nav-overlay></div>
 
     <!-- 抽屉菜单 -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" data-mobile-nav-drawer>
         <div class="drawer-header">
             <span class="drawer-title">{t.nav.menu}</span>
-            <button class="drawer-close" id="drawerClose" aria-label={t.accessibility.closeMenu}>
+            <button class="drawer-close" id="drawerClose" data-mobile-nav-close aria-label={t.accessibility.closeMenu}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                     <path d="M18 6L6 18M6 6l12 12"></path>
                 </svg>
@@ -47,7 +47,7 @@ const navItems = getMobileNavItems(isEn ? 'en' : 'zh');
         <ul class="drawer-nav-list">
             {navItems.map((item) => (
                 <li>
-                    <a href={item.link} class="drawer-nav-link">{item.label}</a>
+                    <a href={item.link} class="drawer-nav-link" data-mobile-nav-link>{item.label}</a>
                 </li>
             ))}
         </ul>
@@ -63,66 +63,9 @@ const navItems = getMobileNavItems(isEn ? 'en' : 'zh');
 </div>
 
 <script>
-    let _mobileNavCleanup: (() => void) | undefined;
+    import { setupMobileNavigationLifecycle } from '../../../utils/mobile-nav-controller'
 
-    function initMobileNav() {
-        if (_mobileNavCleanup) {
-            _mobileNavCleanup();
-            _mobileNavCleanup = undefined;
-        }
-
-        const root = document.getElementById('mobileNav');
-        if (!root) return;
-
-        const menuBtn = root.querySelector('#mobileMenuBtn') as HTMLButtonElement | null;
-        const drawer = root.querySelector('#mobileNavDrawer') as HTMLElement | null;
-        const overlay = root.querySelector('#mobileNavOverlay') as HTMLElement | null;
-        const closeBtn = root.querySelector('#drawerClose') as HTMLButtonElement | null;
-        const navLinks = root.querySelectorAll('.drawer-nav-link');
-        
-        function openDrawer() {
-            if (drawer) drawer.dataset.open = 'true';
-            if (overlay) overlay.dataset.open = 'true';
-            document.body.style.overflow = 'hidden';
-        }
-        
-        function closeDrawer() {
-            if (drawer) drawer.dataset.open = 'false';
-            if (overlay) overlay.dataset.open = 'false';
-            document.body.style.overflow = '';
-        }
-        
-        menuBtn?.addEventListener('click', openDrawer);
-        closeBtn?.addEventListener('click', closeDrawer);
-        overlay?.addEventListener('click', closeDrawer);
-        
-        // 点击导航链接后关闭菜单
-        navLinks.forEach(link => {
-            link.addEventListener('click', closeDrawer);
-        });
-        
-        // ESC 键关闭
-        const handleEsc = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && drawer?.dataset.open === 'true') {
-                closeDrawer();
-            }
-        };
-        document.addEventListener('keydown', handleEsc);
-
-        _mobileNavCleanup = () => {
-            menuBtn?.removeEventListener('click', openDrawer);
-            closeBtn?.removeEventListener('click', closeDrawer);
-            overlay?.removeEventListener('click', closeDrawer);
-            navLinks.forEach(link => {
-                link.removeEventListener('click', closeDrawer);
-            });
-            document.removeEventListener('keydown', handleEsc);
-            document.body.style.overflow = '';
-        };
-    }
-    
-    document.addEventListener('DOMContentLoaded', initMobileNav);
-    document.addEventListener('astro:page-load', initMobileNav);
+    setupMobileNavigationLifecycle()
 </script>
 
 <style>
