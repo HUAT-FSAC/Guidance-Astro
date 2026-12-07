@@ -185,18 +185,3 @@ export function setupComponentLifecycle(
     document.addEventListener('astro:page-load', init)
     document.addEventListener('astro:after-preparation', cleanup)
 }
-
-/**
- * 批量初始化组件
- * @param configs - 组件配置数组
- */
-export function initComponents(
-    configs: Array<{
-        selector: string
-        initFn: (element: HTMLElement) => CleanupFunction | void
-    }>
-): void {
-    configs.forEach((config) => {
-        setupComponentLifecycle(config.selector, config.initFn)
-    })
-}

@@ -248,28 +248,3 @@ export function initPerformanceMonitor(
         window.addEventListener('load', startObserving, { once: true })
     }
 }
-
-/**
- * 手动上报自定义性能指标
- * @param name - 指标名称
- * @param value - 指标值 (毫秒)
- *
- * @example
- * ```typescript
- * // 记录首屏渲染时间
- * reportCustomMetric('hero-render', performance.now());
- * ```
- */
-export function reportCustomMetric(name: string, value: number): void {
-    const umami = (
-        window as unknown as {
-            umami?: { track: (event: string, data: Record<string, unknown>) => void }
-        }
-    ).umami
-
-    if (umami?.track) {
-        umami.track(`custom-metric-${name}`, {
-            value: Math.round(value),
-        })
-    }
-}
