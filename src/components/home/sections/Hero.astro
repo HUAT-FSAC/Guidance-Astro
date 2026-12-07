@@ -320,7 +320,7 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
         border: 1px solid #fff;
         border-radius: 100vw;
         background: #101522d9;
-        color: #fff;
+        color: var(--fs-color-on-image);
         font-weight: 650;
         text-decoration: none;
     }
@@ -332,7 +332,7 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
 
     .hero-cta {
         background: #1d4ed8 !important;
-        color: #fff !important;
+        color: var(--fs-color-on-image) !important;
         border: 2px solid #729cff !important;
         border-radius: 50px !important;
         box-shadow: none;
