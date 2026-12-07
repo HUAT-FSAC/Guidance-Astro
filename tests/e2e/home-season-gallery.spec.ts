@@ -11,9 +11,9 @@ for (const { prefix, width } of [
 
         await expect(page.locator('.hero-cta')).toHaveAttribute('href', `${prefix}/cars/`)
         await expect(page.locator('.hero-recruit')).toHaveAttribute('href', `${prefix}/join/`)
-        if (!prefix) {
-            await expect(page.locator('main a[href="/showcase-dashboard/"]')).toHaveCount(1)
-        }
+        await expect(
+            page.locator('a[href*="showcase-dashboard"], a[href*="showcase-demos"]')
+        ).toHaveCount(0)
         await expect(page.locator('[data-news-feed] a[href="#"]')).toHaveCount(0)
 
         const gallery = page.locator('[data-season-gallery]')

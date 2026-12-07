@@ -417,7 +417,8 @@ export default defineConfig({
             },
             customPages: contentPagePaths.map((path) => new URL(path, SITE_URL).href),
             filter: (page) =>
-                !nonIndexablePagePaths.has(decodeURI(new URL(page, SITE_URL).pathname)),
+                !nonIndexablePagePaths.has(decodeURI(new URL(page, SITE_URL).pathname)) &&
+                !Object.hasOwn(siteRedirects, decodeURI(new URL(page, SITE_URL).pathname)),
         }),
     ],
 })

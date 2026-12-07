@@ -16,6 +16,7 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 <section class="news-section" aria-label={heading} data-news-feed>
     <div class="news-container">
         <div class="news-header">
+            <p class="news-kicker">HUAT FSAC JOURNAL</p>
             <h2 class="news-title">{heading}</h2>
             <div class="news-divider"></div>
         </div>
@@ -47,30 +48,26 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 
 <style>
     .news-section {
-        width: 100vw;
-        margin-left: calc(-50vw + 50%);
-        padding: 6rem 0;
-        background: #ffffff;
-    }
-
-    :global([data-theme='dark']) .news-section {
-        background: #1a1a1e;
+        padding-block: clamp(2.5rem, 6vw, 5rem);
+        background: var(--fs-bg-surface);
     }
 
     .news-container {
-        max-width: 1400px;
+        max-width: 74rem;
         margin: 0 auto;
-        padding: 0 4rem;
+        padding-inline: clamp(1rem, 4vw, 3rem);
     }
 
     .news-header {
         text-align: center;
-        margin-bottom: 3rem;
+        margin-bottom: 1.65rem;
     }
+
+    .news-kicker { color: var(--sl-color-text-accent); letter-spacing: .12em; font-weight: 700; }
 
     .news-title {
         font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-size: 4.5rem;
+        font-size: clamp(2rem, 5vw, 3.5rem);
         font-weight: 900;
         color: #1a1a1a;
         margin: 0 0 1.5rem 0;
@@ -88,16 +85,16 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
     }
 
     .news-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: .9rem;
     }
 
     .news-item {
         display: block;
         background: #ffffff;
         border-radius: 12px;
-        padding: 2rem 2.5rem;
+        padding: 1.4rem;
         text-decoration: none !important;
         border-left: 5px solid #2563eb;
         transition: transform var(--transition-fast), box-shadow var(--transition-fast);
@@ -130,7 +127,7 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
     }
 
     .news-text {
-        font-size: 1.5rem;
+        font-size: 1.15rem;
         font-weight: 600;
         color: #1a1a1a;
     }
@@ -151,7 +148,7 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 
     @media (max-width: 768px) {
         .news-title {
-            font-size: 3rem;
+            font-size: clamp(2rem, 7vw, 3rem);
         }
 
         .news-container {

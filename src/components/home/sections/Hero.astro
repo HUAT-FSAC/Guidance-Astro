@@ -1,5 +1,4 @@
 ---
-import { optimizeExternalImage } from '../../../utils/image-optimization'
 import type { Locale } from '../../../utils/i18n'
 import { getLocaleFromPath } from '../../../utils/i18n'
 import ArrowRight from '../../icons/ArrowRight.astro'
@@ -10,370 +9,102 @@ interface Props {
     description: string
     ctaText: string
     ctaLink: string
-    backgroundImages?: string[]
     locale?: Locale
 }
 
-const { title, subtitle, description, ctaText, ctaLink, backgroundImages, locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props
-const isEnglish = locale === 'en'
-
-/**
- * 本地图片：已生成 768/1440 两档 JPEG 以及对应的 WebP/AVIF（public/assets/photo-together-768.jpg 等）。
- * 这里构建时生成 srcset 字符串，运行时由 <picture> 选择最佳格式与尺寸，避免硬编码 has900Variant。
- */
-function getHeroVariants(src: string) {
-    if (!src) return null
-    if (src.startsWith('http')) {
-        const large = optimizeExternalImage(src, 1600, 80)
-        const small = optimizeExternalImage(src, 768, 80)
-        return {
-            fallback: large,
-            jpgSrcSet: `${small} 768w, ${large} 1440w`,
-            webpSrcSet: '',
-            avifSrcSet: '',
-            base: src,
-        }
-    }
-    const dot = src.lastIndexOf('.')
-    if (dot === -1) return { fallback: src, jpgSrcSet: '', webpSrcSet: '', avifSrcSet: '', base: src }
-    const base = src.slice(0, dot)
-    const ext = src.slice(dot)
-    // 本地图片已为 hero 三图生成 768/1440 的 JPEG/WebP/AVIF 变体，其余单图也已生成 WebP/AVIF
-    // 统一返回 768/1440 srcset，浏览器自动选择；若某尺寸缺失则 404 回退到 fallback，不影响首屏
-    // fallback 取 -1440 变体而非全尺寸原图：原图（photo-together.jpg 288KB 等）不再被请求，
-    // 已从 public/assets 删除，首屏 preload 也不再拉全量原图（见 #103）
-    return {
-        fallback: `${base}-1440${ext}`,
-        jpgSrcSet: `${base}-768.jpg 768w, ${base}-1440.jpg 1440w`,
-        webpSrcSet: `${base}-768.webp 768w, ${base}-1440.webp 1440w`,
-        avifSrcSet: `${base}-768.avif 768w, ${base}-1440.avif 1440w`,
-        base,
-    }
-}
-
-const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filter(Boolean) as NonNullable<ReturnType<typeof getHeroVariants>>[]
+const { title, subtitle, description, ctaText, ctaLink, locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props
+const en = locale === 'en'
+const srcset = (ext: string) => `/assets/photo-together-768.${ext} 768w, /assets/photo-together-1440.${ext} 1440w`
 ---
 
-{/*
-  preload LCP 图：只预载 AVIF 这一条，且带 type="image/avif"。
-  原先并列了 avif / webp / jpeg 三条 preload —— 支持 avif 的浏览器同时也支持 webp 与 jpeg，
-  三条 type 全部匹配 ⇒ 三份文件被同时下载（同一张图 3 倍流量），
-  其中未被 <picture> 选中的两条还会触发 Chrome 的 "resource was preloaded but not used" 告警。
-  不支持 avif 的浏览器会因 type 不匹配跳过本条，由下方 <picture> 自行回退到 webp/jpeg。
-*/}
-{images.length > 0 && images[0].avifSrcSet && (
-    <link rel="preload" as="image" type="image/avif" imagesrcset={images[0].avifSrcSet} imagesizes="100vw" fetchpriority="high" />
-)}
+<link rel="preload" as="image" type="image/avif" imagesrcset={srcset('avif')} imagesizes="100vw" fetchpriority="high" />
 
-<section class="hero-v2 fs-full-bleed" role="region" aria-label="Hero">
-    {images.length > 0 ? (
-        images.map((img, i) => (
-            <div
-                class={`hero-bg hero-bg-${i}`}
-                role="presentation"
-                aria-hidden="true"
-                data-parallax
-                data-parallax-speed="0.25"
-            >
-                <picture>
-                    {img.avifSrcSet && <source type="image/avif" srcset={img.avifSrcSet} sizes="100vw" />}
-                    {img.webpSrcSet && <source type="image/webp" srcset={img.webpSrcSet} sizes="100vw" />}
-                    <img
-                        src={img.fallback}
-                        srcset={img.jpgSrcSet || undefined}
-                        sizes="100vw"
-                        alt=""
-                        width="1440"
-                        height="960"
-                        loading={i === 0 ? 'eager' : 'lazy'}
-                        fetchpriority={i === 0 ? 'high' : 'low'}
-                        decoding="async"
-                    />
-                </picture>
-            </div>
-        ))
-    ) : (
-        <div class="hero-bg hero-bg-0" role="presentation" aria-hidden="true" data-parallax data-parallax-speed="0.25"></div>
-    )}
-    <noscript>
-        <style>.hero-bg { opacity: 1 !important; }</style>
-    </noscript>
-    <div class="hero-overlay" role="presentation" aria-hidden="true"></div>
-
+<section class="hero-v2 fs-full-bleed" aria-label={en ? 'Team introduction' : '车队介绍'}>
+    <picture class="race-photo">
+        <source type="image/avif" srcset={srcset('avif')} sizes="100vw" />
+        <source type="image/webp" srcset={srcset('webp')} sizes="100vw" />
+        <img src="/assets/photo-together-1440.jpg" srcset={srcset('jpg')} sizes="100vw"
+            alt={en ? 'HUAT FSAC team and race car at competition' : 'HUAT FSAC 队员与赛车赛场合影'}
+            width="1440" height="960" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="race-shade" aria-hidden="true"></div>
     <div class="hero-inner">
-        <h1 class="hero-heading stagger-item">{title}</h1>
-        {subtitle && <div class="hero-sub stagger-item">{subtitle}</div>}
-        {description && <p class="hero-desc stagger-item">{description}</p>}
-
-        <div class="hero-actions stagger-item">
-            <a
-                class="hero-cta fs-cta-clip"
-                href={ctaLink}
-                data-astro-prefetch="hover"
-            >
-                <span class="hero-cta-text">{ctaText}</span>
-                <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a class="hero-recruit" href={isEnglish ? '/en/join/' : '/join/'}>
-                {isEnglish ? 'Recruitment Information' : '查看招新信息'}
-            </a>
+        <p class="race-eyebrow">{en ? 'HUBEI UNIVERSITY OF AUTOMOTIVE TECHNOLOGY' : '湖北汽车工业学院'} <span> / FORMULA STUDENT</span></p>
+        <h1 class="hero-heading">{title}</h1>
+        <p class="hero-sub">{subtitle}</p>
+        <p class="hero-desc">{description}</p>
+        <div class="hero-actions">
+            <a class="hero-cta" href={ctaLink} data-astro-prefetch="hover">{ctaText}<ArrowRight size={16} aria-hidden="true" /></a>
+            <a class="hero-recruit" href={en ? '/en/join/' : '/join/'}>{en ? 'Recruitment Information' : '查看招新信息'}</a>
         </div>
     </div>
 </section>
 
-<!-- 占位块：hero 是 fixed，需要推动后续内容到可视区以下 -->
-<script>
-    import { createLogger } from '../../../utils/logger'
-
-    const log = createLogger('Hero')
-
-    const bgLayers = document.querySelectorAll<HTMLElement>('.hero-bg')
-    log.info('扫描背景图层', { found: bgLayers.length })
-
-    if (bgLayers.length > 1) {
-        let current = 0
-        let interval: number
-        const total = bgLayers.length
-
-        function showSlide(index: number) {
-            bgLayers.forEach((el, i) => {
-                el.style.opacity = i === index ? '1' : '0'
-                el.style.transition = 'opacity 1s ease-in-out'
-            })
-        }
-
-        function nextSlide() {
-            const prev = current
-            current = (current + 1) % total
-            showSlide(current)
-            log.info('切换背景图', { from: prev, to: current, total })
-        }
-
-        function startCarousel() {
-            interval = window.setInterval(nextSlide, 5000)
-            log.info('自动轮播已启动', { intervalMs: 5000, total })
-        }
-
-        function stopCarousel() {
-            clearInterval(interval)
-            log.info('自动轮播已暂停（hover）')
-        }
-
-        const hero = document.querySelector('.hero-v2')
-        hero?.addEventListener('mouseenter', stopCarousel)
-        hero?.addEventListener('mouseleave', startCarousel)
-
-        // init: show first, hide others
-        bgLayers.forEach((el, i) => {
-            el.style.opacity = i === 0 ? '1' : '0'
-            el.style.transition = 'opacity 1s ease-in-out'
-        })
-
-        startCarousel()
-    } else {
-        log.info('背景图层数 ≤ 1，跳过轮播逻辑')
-    }
-</script>
-
 <style>
     .hero-v2 {
         position: relative;
-        margin-top: calc(-1 * var(--sl-navbar-height, 3.5rem));
-        padding-top: var(--sl-navbar-height, 3.5rem);
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        background-color: var(--fs-bg-base);
-    }
-
-    :global([data-theme='light']) .hero-v2 {
-        background-color: var(--fs-bg-surface);
-    }
-
-    .hero-bg {
-        position: absolute;
-        inset: 0;
-        background-color: #0a0a0c;
-        opacity: 0;
-        /* 不再单独 brightness，统一由叠加层控制可读性 */
-        filter: none;
-        pointer-events: none;
+        isolation: isolate;
+        display: grid;
+        align-items: end;
+        min-height: clamp(34rem, 77svh, 56rem);
+        background: #111724;
+        color: var(--fs-color-on-image);
         overflow: hidden;
     }
-    .hero-bg-0 {
-        opacity: 1;
-    }
-    .hero-bg picture,
-    .hero-bg img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-    }
 
-    /* 深色半透明叠加层：保证任意照片上白字均可达到 WCAG AA 对比度 */
-    .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background:
-            linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.65) 100%),
-            radial-gradient(ellipse at 50% 35%, rgba(0,0,0,0.25) 0%, transparent 70%);
-        pointer-events: none;
+    .race-photo, .race-shade { position: absolute; inset: 0; }
+    .race-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+    .race-shade {
+        background: linear-gradient(90deg, #0c1119e8 0%, #0c11198c 54%, #0c111921 100%),
+            linear-gradient(0deg, #0c1119b5, transparent 65%);
     }
-
-    /* 滚动提示：底部居中下滑箭头，暗示首屏之下仍有内容 */
-    .hero-v2::after {
-        content: '';
-        position: absolute;
-        bottom: 1.5rem;
-        left: calc(50% - 6px);
-        width: 12px;
-        height: 12px;
-        border-left: 2px solid rgba(255, 255, 255, 0.75);
-        border-bottom: 2px solid rgba(255, 255, 255, 0.75);
-        transform: rotate(-45deg);
-        animation: heroScrollHint 2.2s var(--ease-out) infinite;
-        z-index: 3;
-        pointer-events: none;
-    }
-
-    @keyframes heroScrollHint {
-        0%,
-        100% {
-            opacity: 0.35;
-            margin-top: 0;
-        }
-        50% {
-            opacity: 1;
-            margin-top: 6px;
-        }
-    }
-
     .hero-inner {
         position: relative;
-        z-index: 3;
-        text-align: center;
-        padding: 4rem 2rem;
-        max-width: 900px;
+        width: min(100%, 76rem);
+        margin-inline: auto;
+        padding: clamp(2rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+        box-sizing: border-box;
     }
-
-    .hero-v2 .hero-heading {
-        font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-size: clamp(3rem, 7vw, 5rem);
-        margin: 0 0 1rem 0;
-        font-weight: 900;
-        letter-spacing: -0.04em;
-        line-height: 1;
-        color: var(--fs-color-on-image) !important;
-        text-shadow: 0 2px 20px rgba(0,0,0,0.55), 0 8px 32px rgba(0,0,0,0.45);
-        border-bottom: none;
-        padding-bottom: 0;
-        /* 文字发光效果 */
-        animation: textGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes textGlow {
-        from {
-            text-shadow: 0 2px 20px rgba(0,0,0,0.55), 0 8px 32px rgba(0,0,0,0.45);
-        }
-        to {
-            text-shadow: 0 2px 20px rgba(0,0,0,0.55), 0 8px 32px rgba(0,0,0,0.45), 0 0 40px rgba(59, 130, 246, 0.3);
-        }
-    }
-
-    .hero-sub {
-        color: var(--fs-color-on-image);
-        margin-bottom: 1.25rem;
+    .race-eyebrow {
+        position: relative;
+        margin: 0 0 .85rem;
+        padding-inline-start: 1rem;
+        border-inline-start: 4px solid #7db0ff;
+        font-size: clamp(.72rem, 2vw, .875rem);
         font-weight: 700;
-        font-size: clamp(1.25rem, 3vw, 1.75rem);
-        text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+        letter-spacing: .12em;
     }
-
-    .hero-desc {
-        color: var(--fs-color-on-image) !important; /* theme-contrast:allow */
-        opacity: 0.92;
-        margin: 0 auto 2.5rem auto;
-        max-width: 720px;
-        line-height: 1.7;
-        white-space: pre-line;
-        font-size: clamp(1rem, 2vw, 1.2rem);
-        text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+    .hero-heading, .hero-sub, .hero-desc, .race-eyebrow { color: var(--fs-color-on-image); }
+    .hero-heading {
+        margin: 0;
+        font: 800 clamp(3rem, 9vw, 7rem)/.98 'Space Grotesk', system-ui, sans-serif;
+        letter-spacing: -.065em;
     }
-
-    /* Hero CTA：胶囊形状，与其他按钮保持一致 */
-    .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
+    .hero-sub { margin: .8rem 0 .55rem; font-size: clamp(1.2rem, 4.1vw, 2.3rem); font-weight: 750; }
+    .hero-desc { max-width: 42rem; margin: 0; font-size: clamp(.98rem, 2.25vw, 1.12rem); line-height: 1.6; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.45rem; }
+    .hero-actions > a {
+        display: inline-flex;
+        min-height: 44px;
         align-items: center;
         justify-content: center;
-        gap: 0.75rem;
-    }
-
-    .hero-recruit {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0.45rem 1.2rem;
-        border: 1px solid #fff;
-        border-radius: 100vw;
-        background: #101522d9;
+        gap: .55rem;
+        padding: .55rem 1rem;
+        border: 1px solid transparent;
+        border-radius: .35rem;
         color: var(--fs-color-on-image);
-        font-weight: 650;
+        font-weight: 700;
         text-decoration: none;
     }
+    .hero-actions > a:focus-visible { outline: 2px solid #aad0ff; outline-offset: 3px; }
+    .hero-actions > .hero-cta { background: #1948c7; border-color: #80aeff; }
+    .hero-actions > .hero-recruit { background: #101522cc; border-color: #bdcbe0; }
+    .hero-actions > a:hover { text-decoration: underline; }
 
-    .hero-recruit:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 3px;
-    }
-
-    .hero-cta {
-        background: #1d4ed8 !important;
-        color: var(--fs-color-on-image) !important;
-        border: 2px solid #729cff !important;
-        border-radius: 50px !important;
-        box-shadow: none;
-        text-shadow: none;
-        padding: 1rem 2.5rem !important;
-    }
-    .hero-cta::before {
-        display: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-        .hero-cta:hover {
-            background: #2563eb !important;
-            border-color: #2563eb !important;
-            color: var(--fs-color-on-accent) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
-            animation: none;
-        }
-    }
-
-    @media (max-width: 900px) {
-        .hero-v2 {
-            padding: 4rem 1.5rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .hero-v2 {
-            padding: 3rem 1rem;
-            margin-bottom: 2rem;
-        }
-        .hero-inner {
-            padding: 1.5rem 0;
-        }
-        .hero-desc {
-            font-size: 1rem;
-        }
-        .hero-actions > a {
-            width: 100%;
-            justify-content: center;
-        }
+    @media (max-width: 640px) {
+        .hero-v2 { min-height: max(31rem, 74svh); }
+        .race-photo img { object-position: 57% center; }
+        .race-shade { background: linear-gradient(0deg, #0c1119fa 0%, #0c1119ca 55%, #0c111923 100%); }
+        .hero-inner { padding-block-end: 2.5rem; }
     }
 </style>

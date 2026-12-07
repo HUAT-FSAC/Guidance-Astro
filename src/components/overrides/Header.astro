@@ -104,6 +104,7 @@ function isActive(href: string): boolean {
   }
 
   .header-search button {
+    white-space: nowrap;
     border-color: #d0d0d0;
     color: #4a4a4a;
   }
@@ -174,7 +175,7 @@ function isActive(href: string): boolean {
   .header-left {
     display: flex;
     align-items: center;
-    gap: 3rem;
+    gap: clamp(.55rem, 1.2vw, 1.25rem);
     text-decoration: none;
     min-width: 0;
     position: relative;
@@ -188,7 +189,7 @@ function isActive(href: string): boolean {
   }
 
   .header-logo {
-    height: 72px;
+    height: clamp(40px, 4.5vw, 62px);
     width: auto;
     object-fit: contain;
   }
@@ -201,13 +202,14 @@ function isActive(href: string): boolean {
     white-space: nowrap;
     overflow: hidden;
     letter-spacing: 2px;
+    text-overflow: ellipsis;
     text-shadow: none;
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: clamp(.65rem, 1.45vw, 1.65rem);
     height: 100%;
     position: relative;
     z-index: 10;
@@ -216,7 +218,7 @@ function isActive(href: string): boolean {
   .header-actions {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: clamp(.65rem, 1.45vw, 1.65rem);
     height: 100%;
   }
 
@@ -226,7 +228,7 @@ function isActive(href: string): boolean {
     /* 原来写死 gap: 3em（≈48px）：5 个导航项 + GitHub + 搜索 + 主题 + 语言共 9 个控件，
        在 800–1200px 的笔记本窗口会挤爆并横向溢出。改为随视口收缩的 clamp，
        大屏仍保持 48px 的原有通透感，800px 断点处收拢到 16px。 */
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: clamp(.65rem, 1.45vw, 1.65rem);
     height: 100%;
   }
 

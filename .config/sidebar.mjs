@@ -52,19 +52,14 @@ export default [
         items: [{ autogenerate: { directory: 'news' } }],
     },
     {
-        label: '实验室',
-        translations: { en: 'Lab' },
+        label: '车队工作室',
+        translations: { en: 'Team Workshop' },
         collapsed: false,
         items: [
             {
-                label: '智能驾驶实验室',
-                translations: { en: 'Autonomous Driving Lab' },
+                label: '工程实训中心 301',
+                translations: { en: 'Engineering Workshop 301' },
                 link: '/labs/',
-            },
-            {
-                label: 'Demo 中心（规划）',
-                translations: { en: 'Demo Center (Planning)' },
-                link: '/showcase-demos/',
             },
         ],
     },

@@ -133,8 +133,22 @@ function findBrokenLinks(): BrokenLink[] {
 describe('internal-links: 内容页内部链接完整性', () => {
     it('合法路由集合规模合理（内容页 + 静态页 + redirects）', () => {
         expect(contentPaths.size).toBeGreaterThanOrEqual(160)
-        expect(staticPaths.size).toBeGreaterThanOrEqual(9)
+        expect(staticPaths.size).toBeGreaterThanOrEqual(8)
         expect(redirectSources.size).toBeGreaterThanOrEqual(35)
+    })
+
+    it('旧交互实验地址仅保留重定向，不再生成独立页面', () => {
+        const replacements = {
+            '/showcase-dashboard/': '/cars/',
+            '/en/showcase-dashboard/': '/en/cars/',
+            '/showcase-demos/': '/docs-center/',
+        }
+        for (const [retired, replacement] of Object.entries(replacements)) {
+            expect(staticPaths.has(retired)).toBe(false)
+            expect(contentPaths.has(retired)).toBe(false)
+            expect(siteRedirects[retired]).toBe(replacement)
+            expect(contentPaths.has(replacement)).toBe(true)
+        }
     })
 
     it('全部站内链接均指向真实存在的路由（0 失效）', () => {

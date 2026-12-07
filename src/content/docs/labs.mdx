@@ -1,6 +1,6 @@
 ---
-title: 智能驾驶实验室
-description: 湖北汽车工业学院智能驾驶实验室（工程实训中心 301）的结构化介绍——位置、功能分区与设备资产（草稿，待车队审核）
+title: 车队工作室
+description: 湖北汽车工业学院工程实训中心 301，HUAT FSAC 车队研发与实训场地。
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -11,12 +11,9 @@ import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
 ## 概览
 
-智能驾驶实验室是 HUAT FSAC 车队开展无人驾驶赛车研发、调试与教学的线下基地，同时以**智能驾驶交互实验室**（Autonomous Driving Lab）的形式在本站提供线上可交互演示。
+工程实训中心 301 是 HUAT FSAC 车队开展赛车研发、调试与教学的线下工作室。此页仅介绍工作室与访问方式。
 
 <CardGrid>
-  <Card title="线上演示" icon="rocket">
-    无需到场即可体验感知→执行的完整闭环：[进入智能驾驶交互实验室](/showcase-dashboard/)
-  </Card>
   <Card title="开源仓库" icon="external">
     相关算法与工程实现见[开源项目页](/open-source-projects/)
   </Card>
@@ -33,11 +30,11 @@ import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
 ## 功能分区
 
-线上「智能驾驶交互实验室」完整映射了线下实验室的闭环验证流程，覆盖以下子系统：
+车队工作涉及以下工程方向。具体的设备与开放安排以车队确认为准。
 
 <CardGrid>
   <Card title="感知（Perception）" icon="setting">
-    激光雷达 / 摄像头等传感器的数据采集与障碍识别，对应线上「发车校准」「障碍识别」等场景。
+    激光雷达 / 摄像头等传感器的数据采集与障碍识别。
   </Card>
   <Card title="定位（Localization）" icon="star">
     组合导航与定位收敛，支撑赛道级高精定位与地图匹配。
@@ -49,7 +46,7 @@ import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
     横纵向控制与执行器指令下发，完成从决策到动作的闭环。
   </Card>
   <Card title="执行器（Actuation）" icon="check-circle">
-    驱动、转向、制动的底层执行与状态确认，对应「八字绕环执行」「停稳确认」等环节。
+    驱动、转向、制动的底层执行与状态确认。
   </Card>
   <Card title="安全闭环（Safety）" icon="warning">
     急停与降级策略，保障实车与人员安全，是所有动态测试的前置条件。
