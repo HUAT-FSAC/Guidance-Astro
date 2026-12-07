@@ -91,7 +91,7 @@ export default defineConfig({
                                 // Astro can then reuse the same CSS module groups without replacing
                                 // generated stylesheets or combining their cascade positions.
                                 name: 'theme-switcher-styles',
-                                test: /(?:^|[/\\])ThemeSwitcher\.astro\?.*\btype=style\b/,
+                                test: /(?:^|[/\\])(?:ThemeSwitcher|ThemeColorDropdown)\.astro\?.*\btype=style\b/,
                             },
                         ],
                     },
