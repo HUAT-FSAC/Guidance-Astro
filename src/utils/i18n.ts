@@ -68,19 +68,19 @@ export function getLocaleFromPath(pathname: string): Locale {
 }
 
 /**
- * 生成多语言路径
+ * 生成多语言路径（先剥离已有语言前缀，确保幂等且不会产生 /en/en/... 双前缀）
  */
 export function localePath(path: string, locale: Locale): string {
-    // 移除开头的斜杠
-    const cleanPath = path.startsWith('/') ? path.slice(1) : path
+    const normalized = !path ? '/' : path.startsWith('/') ? path : `/${path}`
+    const stripped = normalized.replace(/^\/(?:en|zh)(?=\/|$)/, '') || '/'
 
     // 如果是默认语言（中文），不添加语言前缀
     if (locale === defaultLocale) {
-        return `/${cleanPath}`
+        return stripped
     }
 
     // 其他语言添加前缀
-    return `/${locale}/${cleanPath}`
+    return stripped === '/' ? `/${locale}/` : `/${locale}${stripped}`
 }
 
 /**
