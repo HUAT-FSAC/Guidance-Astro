@@ -415,8 +415,8 @@ test.describe('站内搜索（#262 索引恢复）', () => {
         await page.goto('/')
 
         // 客户端 SPA 导航（通过首页 Hero 可见 CTA 链接跳入文档页）
-        await page.locator('a.hero-cta').first().click()
-        await expect(page).toHaveURL(/\/2024-learning-roadmap\/$/)
+        await page.locator('a.hero-cta').click()
+        await expect(page).toHaveURL(/\/cars\/$/)
 
         // 导航后窄屏搜索入口依然可见且可交互
         const searchBtn = page.locator('site-search button[data-open-modal]')

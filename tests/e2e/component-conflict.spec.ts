@@ -45,20 +45,32 @@ test.describe('首页组件协作', () => {
         await expect(page.locator('.theme-dropdown[data-open="true"]')).toHaveCount(0)
         expect(await page.evaluate(() => localStorage.getItem('huat-theme-color'))).toBe('#2ecc71')
 
-        // z-index 层级
+        // 摄影首屏取代粒子背景；正文和 CTA 必须在图片上方且可操作。
+        await expect(page.locator('.particle-canvas')).toHaveCount(0)
+        const masthead = page.getByRole('region', { name: '车队介绍' })
+        const photograph = masthead.getByRole('img', { name: 'HUAT FSAC 队员与赛车赛场合影' })
+        await expect(photograph).toBeVisible()
+        await expect
+            .poll(() =>
+                photograph.evaluate((image) =>
+                    image instanceof HTMLImageElement ? image.naturalWidth : 0
+                )
+            )
+            .toBeGreaterThan(0)
+        await expect(masthead.getByRole('heading', { level: 1 })).toBeVisible()
+        await masthead.getByRole('link', { name: '查看招新信息' }).click({ trial: true })
+
+        // 剩余浮动控件的 z-index 层级
         const zIndices = await page.evaluate(() => {
             const themeSwitcher = document.querySelector('.theme-switcher') as HTMLElement
-            const particleCanvas = document.querySelector('.particle-canvas') as HTMLElement
             const mobileNav = document.querySelector('.mobile-nav-bar') as HTMLElement
 
             return {
                 themeSwitcher: themeSwitcher ? getComputedStyle(themeSwitcher).zIndex : null,
-                particleCanvas: particleCanvas ? getComputedStyle(particleCanvas).zIndex : null,
                 mobileNav: mobileNav ? getComputedStyle(mobileNav).zIndex : null,
             }
         })
         expect(zIndices.themeSwitcher).toBe('1000')
-        expect(zIndices.particleCanvas).toBe('1')
         expect(zIndices.mobileNav).toBe('100')
 
         // 浮动按钮不重叠

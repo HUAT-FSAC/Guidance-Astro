@@ -82,6 +82,60 @@ describe('stats-counter (SSR 真值 + 渐进增强)', () => {
         expect(MockIntersectionObserver.instances).toHaveLength(0)
     })
 
+    it('尊重仍在显示的加载层，关闭后才启动且不会被保底计时器重复启动', () => {
+        vi.useFakeTimers()
+        try {
+            SSRMarkup()
+            const loader = document.createElement('div')
+            loader.id = 'pageLoader'
+            document.body.append(loader)
+            initStatsCounters()
+            expect(MockIntersectionObserver.instances).toHaveLength(0)
+            expect(document.querySelector('[data-target="50"]')?.textContent).toBe('50+')
+            window.dispatchEvent(new Event('pageLoaderHidden'))
+            expect(MockIntersectionObserver.instances).toHaveLength(1)
+            vi.advanceTimersByTime(3100)
+            expect(MockIntersectionObserver.instances).toHaveLength(1)
+        } finally {
+            destroyStatsCounters()
+            vi.useRealTimers()
+        }
+    })
+
+    it('加载层仍显示时离开页面会同时取消事件与计时器', () => {
+        vi.useFakeTimers()
+        try {
+            SSRMarkup()
+            const loader = document.createElement('div')
+            loader.id = 'pageLoader'
+            document.body.append(loader)
+            initStatsCounters()
+            destroyStatsCounters()
+            window.dispatchEvent(new Event('pageLoaderHidden'))
+            vi.advanceTimersByTime(3100)
+            expect(MockIntersectionObserver.instances).toHaveLength(0)
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('只动画真正进入视口且尚未播放的统计项，不要求后缀', () => {
+        document.body.innerHTML =
+            '<div class="stat-item"><div class="value" data-target="12">12</div></div>'
+        const element = document.querySelector<HTMLElement>('[data-target]')!
+        initStatsCounters()
+        const observer = MockIntersectionObserver.instances[0]
+        observer.trigger(element, false)
+        expect(rafQueue).toHaveLength(0)
+        expect(element.textContent).toBe('0')
+        observer.trigger(element, true)
+        observer.trigger(element, true)
+        expect(rafQueue).toHaveLength(1)
+        const now = performance.now()
+        rafQueue.splice(0).forEach((cb) => cb(now + 3000))
+        expect(element.textContent).toBe('12')
+    })
+
     it('destroy 后可重新初始化（astro 视图切换场景）', () => {
         SSRMarkup()
         initStatsCounters()

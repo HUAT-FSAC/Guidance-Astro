@@ -19,7 +19,7 @@ describe('home i18n', () => {
     it('returns english home content', () => {
         const content = getHomeContent('en')
         expect(content.hero.subtitle).toContain('Formula Student')
-        expect(content.hero.ctaText).toBe('Start Exploring')
+        expect(content.hero.ctaText).toBe('View Our Cars')
         expect(content.sectionHeaders.features.title).toContain('Core Modules')
     })
 

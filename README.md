@@ -16,7 +16,6 @@ HUAT FSAC（湖北汽车工业学院方程式赛车队 / 东风 HUAT 无人驾�
 
 - **车队主页**：团队介绍、历代赛车、赛季回顾、赞助商、新闻与招新。
 - **技术文档**：文档中心、赛季技术归档、开源项目与内容贡献规范。
-- **交互实验室**：[Showcase Lab](https://huat-fsac.eu.org/showcase-dashboard/) 在浏览器中演示感知 → 定位 → 规划 → 控制 → 执行器的闭环，包含场景切换、子系统面板、遥测指标与赛道回放。
 - **工程能力**：PWA、亮暗模式与 5 套主题色、CSP nonce 安全加固、SEO 元数据与 sitemap。
 
 > 线上地址：<https://huat-fsac.eu.org>。页面由 Cloudflare Worker 按请求渲染；`*.pages.dev` 不包含 SSR HTML，访问返回 404 属预期行为。

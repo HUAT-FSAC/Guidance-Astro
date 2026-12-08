@@ -37,7 +37,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         }, testInfo) => {
             await page.setViewportSize(viewport)
             await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
-            for (const path of ['/', '/en/', '/docs-center/', '/showcase-dashboard/']) {
+            for (const path of ['/', '/en/', '/docs-center/']) {
                 await page.goto(path)
                 const links = await page
                     .locator('link[rel="stylesheet"][href]')
@@ -50,13 +50,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
                     /\/theme-switcher-styles\.[^/]+\.css$/.test(new URL(href).pathname)
                 )
                 expect(themeLinks).toHaveLength(1)
-                if (path === '/showcase-dashboard/') {
-                    // This standalone route renders the theme chooser, not the home sections.
-                    expect(local.some((href) => /\/ParallaxScroll\.[^/]+\.css$/.test(href))).toBe(
-                        false
-                    )
-                    await expect(page.locator('[data-theme-switcher]')).toBeVisible()
-                }
                 for (const href of new Set(local)) {
                     const response = await page.request.get(href, { maxRedirects: 0 })
                     expect(response.status(), href).toBe(200)

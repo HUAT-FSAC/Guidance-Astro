@@ -79,11 +79,10 @@ export interface AchievementItem {
 // ==================== Hero 区域配置 ====================
 export const heroConfig = {
     title: 'HUAT FSAC',
-    subtitle: '方程式赛车队',
-    description:
-        '我们是一群充满激情的工程学子，致力于设计、制造并驾驶无人驾驶方程式赛车。\n在 Formula Student 赛场上，我们追求卓越，挑战极限。',
-    ctaText: '开始探索',
-    ctaLink: '/2024-learning-roadmap/',
+    subtitle: '东风 HUAT 无人驾驶方程式赛车队',
+    description: '从设计、制造到赛道验证，湖北汽车工业学院学生自主打造无人驾驶方程式赛车。',
+    ctaText: '查看赛车',
+    ctaLink: '/cars/',
     backgroundImages: ['/assets/photo-together.jpg', '/assets/2023.jpg', '/assets/2022.jpg'],
 }
 
@@ -352,7 +351,7 @@ const zhHomeContent: HomeContent = {
             '车身空气动力学',
             '商业运营',
         ],
-        ctaText: '立即加入',
+        ctaText: '查看招新信息',
     },
     formulaStudentInfo,
 }
@@ -363,9 +362,9 @@ const enHomeContentData: HomeContent = {
         title: 'HUAT FSAC',
         subtitle: 'Formula Student Racing Team',
         description:
-            'We are a group of passionate engineering students dedicated to designing, building and racing autonomous formula cars.\nOn the Formula Student stage, we pursue excellence and challenge the limits.',
-        ctaText: 'Start Exploring',
-        ctaLink: '/en/2024-learning-roadmap/',
+            'We design, build and validate autonomous Formula Student race cars at Hubei University of Automotive Technology.',
+        ctaText: 'View Our Cars',
+        ctaLink: '/en/cars/',
         backgroundImage: heroConfig.backgroundImages[0],
         backgroundImages: heroConfig.backgroundImages,
     },
@@ -423,7 +422,7 @@ const enHomeContentData: HomeContent = {
             'Aero',
             'Business',
         ],
-        ctaText: 'Join Now',
+        ctaText: 'Recruitment Information',
     },
     formulaStudentInfo: {
         title: 'Explore the World of Formula Student',

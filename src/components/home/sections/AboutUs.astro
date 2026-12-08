@@ -1,80 +1,43 @@
 ---
-import ImageCarousel from './ImageCarousel.astro';
-import type { Locale } from '../../../utils/i18n';
-import { getLocaleFromPath, getTranslations } from '../../../utils/i18n';
+import type { Locale } from '../../../utils/i18n'
+import { getLocaleFromPath, getTranslations } from '../../../utils/i18n'
 
-interface Props {
-  locale?: Locale;
-}
+interface Props { locale?: Locale }
 
-const { locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
-const t = getTranslations(locale);
+const { locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props
+const en = locale === 'en'
+const t = getTranslations(locale)
 ---
 
-<section class="home-block" style="max-width: 80%; min-height: 65vh;">
-  <div class="home-block-header" style="text-align: center;">
-    <span class="home-block-label">{t.about.label}</span>
-    <span class="home-block-subtitle">ABOUT US</span>
-  </div>
-  <div style="display: flex; gap: 5rem; align-items: center;">
-    <div style="flex: 1.6;">
-      <div class="about-content">
-        {t.about.paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
+<section class="team-intro" aria-label={t.about.label}>
+    <div class="team-copy">
+        <p class="team-eyebrow">ABOUT HUAT FSAC</p>
+        <h2>{t.about.label}</h2>
+        {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <a href={en ? '/en/team/' : '/team/'}>{en ? 'Meet the team' : '认识车队'} <span aria-hidden="true">↗</span></a>
     </div>
-    <div style="flex: 1;">
-      <ImageCarousel images={[
-        { src: '/assets/about-us.jpg', alt: t.about.teamPhotoAlt },
-      ]} interval={3000} />
-    </div>
-  </div>
+    <figure>
+        <img src="/assets/about-us.jpg" alt={t.about.teamPhotoAlt} width="1280" height="719" loading="lazy" decoding="async" />
+        <figcaption>{en ? 'HUAT FSAC · Team archive' : 'HUAT FSAC · 车队影像'}</figcaption>
+    </figure>
 </section>
 
 <style>
-  .about-content {
-    line-height: 1.8;
-    font-size: 1.3rem;
-    color: var(--sl-color-text);
-    opacity: 0.85;
-    max-width: 1000px;
-  }
-  .about-content p {
-    text-indent: 2em;
-  }
-
-  .home-block-label {
-    font-size: 3rem !important;
-    font-weight: 800;
-    color: var(--fs-color-heading);
-    border-bottom: 3px solid var(--sl-color-accent);
-    padding-bottom: 10px;
-    display: inline-block;
-  }
-
-  .home-block-subtitle {
-    display: block;
-    margin-top: 0.75rem;
-    font-size: 1rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: var(--fs-color-heading);
-  }
-
-  section.home-block {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .home-block-header {
-    margin-bottom: 8rem !important;   /* 改这个值，越大距离越远 */
-  }
-
-  @media (max-width: 1000px) {
-    section.home-block > div:last-child {
-      flex-direction: column !important;
+    .team-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+        align-items: center;
+        gap: clamp(1.5rem, 5vw, 4rem);
+        max-width: 74rem;
+        margin-inline: auto;
+        padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 4vw, 3rem);
     }
-  }
+    .team-eyebrow { color: var(--sl-color-text-accent); font-weight: 700; letter-spacing: .12em; }
+    .team-copy h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin-block: .5rem 1.15rem; }
+    .team-copy p { margin-block: 0 .85rem; line-height: 1.8; }
+    .team-copy a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-weight: 700; }
+    .team-intro figure { margin: 0; min-width: 0; }
+    .team-intro img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+    .team-intro figcaption { margin-top: .6rem; font-size: .85rem; color: var(--sl-color-gray-3); }
+    @media (max-width: 760px) { .team-intro { grid-template-columns: minmax(0, 1fr); } }
 </style>

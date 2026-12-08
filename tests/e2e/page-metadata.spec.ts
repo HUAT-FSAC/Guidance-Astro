@@ -35,7 +35,7 @@ for (const [zh, en] of [
     ['/', '/en/'],
     ['/join/', '/en/join/'],
     ['/news/new-car-development/', '/en/news/new-car-development/'],
-    ['/showcase-dashboard/', '/en/showcase-dashboard/'],
+    ['/cars/', '/en/cars/'],
 ]) {
     test(`SSR canonical, social URL and language alternates match for ${zh}`, async ({ page }) => {
         const [chinese, english] = await Promise.all([
@@ -62,7 +62,7 @@ for (const [zh, en] of [
         }
         expect(chinese.description[0]).not.toBe(english.description[0])
 
-        if (zh === '/showcase-dashboard/') {
+        if (zh === '/cars/') {
             const image = await page.request.get(new URL(BRAND_IMAGE).pathname, { maxRedirects: 0 })
             expect(image.status()).toBe(200)
             expect(image.headers()['content-type']).toMatch(/^image\/jpeg/)
