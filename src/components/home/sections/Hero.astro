@@ -119,16 +119,21 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
 
 <!-- 占位块：hero 是 fixed，需要推动后续内容到可视区以下 -->
 <script>
-    import { createLogger } from '../../../utils/logger'
+    let cleanupCarousel: (() => void) | null = null
 
-    const log = createLogger('Hero')
+    function initHeroCarousel() {
+        cleanupCarousel?.()
+        cleanupCarousel = null
 
-    const bgLayers = document.querySelectorAll<HTMLElement>('.hero-bg')
-    log.info('扫描背景图层', { found: bgLayers.length })
+        const hero = document.querySelector<HTMLElement>('.hero-v2')
+        if (!hero) return
 
-    if (bgLayers.length > 1) {
+        const bgLayers = Array.from(hero.querySelectorAll<HTMLElement>('.hero-bg'))
+        if (bgLayers.length < 2) return
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
         let current = 0
-        let interval: number
+        let interval: number | null = null
         const total = bgLayers.length
 
         function showSlide(index: number) {
@@ -139,36 +144,43 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
         }
 
         function nextSlide() {
-            const prev = current
             current = (current + 1) % total
             showSlide(current)
-            log.info('切换背景图', { from: prev, to: current, total })
         }
 
         function startCarousel() {
+            if (interval !== null) return
             interval = window.setInterval(nextSlide, 5000)
-            log.info('自动轮播已启动', { intervalMs: 5000, total })
         }
 
         function stopCarousel() {
-            clearInterval(interval)
-            log.info('自动轮播已暂停（hover）')
+            if (interval !== null) {
+                window.clearInterval(interval)
+                interval = null
+            }
         }
 
-        const hero = document.querySelector('.hero-v2')
-        hero?.addEventListener('mouseenter', stopCarousel)
-        hero?.addEventListener('mouseleave', startCarousel)
-
         // init: show first, hide others
-        bgLayers.forEach((el, i) => {
-            el.style.opacity = i === 0 ? '1' : '0'
-            el.style.transition = 'opacity 1s ease-in-out'
-        })
+        showSlide(0)
 
+        hero.addEventListener('mouseenter', stopCarousel)
+        hero.addEventListener('mouseleave', startCarousel)
         startCarousel()
-    } else {
-        log.info('背景图层数 ≤ 1，跳过轮播逻辑')
+
+        cleanupCarousel = () => {
+            stopCarousel()
+            hero.removeEventListener('mouseenter', stopCarousel)
+            hero.removeEventListener('mouseleave', startCarousel)
+        }
     }
+
+    document.addEventListener('astro:before-swap', () => {
+        cleanupCarousel?.()
+        cleanupCarousel = null
+    })
+    document.addEventListener('astro:page-load', initHeroCarousel)
+
+    initHeroCarousel()
 </script>
 
 <style>

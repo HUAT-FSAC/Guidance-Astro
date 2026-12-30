@@ -2,6 +2,7 @@
  * 全局初始化模块
  * 在页面加载时初始化所有全局功能
  */
+import { setupReadingProgressLifecycle } from './reading-progress'
 
 let searchShortcutCleanup: (() => void) | undefined
 
@@ -82,6 +83,9 @@ export function setupGlobalInit(): void {
         })
     }, 500)
 }
+
+// 阅读进度生命周期全站注册一次（内部按页面是否存在进度条绑定/解绑，幂等）
+setupReadingProgressLifecycle()
 
 // 自动执行初始化
 setupGlobalInit()

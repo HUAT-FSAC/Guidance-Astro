@@ -268,7 +268,13 @@
                 "team-operations": "运营",
                 "camera": "摄像头",
                 "lidar": "激光雷达",
-                "simulation-platforms": "仿真平台"
+                "simulation-platforms": "仿真平台",
+                "cars": "赛车",
+                "about-fs": "关于 Formula Student",
+                "labs": "智能驾驶实验室",
+                "showcase-demos": "演示中心",
+                "open-source-projects": "开源项目",
+                "vsc-c-c-dev-and-debug": "VSCode C/C++ 开发与调试"
             }
         }
     },

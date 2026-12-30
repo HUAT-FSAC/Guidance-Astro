@@ -1,5 +1,3 @@
-import { cleanupComponent, initComponent, setupComponentLifecycle } from './component-init'
-
 export const READING_PROGRESS_SELECTOR = '.reading-progress-container'
 
 export interface ReadingProgressElements {
@@ -9,6 +7,7 @@ export interface ReadingProgressElements {
 }
 
 let activeCleanup: (() => void) | null = null
+let activeContainer: HTMLElement | null = null
 let lifecycleRegistered = false
 let lifecycleTeardown: (() => void) | null = null
 
@@ -28,11 +27,10 @@ export function computeScrollProgress(scrollTop: number, docHeight: number): num
  * 清理当前活动的阅读进度滚动监听与待执行帧。
  */
 export function cleanupReadingProgress(): void {
-    if (activeCleanup) {
-        const fn = activeCleanup
-        activeCleanup = null
-        fn()
-    }
+    const cleanup = activeCleanup
+    activeCleanup = null
+    activeContainer = null
+    cleanup?.()
 }
 
 /**
@@ -59,6 +57,11 @@ export function initReadingProgress(container?: HTMLElement): () => void {
     if (!progressFill || !progressPercent) {
         return () => {}
     }
+
+    const boundContainer =
+        container ??
+        progressFill.closest<HTMLElement>(`${READING_PROGRESS_SELECTOR}, .reading-progress-bar`) ??
+        null
 
     let ticking = false
     let rafId: number | null = null
@@ -91,7 +94,7 @@ export function initReadingProgress(container?: HTMLElement): () => void {
         }
     }
 
-    const handleScroll = () => {
+    function handleScroll(): void {
         if (disposed || ticking) {
             return
         }
@@ -118,19 +121,45 @@ export function initReadingProgress(container?: HTMLElement): () => void {
         ticking = false
         if (activeCleanup === cleanup) {
             activeCleanup = null
+            activeContainer = null
         }
     }
 
     activeCleanup = cleanup
+    activeContainer = boundContainer
     updateProgress()
 
     return cleanup
 }
 
 /**
+ * 按当前 DOM 同步唯一的进度条监听：同一节点已绑定则不重复绑定，节点更换或不存在时清理/重绑。
+ */
+function syncReadingProgress(selector: string): void {
+    if (typeof document === 'undefined') {
+        return
+    }
+
+    const container =
+        document.querySelector<HTMLElement>(selector) ??
+        document.querySelector<HTMLElement>('.reading-progress-bar')
+
+    if (!container || !container.isConnected) {
+        cleanupReadingProgress()
+        return
+    }
+
+    if (activeCleanup && activeContainer === container) {
+        return
+    }
+
+    initReadingProgress(container)
+}
+
+/**
  * 绑定阅读进度在整页加载与 Astro ClientRouter 客户端导航下的生命周期。
- * 复用 setupComponentLifecycle 以确保构建产物走外部模块 chunk（符合 script-src 'self' CSP），
- * 并在页面切换或离开文档页时必定清理上一页的 window scroll 监听。
+ * 多次调用共享同一组 document 监听；不在 astro:after-preparation 阶段解绑，
+ * 仅在 astro:before-swap 清理、astro:page-load 重新扫描当前 DOM。
  */
 export function setupReadingProgressLifecycle(
     selector: string = READING_PROGRESS_SELECTOR
@@ -140,33 +169,35 @@ export function setupReadingProgressLifecycle(
     }
 
     if (lifecycleRegistered) {
-        initComponent(selector, initReadingProgress)
+        syncReadingProgress(selector)
         return lifecycleTeardown ?? (() => {})
     }
 
     lifecycleRegistered = true
-    setupComponentLifecycle(selector, initReadingProgress)
 
-    const handlePageLoad = () => {
-        if (!document.querySelector(selector)) {
-            cleanupReadingProgress()
-            return
-        }
-        initComponent(selector, initReadingProgress)
-    }
-
-    const handleBeforeLeave = () => {
-        cleanupComponent(selector)
+    const handleBeforeSwap = () => {
         cleanupReadingProgress()
     }
+    const handlePageLoad = () => {
+        syncReadingProgress(selector)
+    }
+    const handleDOMContentLoaded = () => {
+        syncReadingProgress(selector)
+    }
 
-    document.addEventListener('astro:before-swap', handleBeforeLeave)
+    document.addEventListener('astro:before-swap', handleBeforeSwap)
     document.addEventListener('astro:page-load', handlePageLoad)
 
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', handleDOMContentLoaded, { once: true })
+    } else {
+        syncReadingProgress(selector)
+    }
+
     lifecycleTeardown = () => {
-        document.removeEventListener('astro:before-swap', handleBeforeLeave)
+        document.removeEventListener('astro:before-swap', handleBeforeSwap)
         document.removeEventListener('astro:page-load', handlePageLoad)
-        cleanupComponent(selector)
+        document.removeEventListener('DOMContentLoaded', handleDOMContentLoaded)
         cleanupReadingProgress()
         lifecycleRegistered = false
         lifecycleTeardown = null

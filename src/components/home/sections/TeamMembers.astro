@@ -27,12 +27,15 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
 <style>
     .team-hero {
         position: relative;
-        min-height: 100vh;
+        min-height: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
+        padding: 3.5rem 1.5rem;
         background-color: var(--fs-bg-base);
+        border-top: 1px solid var(--fs-color-border);
+        border-bottom: 1px solid var(--fs-color-border);
     }
 
     .team-bg {
@@ -41,14 +44,14 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
         background-image: var(--team-bg);
         background-size: cover;
         background-position: center;
-        opacity: 0.5;
+        opacity: 0.3;
         pointer-events: none;
     }
 
     .team-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 0%, var(--fs-color-overlay-soft) 40%, var(--fs-color-overlay-strong) 100%);
+        background: linear-gradient(180deg, var(--fs-bg-base) 0%, var(--fs-color-overlay-soft) 50%, var(--fs-bg-base) 100%);
         pointer-events: none;
     }
 
@@ -56,38 +59,45 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
         position: relative;
         z-index: 3;
         text-align: center;
-        padding: 4rem 2rem;
-        max-width: 900px;
+        padding: 2.5rem 3rem;
+        max-width: 760px;
+        background: var(--fs-bg-elevated);
+        border: 1px solid var(--fs-color-border);
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
     }
 
     .team-content .team-heading {
-        font-size: clamp(3rem, 7vw, 5rem);
-        margin: 0 0 1rem 0;
-        font-weight: 900;
-        letter-spacing: 0.1em;
-        line-height: 1.1;
-        color: var(--fs-color-on-image);
-        text-shadow: 0 10px 30px var(--fs-color-overlay-soft);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        margin: 0;
+        padding: 0;
+        border: none;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        color: var(--fs-color-heading);
+        text-shadow: none;
     }
 
     .team-content .team-sub {
         display: block;
-        color: var(--fs-color-on-image);
-        font-size: 1.2rem;
+        color: var(--fs-color-text-dimmed);
+        font-size: 0.85rem;
         letter-spacing: 2px;
-        margin: 0 0 2.5rem 0;
-        font-weight: 400;
+        margin: 0.65rem 0 1.75rem;
+        font-weight: 500;
     }
 
-    /* CTA 样式由共享工具类 .fs-cta-clip 提供（见 docs-global.css） */
+    /* CTA 底色与文字色由共享工具类 .fs-cta-clip 提供（见 docs-global.css） */
     @media (hover: hover) and (pointer: fine) {
         .team-cta:hover {
-            color: var(--fs-color-on-accent) !important; /* theme-contrast:allow */
+            color: var(--fs-color-on-accent) !important;
         }
     }
 
-    @media (max-width: 480px) {
-        .team-content { padding: 1.5rem 0; }
+    @media (max-width: 640px) {
+        .team-hero { padding: 2.5rem 1rem; }
+        .team-content { padding: 2rem 1.5rem; width: 100%; }
         .team-cta { width: 100%; justify-content: center; }
     }
 </style>

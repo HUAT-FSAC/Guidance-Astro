@@ -22,8 +22,10 @@ function animateCounters(): () => void {
 
     log.info('注册计数器观察', { count: counters.length })
 
-    // SSR 已输出真值（无 JS 也可见）；有 JS 时先重置为 0 再播放动画，保持原有视觉动效
+    // SSR 已输出真值（无 JS 也可见）；仅对未播放过的节点先重置为 0 再播放，
+    // 避免重复初始化时先清零又因 dataset.animated 残留而跳过动画、永久卡在 0+。
     counters.forEach((counter) => {
+        if (counter.dataset.animated === 'true') return
         counter.textContent = `0${counter.dataset.suffix || ''}`
     })
 

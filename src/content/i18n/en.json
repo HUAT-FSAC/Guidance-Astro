@@ -268,7 +268,13 @@
                 "team-operations": "Team Operations",
                 "camera": "Camera",
                 "lidar": "LiDAR",
-                "simulation-platforms": "Simulation Platforms"
+                "simulation-platforms": "Simulation Platforms",
+                "cars": "Race Cars",
+                "about-fs": "About Formula Student",
+                "labs": "Autonomous Driving Lab",
+                "showcase-demos": "Showcase Demos",
+                "open-source-projects": "Open Source Projects",
+                "vsc-c-c-dev-and-debug": "VSCode C/C++ Dev and Debug"
             }
         }
     },

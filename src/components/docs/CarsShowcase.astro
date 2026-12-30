@@ -18,9 +18,11 @@ const cars = t.showcase.cars;
     <div class="year-tabs" role="tablist" aria-label={cars.yearTabsAria}>
         {carsData.map((car, i) => (
             <button
+                type="button"
                 class={`year-tab ${i === 0 ? 'active' : ''}`}
                 role="tab"
                 aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
                 aria-controls={`car-panel-${car.year}`}
                 data-year={car.year}
                 id={`tab-${car.year}`}
@@ -45,7 +47,10 @@ const cars = t.showcase.cars;
                     <img
                         src={car.image}
                         alt={cars.carAlt.replace('{year}', String(car.year)).replace('{nickname}', car.nickname)}
+                        width="1200"
+                        height="750"
                         loading={i === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         class="car-image"
                     />
                     <div class="car-badge">
@@ -126,32 +131,78 @@ const cars = t.showcase.cars;
 </div>
 
 <script>
+    const showcaseCleanups = new Map<HTMLElement, () => void>();
+
     function initCarsShowcase() {
-        const tabs = document.querySelectorAll<HTMLButtonElement>('.year-tab');
-        const panels = document.querySelectorAll<HTMLElement>('.car-panel');
+        showcaseCleanups.forEach(cleanup => cleanup());
+        showcaseCleanups.clear();
 
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const year = tab.dataset.year;
+        document.querySelectorAll<HTMLElement>('.cars-showcase').forEach(root => {
+            const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.year-tab'));
+            const panels = Array.from(root.querySelectorAll<HTMLElement>('.car-panel'));
+            if (!tabs.length) return;
 
-                tabs.forEach(t => {
-                    t.classList.remove('active');
-                    t.setAttribute('aria-selected', 'false');
+            const controller = new AbortController();
+
+            const activateTab = (index: number, moveFocus = false) => {
+                const targetTab = tabs[index];
+                if (!targetTab) return;
+                const year = targetTab.dataset.year;
+
+                tabs.forEach((t, i) => {
+                    const active = i === index;
+                    t.classList.toggle('active', active);
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    t.tabIndex = active ? 0 : -1;
                 });
-                panels.forEach(p => p.classList.remove('active'));
+                panels.forEach(p => {
+                    const active = p.id === `car-panel-${year}`;
+                    p.classList.toggle('active', active);
+                });
 
-                tab.classList.add('active');
-                tab.setAttribute('aria-selected', 'true');
-                document.getElementById(`car-panel-${year}`)?.classList.add('active');
+                if (moveFocus) targetTab.focus();
+            };
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => activateTab(index), {
+                    signal: controller.signal,
+                });
+                tab.addEventListener(
+                    'keydown',
+                    (event: KeyboardEvent) => {
+                        let nextIndex: number | null = null;
+                        if (event.key === 'ArrowRight') {
+                            nextIndex = (index + 1) % tabs.length;
+                        } else if (event.key === 'ArrowLeft') {
+                            nextIndex = (index - 1 + tabs.length) % tabs.length;
+                        } else if (event.key === 'Home') {
+                            nextIndex = 0;
+                        } else if (event.key === 'End') {
+                            nextIndex = tabs.length - 1;
+                        }
+
+                        if (nextIndex !== null) {
+                            event.preventDefault();
+                            activateTab(nextIndex, true);
+                        }
+                    },
+                    { signal: controller.signal }
+                );
             });
+
+            showcaseCleanups.set(root, () => controller.abort());
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCarsShowcase);
+        document.addEventListener('DOMContentLoaded', initCarsShowcase, { once: true });
     } else {
         initCarsShowcase();
     }
+    document.addEventListener('astro:before-swap', () => {
+        showcaseCleanups.forEach(cleanup => cleanup());
+        showcaseCleanups.clear();
+    });
     document.addEventListener('astro:page-load', initCarsShowcase);
 </script>
 
@@ -247,13 +298,15 @@ const cars = t.showcase.cars;
         position: relative;
         border-radius: 1rem;
         overflow: hidden;
-        aspect-ratio: 16/9;
+        aspect-ratio: 16 / 10;
+        background: var(--fs-bg-elevated);
     }
 
     .car-image {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
         transition: transform 0.5s ease;
         cursor: default !important;
     }
