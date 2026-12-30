@@ -23,12 +23,12 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
         <div class="news-list">
             {news.map((item) => (
                 item.href ? (
-                    <a href={item.href} class="news-item">
+                    <a href={item.href} class="news-item news-item--link">
                         <time class="news-date" datetime={item.date}>{item.date}</time>
                         <span class="news-text">{item.title}</span>
                     </a>
                 ) : (
-                    <div class="news-item">
+                    <div class="news-item news-item--plain">
                         <time class="news-date" datetime={item.date}>{item.date}</time>
                         <span class="news-text">{item.title}</span>
                     </div>
@@ -38,8 +38,8 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 
         <div class="news-more">
             <a href={newsPath} class="news-more-btn fs-cta-clip">
-                {moreLabel}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+                <span>{moreLabel}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
         </div>
     </div>
@@ -47,127 +47,133 @@ const newsPath = locale === 'en' ? '/en/news/' : '/news/'
 
 <style>
     .news-section {
-        width: 100vw;
-        margin-left: calc(-50vw + 50%);
-        padding: 6rem 0;
-        background: #ffffff;
-    }
-
-    :global([data-theme='dark']) .news-section {
-        background: #1a1a1e;
+        width: 100%;
+        padding: 4.5rem 2rem;
+        background: var(--fs-bg-surface);
+        border-top: 1px solid var(--fs-border-subtle);
+        border-bottom: 1px solid var(--fs-border-subtle);
     }
 
     .news-container {
-        max-width: 1400px;
+        max-width: 960px;
         margin: 0 auto;
-        padding: 0 4rem;
     }
 
     .news-header {
         text-align: center;
-        margin-bottom: 3rem;
+        margin-bottom: 2.5rem;
     }
 
     .news-title {
         font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-size: 4.5rem;
-        font-weight: 900;
-        color: #1a1a1a;
-        margin: 0 0 1.5rem 0;
-    }
-
-    :global([data-theme='dark']) .news-title {
-        color: #ffffff;
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        font-weight: 800;
+        color: var(--fs-color-heading);
+        margin: 0;
+        letter-spacing: -0.01em;
     }
 
     .news-divider {
-        width: 100px;
-        height: 5px;
-        background: #2563eb;
-        margin: 0 auto;
+        width: 48px;
+        height: 3px;
+        background: var(--sl-color-accent);
+        border-radius: 2px;
+        margin: 0.85rem auto 0;
     }
 
     .news-list {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 0.75rem;
     }
 
     .news-item {
-        display: block;
-        background: #ffffff;
-        border-radius: 12px;
-        padding: 2rem 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.1rem 1.5rem;
+        background: var(--fs-bg-elevated);
+        border: 1px solid var(--fs-border-subtle);
+        border-left: 3px solid var(--fs-border-strong);
+        border-radius: var(--radius-md, 4px);
         text-decoration: none !important;
-        border-left: 5px solid #2563eb;
-        transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        transition:
+            transform var(--transition-fast),
+            box-shadow var(--transition-fast),
+            border-color var(--transition-fast);
     }
 
-    :global([data-theme='dark']) .news-item {
-        background: #2a2a2e;
+    .news-item--link {
+        border-left-color: var(--sl-color-accent);
+        cursor: pointer;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-        a.news-item:hover {
-            transform: translateX(4px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
+    .news-item--plain {
+        background: var(--fs-color-card-bg, var(--fs-bg-elevated));
+        opacity: 0.8;
     }
 
-    a.news-item:active {
-        transform: scale(0.99);
+    a.news-item:hover {
+        transform: translateX(4px);
+        box-shadow: var(--card-shadow);
+        border-color: var(--sl-color-accent);
+        border-left-color: var(--sl-color-accent);
     }
 
     .news-date {
-        display: block;
-        font-size: 1rem;
-        color: #6b7280;
-        margin-bottom: 0.75rem;
-    }
-
-    :global([data-theme='dark']) .news-date {
-        color: #9ca3af;
+        flex-shrink: 0;
+        min-width: 96px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85rem;
+        color: var(--fs-color-text-muted);
     }
 
     .news-text {
-        font-size: 1.5rem;
+        flex: 1;
+        min-width: 0;
+        font-size: 1.05rem;
         font-weight: 600;
-        color: #1a1a1a;
+        line-height: 1.5;
+        color: var(--fs-color-heading);
     }
 
-    :global([data-theme='dark']) .news-text {
-        color: #ffffff;
+    .news-item--link::after {
+        content: '→';
+        flex-shrink: 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--sl-color-accent);
+        transition: transform var(--transition-fast);
+    }
+
+    .news-item--link:hover::after {
+        transform: translateX(3px);
     }
 
     .news-more {
         text-align: center;
-        margin-top: 3rem;
+        margin-top: 2.25rem;
     }
 
-    .news-more-btn {
-        border-radius: 50px !important;
-        overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-        .news-title {
-            font-size: 3rem;
-        }
-
-        .news-container {
-            padding: 0 1.5rem;
+    @media (max-width: 640px) {
+        .news-section {
+            padding: 3.25rem 1.25rem;
         }
 
         .news-item {
-            padding: 1.5rem 1.5rem;
-        }
-
-        .news-text {
-            font-size: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.75rem;
+            padding: 1rem 1.15rem;
         }
 
         .news-date {
-            font-size: 0.9rem;
+            min-width: 0;
+            font-size: 0.78rem;
+        }
+
+        .news-text {
+            flex-basis: 100%;
+            font-size: 0.98rem;
         }
     }
 </style>

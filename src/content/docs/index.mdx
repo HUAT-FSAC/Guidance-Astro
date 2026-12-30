@@ -9,8 +9,6 @@ hero:
 
 import Hero from '../../components/home/sections/Hero.astro'
 import Stats from '../../components/home/sections/Stats.astro'
-import Countdown from '../../components/home/sections/Countdown.astro'
-import Showcase from '../../components/home/sections/Showcase.astro'
 import CoreModules from '../../components/home/sections/CoreModules.astro'
 import Seasons from '../../components/home/sections/Seasons.astro'
 import Sponsors from '../../components/home/sections/Sponsors.astro'
@@ -21,7 +19,6 @@ import ScrollProgress from '../../components/home/ui/ScrollProgress.astro'
 import BackToTop from '../../components/home/ui/BackToTop.astro'
 import KeyboardNav from '../../components/home/ui/KeyboardNav.astro'
 import ParticleBackground from '../../components/home/ui/ParticleBackground.astro'
-import MobileNavigation from '../../components/home/ui/MobileNavigation.astro'
 import ScrollReveal from '../../components/home/ui/ScrollReveal.astro'
 import ParallaxScroll from '../../components/home/ui/ParallaxScroll.astro'
 import AboutUs from '../../components/home/sections/AboutUs.astro'
@@ -30,41 +27,23 @@ import JoinUs from '../../components/home/sections/JoinUs.astro'
 import TeamNews from '../../components/home/sections/TeamNews.astro'
 import ShowcaseLab from '../../components/home/sections/ShowcaseLab.astro'
 import Contributors from '../../components/home/sections/Contributors.astro'
-import {
-    heroConfig,
-    stats,
-    seasons,
-    sponsorGroups,
-} from '../../data/home'
+import { heroConfig, stats, seasons, sponsorGroups } from '../../data/home'
 
 <style>{`
   :root {
     --sl-content-width: 100% !important;
-    --sl-nav-height: 130px !important;
   }
 
-  /* 防止横向滚动条 + 纯黑背景 */
-  :global(html),
-  :global(body) {
-    overflow-x: hidden;
+  html,
+  body {
+    overflow-x: clip;
     background: var(--fs-bg-base) !important;
   }
-  
-  /* Hero 全屏 */
-  .hero-v2 {
-    min-height: 100vh !important;
-  }
 
-  /* 隐藏默认的 hero 区域 */
-  .hero {
-    display: none !important;
-  }
-  
-  /* 全宽 + 去所有水平内边距 + 强制占满宽度 */
-  :global(.content-panel),
-  :global(.sl-container),
-  :global(.sl-markdown-content),
-  :global(.main-frame) {
+  .content-panel,
+  .sl-container,
+  .sl-markdown-content,
+  .main-frame {
     padding-inline: 0 !important;
     margin-inline: 0 !important;
     max-width: 100% !important;
@@ -73,26 +52,19 @@ import {
   .sl-markdown-content {
     max-width: 100% !important;
   }
-  
-  /* 移动端为固定导航栏留出空间 */
-  @media (max-width: 768px) {
-    main {
-      padding-top: 60px !important;
-    }
-  }
-  
+
   /* Apple 风格极简深色背景 - 仅在暗色模式下生效 */
-  :global(.content-panel) {
+  .content-panel {
     padding: 0 !important;
   }
-  :global([data-theme='dark']) .content-panel {
+  [data-theme='dark'] .content-panel {
     background-color: var(--fs-bg-base) !important;
     /* 顶部微弱的光源效果，模拟高级质感 */
     background-image: radial-gradient(circle at 50% 0%, var(--fs-bg-elevated) 0%, var(--fs-bg-base) 85%) !important;
   }
 
   /* 亮色模式适配 */
-  :global([data-theme='light']) .content-panel {
+  [data-theme='light'] .content-panel {
     background-color: var(--fs-bg-base) !important;
     background-image: radial-gradient(circle at 50% 0%, var(--fs-bg-surface) 0%, var(--fs-bg-base) 85%) !important;
   }
@@ -134,43 +106,34 @@ import {
     border-top: 1px solid var(--sl-color-gray-5);
   }
   
-  :global([data-theme='light']) .home-footer {
+  [data-theme='light'] .home-footer {
     background: var(--fs-color-section-alt);
     border-top: 1px solid var(--fs-border-subtle);
   }
 
   .home-block {
-    padding: 4rem 2rem;
-    max-width: 1400px;
+    padding: 4.5rem 2rem;
+    max-width: 1280px;
     margin: 0 auto;
   }
 
   .home-block-header {
     text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .home-block-label {
-    display: inline-block;
-    font-size: 3rem;
-    font-weight: 800;
-    color: var(--sl-color-text);
-    border-bottom: 3px solid var(--sl-color-accent);
-    padding-bottom: 0.5rem;
+    margin-bottom: 2.75rem;
   }
 
   .home-block-subtitle {
     display: block;
     margin-top: 0.75rem;
-    font-size: 1rem;
-    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--fs-color-heading);
+    color: var(--fs-color-text-dimmed);
   }
 
   .home-block-title {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
     font-weight: 800;
     margin: 0;
     color: var(--sl-color-text);
@@ -204,13 +167,19 @@ import {
 
   .groups-bg-section {
     background: var(--fs-color-card-bg);
-    padding: 4rem 2rem 2rem;
-    margin: 0 calc(-50vw + 50%);
-    width: 100vw;
+    padding: 4.5rem 2rem;
+    width: 100%;
+    border-top: 1px solid var(--fs-border-subtle);
+    border-bottom: 1px solid var(--fs-border-subtle);
   }
 
-  :global([data-theme='light']) .groups-bg-section {
-    background: var(--fs-color-surface-hover);
+  .groups-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  [data-theme='light'] .groups-bg-section {
+    background: var(--fs-bg-surface);
   }
 
   @media (max-width: 768px) {
@@ -247,7 +216,6 @@ import {
 <KeyboardNav />
 <ParticleBackground />
 <ThemeSwitcher />
-<MobileNavigation />
 <ScrollReveal />
 <ParallaxScroll />
 
@@ -277,24 +245,20 @@ import {
 {/* ==================== 团队分组 ==================== */}
 
 <section class="groups-bg-section">
-    <div class="home-block-header" style="text-align: center;">
-        <span class="home-block-label" style="font-size: 2.5rem !important;">团队分组</span>
-        <span class="home-block-subtitle">TEAM GROUPS</span>
+    <div class="groups-inner">
+        <div class="home-block-header">
+            <h2 class="home-block-title">团队分组</h2>
+            <span class="home-block-subtitle">TEAM GROUPS</span>
+        </div>
+        <CoreModules />
     </div>
-    <CoreModules />
 </section>
 
 <ShowcaseLab />
 
-{/* ==================== 功能模块 ==================== */}
-
-<Showcase />
-
 {/* ==================== 赛季回顾 ==================== */}
 
-<section class="home-block">
-    <div class="home-block-header">
-    </div>
+<section class="home-block seasons-block">
     <Seasons seasons={seasons} />
 </section>
 

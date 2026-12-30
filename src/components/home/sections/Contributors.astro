@@ -78,7 +78,7 @@ const contributors = identities.map((identity, index) => ({
                                 decoding="async"
                                 width="88"
                                 height="88"
-                                onerror={`this.onerror=null;this.src='${c.fallbackAvatar}';`}
+                                data-fallback-src={c.fallbackAvatar}
                             />
                             <div class="avatar-ring" aria-hidden="true" />
                         </div>
@@ -138,6 +138,28 @@ const contributors = identities.map((identity, index) => ({
         </div>
     </div>
 </section>
+
+<script>
+    // 内联 onerror 会触发 CSP script-src-attr 违规，改用模块事件监听实现头像回退
+    function bindContributorAvatars() {
+        document.querySelectorAll<HTMLImageElement>('.contributor-avatar').forEach((img) => {
+            if (img.dataset.errorBound === 'true') return
+            img.dataset.errorBound = 'true'
+            img.addEventListener('error', () => {
+                const fallback = img.dataset.fallbackSrc
+                if (!fallback || img.src === fallback) return
+                img.src = fallback
+            })
+        })
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindContributorAvatars, { once: true })
+    } else {
+        bindContributorAvatars()
+    }
+    document.addEventListener('astro:page-load', bindContributorAvatars)
+</script>
 
 <style>
     .contributors-section {

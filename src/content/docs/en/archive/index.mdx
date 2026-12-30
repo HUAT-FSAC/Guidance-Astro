@@ -1,0 +1,33 @@
+---
+title: Documentation Archive
+description: Season technical documentation, team handover notes, and general engineering guides from HUAT FSAC.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+Browse past season documentation, learning roadmaps, and shared tooling guides here. For role-based onboarding and processes, visit the [Docs Center](/en/docs-center/).
+
+## Season Highlights
+
+<CardGrid>
+    <LinkCard
+        title="2025 Season Docs"
+        description="Vehicle hardware, software, and autonomous systems documentation"
+        href="/en/archive/2025/"
+    />
+    <LinkCard
+        title="2024 Season & Roadmap"
+        description="2024 season archive and the team learning roadmap"
+        href="/en/archive/2024/2024-learning-roadmap/"
+    />
+</CardGrid>
+
+## By Engineering Area
+
+<CardGrid>
+    <LinkCard title="Sensing" description="Cameras, LiDAR, and sensor fusion" href="/en/archive/sensing/" />
+    <LinkCard title="Localization & Mapping" description="SLAM, GNSS/INS, and track mapping" href="/en/archive/localization-mapping/" />
+    <LinkCard title="Planning & Control" description="Path planning, control, and tracking" href="/en/archive/planning-control/" />
+    <LinkCard title="Simulation" description="Simulators, scenarios, and validation" href="/en/archive/simulation/" />
+    <LinkCard title="General Guides" description="ROS, environment setup, and tooling" href="/en/archive/general/" />
+</CardGrid>

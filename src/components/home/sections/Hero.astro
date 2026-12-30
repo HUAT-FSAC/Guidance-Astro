@@ -119,64 +119,88 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
 
 <!-- 占位块：hero 是 fixed，需要推动后续内容到可视区以下 -->
 <script>
-    import { createLogger } from '../../../utils/logger'
+    let heroCarouselCleanup: (() => void) | undefined
 
-    const log = createLogger('Hero')
+    function initHeroCarousel() {
+        heroCarouselCleanup?.()
+        heroCarouselCleanup = undefined
 
-    const bgLayers = document.querySelectorAll<HTMLElement>('.hero-bg')
-    log.info('扫描背景图层', { found: bgLayers.length })
+        const hero = document.querySelector<HTMLElement>('.hero-v2')
+        if (!hero) return
 
-    if (bgLayers.length > 1) {
-        let current = 0
-        let interval: number
-        const total = bgLayers.length
+        const bgLayers = Array.from(hero.querySelectorAll<HTMLElement>('.hero-bg'))
+        if (bgLayers.length === 0) return
 
-        function showSlide(index: number) {
+        const showSlide = (index: number) => {
             bgLayers.forEach((el, i) => {
                 el.style.opacity = i === index ? '1' : '0'
                 el.style.transition = 'opacity 1s ease-in-out'
             })
         }
 
-        function nextSlide() {
-            const prev = current
-            current = (current + 1) % total
-            showSlide(current)
-            log.info('切换背景图', { from: prev, to: current, total })
-        }
-
-        function startCarousel() {
-            interval = window.setInterval(nextSlide, 5000)
-            log.info('自动轮播已启动', { intervalMs: 5000, total })
-        }
-
-        function stopCarousel() {
-            clearInterval(interval)
-            log.info('自动轮播已暂停（hover）')
-        }
-
-        const hero = document.querySelector('.hero-v2')
-        hero?.addEventListener('mouseenter', stopCarousel)
-        hero?.addEventListener('mouseleave', startCarousel)
-
-        // init: show first, hide others
         bgLayers.forEach((el, i) => {
             el.style.opacity = i === 0 ? '1' : '0'
-            el.style.transition = 'opacity 1s ease-in-out'
         })
 
+        if (
+            bgLayers.length <= 1 ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return
+        }
+
+        let current = 0
+        let interval: number | undefined
+        const total = bgLayers.length
+
+        const startCarousel = () => {
+            if (interval !== undefined) return
+            interval = window.setInterval(() => {
+                current = (current + 1) % total
+                showSlide(current)
+            }, 5000)
+        }
+
+        const stopCarousel = () => {
+            if (interval !== undefined) {
+                window.clearInterval(interval)
+                interval = undefined
+            }
+        }
+
+        hero.addEventListener('mouseenter', stopCarousel)
+        hero.addEventListener('mouseleave', startCarousel)
+        hero.addEventListener('focusin', stopCarousel)
+        hero.addEventListener('focusout', startCarousel)
         startCarousel()
-    } else {
-        log.info('背景图层数 ≤ 1，跳过轮播逻辑')
+
+        heroCarouselCleanup = () => {
+            stopCarousel()
+            hero.removeEventListener('mouseenter', stopCarousel)
+            hero.removeEventListener('mouseleave', startCarousel)
+            hero.removeEventListener('focusin', stopCarousel)
+            hero.removeEventListener('focusout', startCarousel)
+        }
     }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeroCarousel, { once: true })
+    } else {
+        initHeroCarousel()
+    }
+    document.addEventListener('astro:page-load', initHeroCarousel)
+    document.addEventListener('astro:before-swap', () => {
+        heroCarouselCleanup?.()
+        heroCarouselCleanup = undefined
+    })
 </script>
 
 <style>
     .hero-v2 {
         position: relative;
-        margin-top: calc(-1 * var(--sl-navbar-height, 3.5rem));
-        padding-top: var(--sl-navbar-height, 3.5rem);
-        min-height: 100vh;
+        margin-top: 0;
+        padding-top: 0;
+        min-height: calc(100svh - var(--sl-nav-height, 4.5rem));
         display: flex;
         align-items: center;
         justify-content: center;
@@ -299,52 +323,31 @@ const images = (backgroundImages ?? []).map((src) => getHeroVariants(src)).filte
         text-shadow: 0 1px 10px rgba(0,0,0,0.45);
     }
 
-    /* Hero CTA：胶囊形状，与其他按钮保持一致 */
+    /* Hero CTA：共享实心 CTA 配色（.fs-cta-clip），仅补充尺寸与轻微光晕 */
     .hero-cta {
-        background: transparent !important;
-        color: #2563eb !important;
-        border: 2px solid #2563eb !important;
-        border-radius: 50px !important;
-        box-shadow: none;
+        padding: 1rem 2.2rem !important;
+        font-size: 1.05rem;
         text-shadow: none;
-        padding: 1rem 2.5rem !important;
-        /* 微妙的脉冲动画吸引注意 */
-        animation: ctaPulse 2s ease-in-out infinite;
-    }
-    .hero-cta::before {
-        display: none;
-    }
-
-    @keyframes ctaPulse {
-        0%, 100% {
-            box-shadow: 0 8px 24px rgba(37,99,235,0.35);
-        }
-        50% {
-            box-shadow: 0 8px 32px rgba(37,99,235,0.5), 0 0 0 4px rgba(37,99,235,0.1);
-        }
+        box-shadow: 0 10px 32px rgba(37, 99, 235, 0.36) !important;
     }
 
     @media (hover: hover) and (pointer: fine) {
         .hero-cta:hover {
-            background: #2563eb !important;
-            border-color: #2563eb !important;
-            color: var(--fs-color-on-accent) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
-            animation: none;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 14px 36px rgba(37, 99, 235, 0.46) !important;
         }
     }
 
     @media (max-width: 900px) {
         .hero-v2 {
-            padding: 4rem 1.5rem;
+            padding: 3.5rem 1.5rem;
         }
     }
 
     @media (max-width: 480px) {
         .hero-v2 {
-            padding: 3rem 1rem;
-            margin-bottom: 2rem;
+            padding: 2.5rem 1.25rem;
+            margin-bottom: 0;
         }
         .hero-inner {
             padding: 1.5rem 0;

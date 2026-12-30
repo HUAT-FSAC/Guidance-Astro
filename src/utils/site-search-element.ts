@@ -74,6 +74,7 @@ function ensureBundleUiCss(css: string): void {
 class SiteSearchElement extends HTMLElement {
     private keydownListener: ((event: KeyboardEvent) => void) | null = null
     private pageLoadListener: (() => void) | null = null
+    private focusInputOnReady = false
 
     connectedCallback(): void {
         this.bindModalControls()
@@ -129,6 +130,12 @@ class SiteSearchElement extends HTMLElement {
             const visibleRetry = retryBtn?.closest('[hidden]') ? null : retryBtn
             const focusTarget = input ?? visibleRetry
             focusTarget?.focus()
+            this.focusInputOnReady = focusTarget === null
+            // 用户主动打开弹窗时立即触发一次 UI 渲染/恢复检查，不等 requestIdleCallback
+            if (!this.querySelector('.pagefind-ui')) {
+                const target = this.querySelector('#starlight__search')
+                if (target) void this.renderPagefindUI(target)
+            }
             event?.stopPropagation()
             window.addEventListener('click', onClick)
         }
@@ -148,6 +155,7 @@ class SiteSearchElement extends HTMLElement {
         dialog.addEventListener('close', () => {
             document.body.toggleAttribute('data-search-modal-open', false)
             window.removeEventListener('click', onClick)
+            this.focusInputOnReady = false
             if (!isNavigating) {
                 openBtn.focus()
             }
@@ -189,7 +197,16 @@ class SiteSearchElement extends HTMLElement {
         // 导航可能已替换容器。多个生命周期回调可共享请求，但只有第一个回调构造 UI。
         if (!this.isConnected || this.querySelector('#starlight__search') !== target) return
         if (css !== null) ensureBundleUiCss(css)
-        if (target.querySelector('.pagefind-ui')) return
+        if (target.querySelector('.pagefind-ui')) {
+            if (this.focusInputOnReady && this.querySelector('dialog[open]')) {
+                const existingInput = target.querySelector<HTMLInputElement>(
+                    '.pagefind-ui__search-input'
+                )
+                existingInput?.focus()
+                if (existingInput) this.focusInputOnReady = false
+            }
+            return
+        }
 
         const recovery = this.querySelector<HTMLElement>('[data-search-recovery]')
         const retryBtn = recovery?.querySelector<HTMLButtonElement>('[data-search-retry]')
@@ -201,7 +218,8 @@ class SiteSearchElement extends HTMLElement {
         const ready = PagefindUI !== null && css !== null
         if (recovery) recovery.hidden = ready
         if (!ready) {
-            if (moveFocus) retryBtn?.focus()
+            this.focusInputOnReady = false
+            if (openDialog) retryBtn?.focus()
             return
         }
 
@@ -220,7 +238,10 @@ class SiteSearchElement extends HTMLElement {
             translations,
             showSubResults: true,
         })
-        if (moveFocus) target.querySelector('input')?.focus()
+        if (openDialog && (moveFocus || this.focusInputOnReady)) {
+            target.querySelector<HTMLInputElement>('input')?.focus()
+            this.focusInputOnReady = false
+        }
     }
 }
 

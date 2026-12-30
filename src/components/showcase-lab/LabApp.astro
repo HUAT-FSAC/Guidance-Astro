@@ -22,6 +22,7 @@ import {
     getShowcaseReplaySnapshot,
 } from '../../utils/showcase-lab'
 import '../../styles/critical.css'
+import '../../styles/fonts.css'
 import '../../styles/docs-global.css'
 import '../../styles/showcase-lab.css'
 
@@ -83,12 +84,6 @@ const joinHref = locale === 'en' ? '/en/join/' : '/join/'
         <meta property="og:image:height" content={brandMetadata.imageHeight} />
         <meta property="og:image:alt" content={brandMetadata.imageAlt[locale]} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        />
         <script is:inline>
             ;(function () {
                 try {
@@ -128,9 +123,9 @@ const joinHref = locale === 'en' ? '/en/join/' : '/join/'
                             decoding="async"
                         />
                     </picture>
-                    <span>东风 HUAT 无人驾驶车队</span>
+                    <span>{locale === 'en' ? 'HUAT FSAC Driverless Team' : '东风 HUAT 无人驾驶车队'}</span>
                 </a>
-                <nav class="lab-site-nav" aria-label="Site">
+                <nav class="lab-site-nav" aria-label={locale === 'en' ? 'Main navigation' : '主导航'}>
                     <a href={homeHref}>{locale === 'en' ? 'Home' : '首页'}</a>
                     <a href={teamHref}>{locale === 'en' ? 'Team' : '关于我们'}</a>
                     <a href={carsHref}>{locale === 'en' ? 'Cars' : '关于赛车'}</a>

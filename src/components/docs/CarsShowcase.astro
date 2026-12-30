@@ -46,7 +46,10 @@ const cars = t.showcase.cars;
                         src={car.image}
                         alt={cars.carAlt.replace('{year}', String(car.year)).replace('{nickname}', car.nickname)}
                         loading={i === 0 ? 'eager' : 'lazy'}
-                        class="car-image"
+                        decoding="async"
+                        width="800"
+                        height="600"
+                        class={`car-image ${car.year === 2024 || car.year === 2023 ? 'car-image--contain' : ''}`}
                     />
                     <div class="car-badge">
                         <span class="badge-year">{car.year}</span>
@@ -127,28 +130,51 @@ const cars = t.showcase.cars;
 
 <script>
     function initCarsShowcase() {
-        const tabs = document.querySelectorAll<HTMLButtonElement>('.year-tab');
-        const panels = document.querySelectorAll<HTMLElement>('.car-panel');
+        document.querySelectorAll<HTMLElement>('#cars-showcase').forEach((root) => {
+            if (root.dataset.tabsBound === 'true') return;
+            root.dataset.tabsBound = 'true';
 
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
+            const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.year-tab'));
+            const panels = Array.from(root.querySelectorAll<HTMLElement>('.car-panel'));
+
+            const activate = (tab: HTMLButtonElement, moveFocus = false) => {
                 const year = tab.dataset.year;
-
                 tabs.forEach(t => {
-                    t.classList.remove('active');
-                    t.setAttribute('aria-selected', 'false');
+                    const active = t === tab;
+                    t.classList.toggle('active', active);
+                    t.setAttribute('aria-selected', String(active));
+                    t.tabIndex = active ? 0 : -1;
                 });
-                panels.forEach(p => p.classList.remove('active'));
+                panels.forEach(p => {
+                    const active = p.id === `car-panel-${year}`;
+                    p.classList.toggle('active', active);
+                    p.hidden = !active;
+                });
+                if (moveFocus) tab.focus();
+            };
 
-                tab.classList.add('active');
-                tab.setAttribute('aria-selected', 'true');
-                document.getElementById(`car-panel-${year}`)?.classList.add('active');
+            tabs.forEach((tab, index) => {
+                tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+                tab.addEventListener('click', () => activate(tab));
+                tab.addEventListener('keydown', (event) => {
+                    let nextIndex = -1;
+                    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+                    else if (event.key === 'Home') nextIndex = 0;
+                    else if (event.key === 'End') nextIndex = tabs.length - 1;
+                    if (nextIndex >= 0) {
+                        event.preventDefault();
+                        activate(tabs[nextIndex], true);
+                    }
+                });
             });
+
+            panels.forEach(p => { p.hidden = !p.classList.contains('active'); });
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCarsShowcase);
+        document.addEventListener('DOMContentLoaded', initCarsShowcase, { once: true });
     } else {
         initCarsShowcase();
     }
@@ -247,15 +273,25 @@ const cars = t.showcase.cars;
         position: relative;
         border-radius: 1rem;
         overflow: hidden;
-        aspect-ratio: 16/9;
+        aspect-ratio: 4 / 3;
+        background: #0a0a0a;
+        border: 1px solid var(--fs-border-subtle, rgba(255, 255, 255, 0.1));
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
     }
 
     .car-image {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
         transition: transform 0.5s ease;
         cursor: default !important;
+    }
+
+    .car-image--contain {
+        object-fit: contain;
+        padding: 1rem;
+        box-sizing: border-box;
     }
 
     .car-image-wrap:hover .car-image {

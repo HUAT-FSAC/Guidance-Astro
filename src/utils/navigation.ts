@@ -34,20 +34,22 @@ export function isHomePath(pathname: string): boolean {
 export function getMobileNavItems(locale: 'zh' | 'en' = 'zh'): { label: string; link: string }[] {
     if (locale === 'en') {
         return [
-            { label: '🏠 Home', link: '/en/' },
-            { label: '🤝 Join Us', link: '/en/join/' },
-            { label: '👥 Team', link: '/en/team/' },
-            { label: '🚗 Cars', link: '/en/cars/' },
-            { label: 'ℹ️ About FS', link: '/en/about-fs/' },
-            { label: '📚 Learning Roadmap', link: '/en/2024-learning-roadmap/' },
+            { label: 'Home', link: '/en/' },
+            { label: 'Team', link: '/en/team/' },
+            { label: 'Race Cars', link: '/en/cars/' },
+            { label: 'Docs Center', link: '/en/docs-center/' },
+            { label: 'Join Us', link: '/en/join/' },
+            { label: 'About Formula Student', link: '/en/about-fs/' },
+            { label: 'Learning Roadmap', link: '/en/archive/2024/2024-learning-roadmap/' },
         ]
     }
     return [
-        { label: '🏠 首页', link: '/' },
-        { label: '🤝 加入我们', link: '/join/' },
-        { label: '👥 团队', link: '/team/' },
-        { label: '🚗 赛车', link: '/cars/' },
-        { label: 'ℹ️ 关于 Formula Student', link: '/about-fs/' },
-        { label: '📚 2024 学习指南', link: '/2024-learning-roadmap/' },
+        { label: '首页', link: '/' },
+        { label: '团队介绍', link: '/team/' },
+        { label: '赛车展示', link: '/cars/' },
+        { label: '学习模块', link: '/docs-center/' },
+        { label: '加入我们', link: '/join/' },
+        { label: '关于 Formula Student', link: '/about-fs/' },
+        { label: '2024 学习指南', link: '/archive/2024/2024-learning-roadmap/' },
     ]
 }

@@ -1,16 +1,19 @@
 ---
 /**
  * 面包屑导航组件
- * 显示当前页面的层级路径
- * 标签均按当前 locale 从 `src/content/i18n/{zh,en}.json` 的 `docs.breadcrumbs` 取词（#203 / D-016）
+ * 显示当前页面的层级路径；仅对真实存在的内容路由渲染 <a> 链接，
+ * 没有落地页的中间目录只展示纯文本，避免产生 404 死链。
  */
+import { getCollection } from 'astro:content'
 import type { Locale } from '../../utils/i18n'
-import { getLocaleFromPath, getTranslations, localeNames } from '../../utils/i18n'
+import { getLocaleFromPath, getTranslations } from '../../utils/i18n'
+import { htmlRedirectShell, routeUrl } from '../../integrations/search-manifest-filter'
 
 interface BreadcrumbItem {
     label: string;
     href: string;
     current?: boolean;
+    linkable?: boolean;
 }
 
 interface Props {
@@ -22,45 +25,65 @@ const { items } = Astro.props;
 const locale: Locale = getLocaleFromPath(Astro.url.pathname);
 const translations = getTranslations(locale);
 const { ariaLabel, paths } = translations.docs.breadcrumbs;
-
-// 路径映射（美化显示名称）：键为 URL 路径片段，值随 locale 变化
 const pathLabels: Record<string, string> = paths;
+const isEnglishPage = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+
+const docsEntries = await getCollection('docs');
+const validRoutePaths = new Set<string>();
+for (const entry of docsEntries) {
+    if (entry.data.draft) continue
+    if (entry.body && htmlRedirectShell(entry.body)) continue
+    const url = routeUrl(entry.id).replace(/\/index\/$/, '/');
+    validRoutePaths.add(url);
+    try {
+        validRoutePaths.add(decodeURI(url));
+    } catch {
+        // 非法百分号序列时保留原始形式
+    }
+}
+
+function isLinkable(href: string): boolean {
+    try {
+        return validRoutePaths.has(decodeURIComponent(href));
+    } catch {
+        return validRoutePaths.has(href);
+    }
+}
 
 // 从 URL 解析面包屑
 function parseBreadcrumbs(pathname: string): BreadcrumbItem[] {
     const segments = pathname.split('/').filter(Boolean);
     const breadcrumbs: BreadcrumbItem[] = [
-        { label: translations.nav.home, href: '/' }
+        { label: translations.nav.home, href: isEnglishPage ? '/en/' : '/', linkable: true }
     ];
-    
+
     let currentPath = '';
-    
+
     for (let i = 0; i < segments.length; i++) {
         const segment = segments[i];
-        currentPath += `/${segment}`;
-        
-        // 解码 URL 编码的中文
-        const decodedSegment = decodeURIComponent(segment);
-        
-        // 优先使用路径映射中的标签
-        let label = pathLabels[decodedSegment] || pathLabels[segment] || decodedSegment;
-        
-        // 处理特殊情况
-        if (segment === 'en') {
-            label = localeNames.en;
-        } else if (segment === 'zh' || segment === 'root') {
-            label = localeNames.zh;
+
+        // 英文页首项已指向 /en/，跳过冗余的 English 前缀项
+        if (segment === 'en' && isEnglishPage) {
+            currentPath += `/${segment}`;
+            continue;
         }
-        
+
+        currentPath += `/${segment}`;
+
+        const decodedSegment = decodeURIComponent(segment);
+        let label = pathLabels[decodedSegment] || pathLabels[segment] || decodedSegment;
+
         const isLast = i === segments.length - 1;
-        
+        const href = currentPath + '/';
+
         breadcrumbs.push({
             label,
-            href: currentPath + '/',
-            current: isLast
+            href,
+            current: isLast,
+            linkable: isLast ? false : isLinkable(href),
         });
     }
-    
+
     return breadcrumbs;
 }
 
@@ -83,7 +106,7 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
                         <span class="breadcrumbs-current" aria-current="page">
                             {item.label}
                         </span>
-                    ) : (
+                    ) : item.linkable !== false ? (
                         <a href={item.href} class="breadcrumbs-link">
                             {index === 0 && (
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,6 +116,8 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
                             )}
                             <span>{item.label}</span>
                         </a>
+                    ) : (
+                        <span class="breadcrumbs-link breadcrumbs-link--plain">{item.label}</span>
                     )}
                 </li>
             ))}
@@ -102,15 +127,11 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
 
 <style>
     .breadcrumbs {
-        margin-bottom: 1.5rem;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 1.25rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--fs-border-subtle, rgba(255, 255, 255, 0.1));
     }
-    
-    :global([data-theme="light"]) .breadcrumbs {
-        border-bottom-color: rgba(0, 0, 0, 0.1);
-    }
-    
+
     .breadcrumbs-list {
         display: flex;
         flex-wrap: wrap;
@@ -121,68 +142,67 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
         padding: 0;
         font-size: 0.875rem;
     }
-    
+
     .breadcrumbs-item {
         display: flex;
         align-items: center;
         gap: 0.25rem;
     }
-    
+
     .breadcrumbs-separator {
         display: flex;
         align-items: center;
         opacity: 0.4;
-        margin: 0 0.25rem;
+        margin: 0 0.2rem;
     }
-    
+
     .breadcrumbs-link {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
         color: var(--sl-color-text);
         text-decoration: none;
-        opacity: 0.7;
-        transition: all 0.2s ease;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.25rem;
+        opacity: 0.75;
+        transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        padding: 0.25rem 0.45rem;
+        border-radius: 0.375rem;
     }
-    
-    .breadcrumbs-link:hover {
+
+    a.breadcrumbs-link:hover {
         opacity: 1;
         color: var(--sl-color-accent);
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--fs-color-surface-hover, rgba(127, 127, 127, 0.1));
     }
-    
-    :global([data-theme="light"]) .breadcrumbs-link:hover {
-        background: rgba(0, 0, 0, 0.03);
+
+    .breadcrumbs-link--plain {
+        cursor: default;
+        opacity: 0.65;
     }
-    
+
     .breadcrumbs-current {
         color: var(--sl-color-accent);
         font-weight: 600;
-        padding: 0.25rem 0.5rem;
+        padding: 0.25rem 0.45rem;
     }
-    
+
     @media (max-width: 768px) {
         .breadcrumbs {
-            padding: 0.5rem 0;
+            padding: 0.35rem 0;
             margin-bottom: 1rem;
         }
-        
+
         .breadcrumbs-list {
             font-size: 0.8rem;
         }
-        
-        /* 在移动端隐藏中间的面包屑项 */
+
         .breadcrumbs-item:not(:first-child):not(:last-child) {
             display: none;
         }
-        
-        /* 显示省略号 */
+
         .breadcrumbs-item:first-child + .breadcrumbs-item:not(:last-child)::before {
             content: '...';
             opacity: 0.5;
-            margin-right: 0.5rem;
+            margin-right: 0.4rem;
         }
     }
 </style>

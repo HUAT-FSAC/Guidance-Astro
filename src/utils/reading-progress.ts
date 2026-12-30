@@ -1,5 +1,3 @@
-import { cleanupComponent, initComponent, setupComponentLifecycle } from './component-init'
-
 export const READING_PROGRESS_SELECTOR = '.reading-progress-container'
 
 export interface ReadingProgressElements {
@@ -9,6 +7,7 @@ export interface ReadingProgressElements {
 }
 
 let activeCleanup: (() => void) | null = null
+let activeRefresh: (() => void) | null = null
 let lifecycleRegistered = false
 let lifecycleTeardown: (() => void) | null = null
 
@@ -28,6 +27,7 @@ export function computeScrollProgress(scrollTop: number, docHeight: number): num
  * 清理当前活动的阅读进度滚动监听与待执行帧。
  */
 export function cleanupReadingProgress(): void {
+    activeRefresh = null
     if (activeCleanup) {
         const fn = activeCleanup
         activeCleanup = null
@@ -64,8 +64,8 @@ export function initReadingProgress(container?: HTMLElement): () => void {
     let rafId: number | null = null
     let disposed = false
 
-    const updateProgress = () => {
-        if (disposed || !progressFill.isConnected || !progressPercent.isConnected) {
+    const updateProgress = (force = false) => {
+        if (disposed || (!force && (!progressFill.isConnected || !progressPercent.isConnected))) {
             return
         }
 
@@ -118,19 +118,23 @@ export function initReadingProgress(container?: HTMLElement): () => void {
         ticking = false
         if (activeCleanup === cleanup) {
             activeCleanup = null
+            activeRefresh = null
         }
     }
 
     activeCleanup = cleanup
-    updateProgress()
+    activeRefresh = () => updateProgress(false)
+    updateProgress(true)
 
     return cleanup
 }
 
 /**
  * 绑定阅读进度在整页加载与 Astro ClientRouter 客户端导航下的生命周期。
- * 复用 setupComponentLifecycle 以确保构建产物走外部模块 chunk（符合 script-src 'self' CSP），
- * 并在页面切换或离开文档页时必定清理上一页的 window scroll 监听。
+ * 单一状态源（activeCleanup）管理 window scroll 监听：
+ * - 不在 after-preparation 清理（此时旧页仍在展示且导航可能取消）；
+ * - 在 before-swap 清理旧监听，在 page-load 为当前文档初始化；
+ * - 不依赖 WeakMap initialized 标记，避免节点复用/回退时因标记残留而拒绝重绑。
  */
 export function setupReadingProgressLifecycle(
     selector: string = READING_PROGRESS_SELECTOR
@@ -140,33 +144,53 @@ export function setupReadingProgressLifecycle(
     }
 
     if (lifecycleRegistered) {
-        initComponent(selector, initReadingProgress)
         return lifecycleTeardown ?? (() => {})
     }
 
     lifecycleRegistered = true
-    setupComponentLifecycle(selector, initReadingProgress)
 
-    const handlePageLoad = () => {
-        if (!document.querySelector(selector)) {
+    const syncFromCurrentDocument = () => {
+        const container = document.querySelector<HTMLElement>(selector)
+        if (!container || !container.isConnected) {
             cleanupReadingProgress()
             return
         }
-        initComponent(selector, initReadingProgress)
+        initReadingProgress(container)
     }
 
-    const handleBeforeLeave = () => {
-        cleanupComponent(selector)
+    // ClientRouter 的 astro:page-load 在 viewTransition.updateCallbackDone 之后异步触发，
+    // 晚于 history.pushState（外部导航完成回调早于 page-load）。
+    // 因此在 before-swap 借助 event.newDocument 同步完成旧监听清理与新容器绑定，
+    // page-load 仅刷新一次显示值（不增删 scroll 监听，避免计数抖动或残留）。
+    const handleBeforeSwap = (event: Event) => {
+        const newDocument = (event as Event & { newDocument?: Document }).newDocument
+        if (newDocument) {
+            const nextContainer = newDocument.querySelector<HTMLElement>(selector)
+            if (nextContainer) {
+                initReadingProgress(nextContainer)
+            } else {
+                cleanupReadingProgress()
+            }
+            return
+        }
         cleanupReadingProgress()
     }
 
-    document.addEventListener('astro:before-swap', handleBeforeLeave)
+    const handlePageLoad = () => {
+        if (activeCleanup) {
+            activeRefresh?.()
+            return
+        }
+        syncFromCurrentDocument()
+    }
+
+    document.addEventListener('astro:before-swap', handleBeforeSwap)
     document.addEventListener('astro:page-load', handlePageLoad)
+    syncFromCurrentDocument()
 
     lifecycleTeardown = () => {
-        document.removeEventListener('astro:before-swap', handleBeforeLeave)
+        document.removeEventListener('astro:before-swap', handleBeforeSwap)
         document.removeEventListener('astro:page-load', handlePageLoad)
-        cleanupComponent(selector)
         cleanupReadingProgress()
         lifecycleRegistered = false
         lifecycleTeardown = null

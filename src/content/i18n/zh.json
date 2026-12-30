@@ -203,8 +203,8 @@
         "breadcrumbs": {
             "ariaLabel": "面包屑导航",
             "paths": {
-                "2024-learning-roadmap": "2024 学习路线",
                 "2025": "2025 赛季",
+                "2024-learning-roadmap": "2024 学习路线",
                 "sensing": "感知",
                 "localization-mapping": "定位建图",
                 "planning-control": "规划控制",
@@ -268,7 +268,13 @@
                 "team-operations": "运营",
                 "camera": "摄像头",
                 "lidar": "激光雷达",
-                "simulation-platforms": "仿真平台"
+                "simulation-platforms": "仿真平台",
+                "cars": "赛车",
+                "about-fs": "关于 Formula Student",
+                "labs": "智能驾驶实验室",
+                "showcase-demos": "演示中心",
+                "open-source-projects": "开源项目",
+                "vsc-c-c-dev-and-debug": "VSCode C/C++ 开发与调试"
             }
         }
     },

@@ -1,0 +1,3357 @@
+[
+  {
+    "url": "/archive/2025/electrical/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 电气部 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 电气部"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "技术文档归档 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "技术文档归档"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 赛季文档中心 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 赛季文档中心"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2024/2024-learning-roadmap/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2024 无人系统部介绍 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2024 无人系统部介绍"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/about-fs/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "关于 Formula Student | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "关于 Formula Student"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "HUAT FSAC | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "HUAT FSAC"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/electrical/电池箱/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "电池箱 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "电池箱"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/electrical/硬件/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "硬件设计 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "硬件设计"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/electrical/线束/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "线束设计 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "线束设计"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/inspection/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 赛季过检模块 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 赛季过检模块"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/localization-mapping/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 定位建图 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 定位建图"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/electrical/软件/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "软件开发 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "软件开发"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/localization-mapping/记录/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "赛季记录 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "赛季记录"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/localization-mapping/学习路线/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "学习路线 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "学习路线"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/management/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 项管部 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 项管部"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/localization-mapping/ins5711daa/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "INS5711DAA 惯导配置 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "INS5711DAA 惯导配置"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/management/新媒体/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "新媒体 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "新媒体"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/management/营销/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "营销 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "营销"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/management/运营/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "运营 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "运营"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/mechanical/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 机械部 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 机械部"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/mechanical/制动/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "制动系统 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "制动系统"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/mechanical/传动/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "传动系统 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "传动系统"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/mechanical/车架车身/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "车架车身 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "车架车身"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/mechanical/转向悬架/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "转向悬架 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "转向悬架"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/planning-control/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 规划控制 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 规划控制"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/planning-control/控制/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "控制基础 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "控制基础"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/planning-control/直线/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "直线加速 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "直线加速"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/sensing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 感知融合 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 感知融合"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/planning-control/高速循迹/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "高速循迹 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "高速循迹"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/sensing/激光雷达/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "激光雷达 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "激光雷达"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/sensing/摄像头/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "摄像头 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "摄像头"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/simulation/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 仿真测试 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 仿真测试"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/2025/simulation/仿真/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "仿真平台 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "仿真平台"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/2025/",
+      "http://127.0.0.1:8787/archive/2025/simulation/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "综合资源 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "综合资源"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/interesting-share/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "有趣分享 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "有趣分享"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/led-screen-using/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "LED 屏幕使用指南 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "LED 屏幕使用指南"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/docker-ros-installing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "在 Docker 上安装 ROS1/2 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "在 Docker 上安装 ROS1/2"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/python-guidance/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Python 3 入门汇总 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Python 3 入门汇总"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/ros-入门/ros-toturial-creating-ws-and-package/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "ROS 入门 · 创建工作空间和运行 ROS 包 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "ROS 入门 · 创建工作空间和运行 ROS 包"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/setting-up-proxy-on-linux/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "在 Linux 上设置代理 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "在 Linux 上设置代理"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/ros-installing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "ROS1 (Melodic) 安装教程 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "ROS1 (Melodic) 安装教程"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/ros-vsc-setup/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "VSCode ROS 开发指南 (Clang) | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "VSCode ROS 开发指南 (Clang)"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/localization-mapping/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "定位与建图组 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "定位与建图组"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/general/vsc-c-c-dev-and-debug/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "基于 VSCode 的 C/C++ 开发调试 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "基于 VSCode 的 C/C++ 开发调试"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/planning-control/资料汇总/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "资料汇总 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "资料汇总"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/planning-control/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "规控组 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "规控组"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "感知组 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "感知组"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/数据集相关/dataset-generating/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "数据集生成 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "数据集生成"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/数据集相关/dataset-labeling/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "⭐ 数据集标注入门 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "⭐ 数据集标注入门"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/数据集相关/dataset-standard/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "⭐ 数据集标注及生成标准 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "⭐ 数据集标注及生成标准"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/资料汇总/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "资料汇总 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "资料汇总"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/sensing/ml-ai-guidance/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "机器学习入门资料汇总 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "机器学习入门资料汇总"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/simulation/fssim-introduction/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "FSSIM 介绍&入门 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "FSSIM 介绍&入门"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/",
+      "http://127.0.0.1:8787/archive/simulation/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/archive/simulation/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "仿真测试组 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "仿真测试组"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/cars/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "我们的赛车 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "我们的赛车"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "文档中心 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "文档中心"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/体验与反馈/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "体验与反馈 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "体验与反馈"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/体验与反馈/实车测试反馈闭环/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "实车测试反馈闭环 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "实车测试反馈闭环"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E4%BD%93%E9%AA%8C%E4%B8%8E%E5%8F%8D%E9%A6%88/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/入门/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "入门与角色路径 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "入门与角色路径"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/入门/车队首周上手/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "车队新成员首周上手 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "车队新成员首周上手"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E5%85%A5%E9%97%A8/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/流程与模板/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "流程与模板 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "流程与模板"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/流程与模板/实车任务交付流程/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "实车任务交付流程 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "实车任务交付流程"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E6%B5%81%E7%A8%8B%E4%B8%8E%E6%A8%A1%E6%9D%BF/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/资源中心/车辆与实验资产索引/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "车辆与实验资产索引 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "车辆与实验资产索引"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E8%B5%84%E6%BA%90%E4%B8%AD%E5%BF%83/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/资源中心/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "资源中心 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "资源中心"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/运营与协作/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "运营与协作 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "运营与协作"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/运营与协作/周会与值班协作/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "周会与值班协作 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "周会与值班协作"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E8%BF%90%E8%90%A5%E4%B8%8E%E5%8D%8F%E4%BD%9C/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/运营与协作/项目进度看板/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "项目进度看板 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "项目进度看板"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/",
+      "http://127.0.0.1:8787/docs-center/%E8%BF%90%E8%90%A5%E4%B8%8E%E5%8D%8F%E4%BD%9C/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/about-fs/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "About Formula Student | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "About Formula Student"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/docs-center/contributing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "内容贡献指南 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "内容贡献指南"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Documentation Archive | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Documentation Archive"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "HUAT FSAC | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "HUAT FSAC"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2024/2024-learning-roadmap/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2024 Autonomous Learning Roadmap | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2024 Autonomous Learning Roadmap"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Season Documentation Center | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Season Documentation Center"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/electrical/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Electrical | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Electrical"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/electrical/battery-pack/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Battery Pack | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Battery Pack"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/electrical/hardware-design/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Hardware Design | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Hardware Design"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/electrical/software-development/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Software Development | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Software Development"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/electrical/wiring-harness/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Wiring Harness | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Wiring Harness"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/electrical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/inspection/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Inspection Module | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Inspection Module"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/localization-mapping/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Localization & Mapping | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Localization & Mapping"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/localization-mapping/learning-path/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Learning Path | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Learning Path"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/localization-mapping/ins5711daa/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "INS5711DAA INS Setup | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "INS5711DAA INS Setup"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/localization-mapping/season-notes/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Season Notes | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Season Notes"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/localization-mapping/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/management/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Operations | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Operations"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/management/business-development/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Business Development | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Business Development"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/management/media-operations/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Media Operations | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Media Operations"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/mechanical/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Mechanical | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Mechanical"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/management/team-operations/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Operations Management | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Operations Management"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/management/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/mechanical/braking-system/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Braking System | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Braking System"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/mechanical/drivetrain/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Drivetrain | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Drivetrain"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/mechanical/frame-and-body/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Frame and Body | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Frame and Body"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/mechanical/steering-and-suspension/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Steering and Suspension | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Steering and Suspension"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/mechanical/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/planning-control/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Planning & Control | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Planning & Control"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/planning-control/control-fundamentals/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Control Fundamentals | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Control Fundamentals"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/planning-control/high-speed-tracking/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "High-Speed Tracking | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "High-Speed Tracking"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/planning-control/straight-line-acceleration/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Straight-Line Acceleration | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Straight-Line Acceleration"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/sensing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Sensing | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Sensing"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/sensing/camera/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Camera | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Camera"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/sensing/lidar/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "LiDAR | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "LiDAR"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/simulation/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2025 Simulation | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2025 Simulation"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/2025/simulation/simulation-platforms/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Simulation Platforms | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Simulation Platforms"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/2025/",
+      "http://127.0.0.1:8787/en/archive/2025/simulation/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "General Resources | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "General Resources"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/docker-ros-installing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Install ROS1/2 with Docker | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Install ROS1/2 with Docker"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/interesting-share/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Interesting Shares | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Interesting Shares"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/led-screen-using/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "LED Screen Usage Guide | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "LED Screen Usage Guide"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/python-guidance/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Python 3 Getting Started Notes | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Python 3 Getting Started Notes"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/ros-basics/create-workspace-and-package/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "ROS Basics: Create a Workspace and Run a ROS Package | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "ROS Basics: Create a Workspace and Run a ROS Packa"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/ros-installing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "ROS1 (Melodic) Installation Guide | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "ROS1 (Melodic) Installation Guide"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/setting-up-proxy-on-linux/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Set Up a Proxy on Linux | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Set Up a Proxy on Linux"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/ros-vsc-setup/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "VS Code ROS Development Guide (Clang) | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "VS Code ROS Development Guide (Clang)"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/general/vsc-c-c-dev-and-debug/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "C/C++ Development and Debugging with VS Code | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "C/C++ Development and Debugging with VS Code"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/general/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/localization-mapping/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Localization & Mapping | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Localization & Mapping"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/planning-control/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Planning & Control | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Planning & Control"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/planning-control/resource-roundup/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Resource Roundup | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Resource Roundup"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/planning-control/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Sensing | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Sensing"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/datasets/dataset-generation/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Dataset Generation | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Dataset Generation"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/datasets/dataset-labeling-and-generation-standard/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Dataset Labeling and Generation Standard | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Dataset Labeling and Generation Standard"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/ml-ai-guidance/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Machine Learning Starter Resources | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Machine Learning Starter Resources"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/datasets/dataset-labeling-basics/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Dataset Labeling Basics | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Dataset Labeling Basics"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/sensing/resource-roundup/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Resource Roundup | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Resource Roundup"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/sensing/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/simulation/fssim-introduction/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "FSSIM Introduction and Quick Start | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "FSSIM Introduction and Quick Start"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/",
+      "http://127.0.0.1:8787/en/archive/simulation/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/archive/simulation/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Simulation | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Simulation"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/archive/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/cars/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Cars | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Cars"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Docs Center | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Docs Center"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/feedback-and-experience/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Feedback & Experience | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Feedback & Experience"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/onboarding/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Onboarding | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Onboarding"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/operations-and-collaboration/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Operations & Collaboration | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Operations & Collaboration"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/operations-and-collaboration/project-progress-board/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Project Progress Board | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Project Progress Board"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/",
+      "http://127.0.0.1:8787/en/docs-center/operations-and-collaboration/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/processes-and-templates/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Processes & Templates | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Processes & Templates"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/news/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Team News | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Team News"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/join/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Join Us | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Join Us"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/docs-center/resource-hub/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Resource Hub | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Resource Hub"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/docs-center/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/news/2024-season-finale/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2024 Season Wrap-Up | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2024 Season Wrap-Up"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/news/new-car-development/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Development Begins for the Next-Generation Race Car | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Development Begins for the Next-Generation Race Ca"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/news/path-planning/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Technical Sharing: Path Planning Methods Explained | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Technical Sharing: Path Planning Methods Explained"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/",
+      "http://127.0.0.1:8787/en/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/open-source-projects/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "HUAT FSAC Open Source Projects | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "HUAT FSAC Open Source Projects"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/showcase-dashboard/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Autonomous Driving Interaction Lab | FSAC",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Autonomous Driving Interaction Lab"
+    ],
+    "overflowX": false,
+    "headerH": 0,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/en/team/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Team | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Team"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/en/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/join/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "加入我们 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "加入我们"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/labs/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "智能驾驶实验室 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "智能驾驶实验室"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/news/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "车队新闻 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "车队新闻"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/news/2024-season-finale/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "2024赛季圆满收官 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "2024赛季圆满收官"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/news/new-car-development/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "新一代赛车研发启动 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "新一代赛车研发启动"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/open-source-projects/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "HUAT 无人车队开源项目 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "HUAT 无人车队开源项目"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/showcase-dashboard/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "智能驾驶交互实验室 | FSAC",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "智能驾驶交互实验室"
+    ],
+    "overflowX": false,
+    "headerH": 0,
+    "crumbLinks": [],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/news/path-planning/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "技术分享：路径规划算法详解 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "技术分享：路径规划算法详解"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/",
+      "http://127.0.0.1:8787/news/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/showcase-demos/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "Showcase Lab Demo 中心（规划） | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "Showcase Lab Demo 中心（规划）"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  },
+  {
+    "url": "/team/",
+    "status": 200,
+    "errors": [],
+    "failedReqs": [],
+    "title": "我们的团队 | 东风 HUAT 无人驾驶车队",
+    "brokenImgs": [],
+    "badSrcEmpty": 0,
+    "dupIds": [],
+    "h1Count": 1,
+    "h1s": [
+      "我们的团队"
+    ],
+    "overflowX": false,
+    "headerH": 72,
+    "crumbLinks": [
+      "http://127.0.0.1:8787/"
+    ],
+    "crumbCJK": null,
+    "hasUnsplash": false
+  }
+]

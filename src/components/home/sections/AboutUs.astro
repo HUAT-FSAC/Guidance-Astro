@@ -11,70 +11,89 @@ const { locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<section class="home-block" style="max-width: 80%; min-height: 65vh;">
-  <div class="home-block-header" style="text-align: center;">
-    <span class="home-block-label">{t.about.label}</span>
+<section class="home-block about-section" aria-labelledby="about-us-heading">
+  <div class="home-block-header">
+    <h2 class="home-block-title" id="about-us-heading">{t.about.label}</h2>
     <span class="home-block-subtitle">ABOUT US</span>
   </div>
-  <div style="display: flex; gap: 5rem; align-items: center;">
-    <div style="flex: 1.6;">
-      <div class="about-content">
-        {t.about.paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
+  <div class="about-grid">
+    <div class="about-content">
+      {t.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
     </div>
-    <div style="flex: 1;">
-      <ImageCarousel images={[
-        { src: '/assets/about-us.jpg', alt: t.about.teamPhotoAlt },
-      ]} interval={3000} />
+    <div class="about-media">
+      <ImageCarousel
+        images={[
+          { src: '/assets/about-us.jpg', alt: t.about.teamPhotoAlt },
+          { src: '/assets/run.jpg', alt: `${t.about.teamPhotoAlt} · 2` },
+          { src: '/assets/photo-together-1440.jpg', alt: `${t.about.teamPhotoAlt} · 3` },
+        ]}
+        interval={4500}
+      />
     </div>
   </div>
 </section>
 
 <style>
-  .about-content {
-    line-height: 1.8;
-    font-size: 1.3rem;
-    color: var(--sl-color-text);
-    opacity: 0.85;
-    max-width: 1000px;
-  }
-  .about-content p {
-    text-indent: 2em;
+  .about-section {
+    max-width: 1200px;
   }
 
-  .home-block-label {
-    font-size: 3rem !important;
+  .home-block-header {
+    text-align: center;
+    margin-bottom: 2.75rem;
+  }
+
+  .home-block-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
     font-weight: 800;
+    margin: 0 0 0.6rem;
     color: var(--fs-color-heading);
     border-bottom: 3px solid var(--sl-color-accent);
-    padding-bottom: 10px;
+    padding-bottom: 0.5rem;
     display: inline-block;
+    letter-spacing: -0.01em;
   }
 
   .home-block-subtitle {
     display: block;
     margin-top: 0.75rem;
-    font-size: 1rem;
-    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--fs-color-heading);
+    color: var(--fs-color-text-dimmed);
   }
 
-  section.home-block {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .home-block-header {
-    margin-bottom: 8rem !important;   /* 改这个值，越大距离越远 */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
   }
 
-  @media (max-width: 1000px) {
-    section.home-block > div:last-child {
-      flex-direction: column !important;
+  .about-content p {
+    font-size: 1.06rem;
+    line-height: 1.85;
+    color: var(--fs-color-text);
+    opacity: 0.88;
+    margin: 0 0 1.2rem;
+    text-align: left;
+  }
+
+  .about-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-media {
+    min-width: 0;
+  }
+
+  @media (max-width: 960px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
 </style>

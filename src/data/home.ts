@@ -83,7 +83,7 @@ export const heroConfig = {
     description:
         '我们是一群充满激情的工程学子，致力于设计、制造并驾驶无人驾驶方程式赛车。\n在 Formula Student 赛场上，我们追求卓越，挑战极限。',
     ctaText: '开始探索',
-    ctaLink: '/2024-learning-roadmap/',
+    ctaLink: '/archive/2024/2024-learning-roadmap/',
     backgroundImages: ['/assets/photo-together.jpg', '/assets/2023.jpg', '/assets/2022.jpg'],
 }
 
@@ -104,7 +104,7 @@ export const achievements: AchievementItem[] = [
             '欢迎来到 HUAT FSAC - 见证我们如何用前沿的电动和无人驾驶技术重新定义赛车运动。从概念设计到赛道验证，每一步都凝聚着我们对工程卓越的追求。',
         ctaText: '查看赛车',
         ctaLink: '/cars/',
-        image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800',
+        image: '/assets/run.jpg',
     },
     {
         badge: '我们的团队',
@@ -113,7 +113,7 @@ export const achievements: AchievementItem[] = [
             '认识我们充满活力的工程学子团队，他们设计、制造并驾驶单座赛车。每年在 Formula Student 比赛中，我们都在挑战可能的边界，打造获胜的机器。',
         ctaText: '认识团队',
         ctaLink: '/team/',
-        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
+        image: '/assets/photo-together-1440.jpg',
     },
 ]
 
@@ -265,7 +265,7 @@ const enAchievements: AchievementItem[] = [
             'Welcome to HUAT FSAC. See how cutting-edge electric and autonomous technology is reshaping racing, from concept design to track validation.',
         ctaText: 'View Our Cars',
         ctaLink: '/en/cars/',
-        image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800',
+        image: '/assets/run.jpg',
     },
     {
         badge: 'OUR TEAM',
@@ -274,7 +274,7 @@ const enAchievements: AchievementItem[] = [
             'Meet the engineering students who design, build and race single-seat cars. Every Formula Student season pushes us to expand what is possible.',
         ctaText: 'Meet the Team',
         ctaLink: '/en/team/',
-        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
+        image: '/assets/photo-together-1440.jpg',
     },
 ]
 
@@ -365,7 +365,7 @@ const enHomeContentData: HomeContent = {
         description:
             'We are a group of passionate engineering students dedicated to designing, building and racing autonomous formula cars.\nOn the Formula Student stage, we pursue excellence and challenge the limits.',
         ctaText: 'Start Exploring',
-        ctaLink: '/en/2024-learning-roadmap/',
+        ctaLink: '/en/archive/2024/2024-learning-roadmap/',
         backgroundImage: heroConfig.backgroundImages[0],
         backgroundImages: heroConfig.backgroundImages,
     },

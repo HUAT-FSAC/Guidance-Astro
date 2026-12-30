@@ -3,6 +3,8 @@
  * 在页面加载时初始化所有全局功能
  */
 
+import { setupReadingProgressLifecycle } from './reading-progress'
+
 let searchShortcutCleanup: (() => void) | undefined
 
 /**
@@ -71,6 +73,9 @@ export function setupGlobalInit(): void {
     } else {
         init()
     }
+
+    // 阅读进度生命周期在全局只注册一次（组件内联脚本在 SPA 换页不会可靠重执行）
+    setupReadingProgressLifecycle()
 
     // Astro 页面导航
     document.addEventListener('astro:page-load', init)

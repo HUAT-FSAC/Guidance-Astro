@@ -1,0 +1,10 @@
+---
+// 首页已提供完整品牌页脚（含导航与版权信息），不再叠加 Starlight 默认的编辑链接/页脚；
+// 文档页继续使用 Starlight 默认 Footer。
+import Default from '@astrojs/starlight/components/Footer.astro'
+import { isHomePath } from '../../utils/navigation'
+
+const isHomePage = isHomePath(Astro.url.pathname)
+---
+
+{!isHomePage && <Default {...Astro.props} />}

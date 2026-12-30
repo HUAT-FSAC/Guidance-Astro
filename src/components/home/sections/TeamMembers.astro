@@ -27,12 +27,12 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
 <style>
     .team-hero {
         position: relative;
-        min-height: 100vh;
+        min-height: clamp(380px, 52vh, 540px);
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        background-color: var(--fs-bg-base);
+        background-color: #0a0c10;
     }
 
     .team-bg {
@@ -40,15 +40,17 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
         inset: 0;
         background-image: var(--team-bg);
         background-size: cover;
-        background-position: center;
-        opacity: 0.5;
+        background-position: center 30%;
+        opacity: 0.7;
         pointer-events: none;
     }
 
     .team-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 0%, var(--fs-color-overlay-soft) 40%, var(--fs-color-overlay-strong) 100%);
+        background:
+            linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.62) 100%),
+            radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
         pointer-events: none;
     }
 
@@ -61,22 +63,24 @@ const bgStyle = backgroundImage ? `--team-bg: url(${backgroundImage});` : ''
     }
 
     .team-content .team-heading {
-        font-size: clamp(3rem, 7vw, 5rem);
+        font-size: clamp(2rem, 4.8vw, 3.4rem);
         margin: 0 0 1rem 0;
-        font-weight: 900;
-        letter-spacing: 0.1em;
-        line-height: 1.1;
-        color: var(--fs-color-on-image);
-        text-shadow: 0 10px 30px var(--fs-color-overlay-soft);
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        line-height: 1.15;
+        color: var(--fs-color-on-image) !important;
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
     }
 
     .team-content .team-sub {
         display: block;
         color: var(--fs-color-on-image);
-        font-size: 1.2rem;
-        letter-spacing: 2px;
-        margin: 0 0 2.5rem 0;
-        font-weight: 400;
+        opacity: 0.88;
+        font-size: 0.95rem;
+        letter-spacing: 0.24em;
+        margin: 0 0 2.25rem 0;
+        font-weight: 500;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
 
     /* CTA 样式由共享工具类 .fs-cta-clip 提供（见 docs-global.css） */

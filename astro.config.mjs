@@ -197,36 +197,25 @@ export default defineConfig({
                         content: new URL(brandMetadata.imagePath, SITE_URL).href,
                     },
                 },
-                // 性能优化：DNS 预解析
-                {
-                    tag: 'link',
-                    attrs: {
-                        rel: 'dns-prefetch',
-                        href: 'https://images.unsplash.com',
-                    },
-                },
-                {
-                    tag: 'link',
-                    attrs: {
-                        rel: 'dns-prefetch',
-                        href: 'https://cloud.umami.is',
-                    },
-                },
-                // 性能优化：预连接
-                {
-                    tag: 'link',
-                    attrs: {
-                        rel: 'preconnect',
-                        href: 'https://images.unsplash.com',
-                    },
-                },
-                {
-                    tag: 'link',
-                    attrs: {
-                        rel: 'preconnect',
-                        href: 'https://cloud.umami.is',
-                    },
-                },
+                // 性能优化：Umami 仅在配置了真实统计 ID 时注入脚本与预连接，避免空闲第三方预连接
+                ...(import.meta.env.UMAMI_WEBSITE_ID
+                    ? [
+                          {
+                              tag: 'link',
+                              attrs: {
+                                  rel: 'dns-prefetch',
+                                  href: 'https://cloud.umami.is',
+                              },
+                          },
+                          {
+                              tag: 'link',
+                              attrs: {
+                                  rel: 'preconnect',
+                                  href: 'https://cloud.umami.is',
+                              },
+                          },
+                      ]
+                    : []),
                 // 性能优化：移除 favicon 预加载（32px 图标无需关键路径优先；原 475KB 预加载触发警告）
                 // 字体：已迁移至 @fontsource 自托管（src/styles/fonts.css），移除 Google Fonts 外链，避免大陆网络 RTT 与 FOUT
                 // 分析脚本：仅当配置真实 ID 时注入，避免空 data-website-id 导致无效请求
@@ -314,6 +303,7 @@ export default defineConfig({
                 Head: './src/components/overrides/Head.astro',
                 Header: './src/components/overrides/Header.astro',
                 Hero: './src/components/overrides/Hero.astro',
+                Footer: './src/components/overrides/Footer.astro',
                 // 搜索弹窗生命周期修复（#262）：SPA 导航后重新初始化 PagefindUI 并清理监听
                 Search: './src/components/overrides/Search.astro',
                 // 添加图片灯箱等全局功能

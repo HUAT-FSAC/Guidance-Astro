@@ -16,9 +16,10 @@ const t = getTranslations(getLocaleFromPath(Astro.url.pathname))
 
 <div class="bilibili-video">
     <iframe
-        src={`//player.bilibili.com/player.html?bvid=${bvid}&page=1&high_quality=1&danmaku=0`}
-        scrolling="no"
-        allowfullscreen="true"
+        src={`https://player.bilibili.com/player.html?bvid=${bvid}&page=1&high_quality=1&danmaku=0`}
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
         title={title || t.docs.video.bilibili}></iframe>
     {title && <p class="video-title">{title}</p>}
 </div>

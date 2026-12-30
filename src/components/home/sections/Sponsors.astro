@@ -59,27 +59,26 @@ const fetchPriority = getImageFetchPriority(false);
         position: relative;
         z-index: 2;
         text-align: center;
-        margin: 4rem 0;
+        margin: 2.5rem 0 3rem;
     }
 
     .sponsor-title {
         font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-weight: 800;
-        font-size: 2.5rem;
-        color: var(--sl-color-text);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--fs-color-heading);
         display: inline-block;
-        border-bottom: 3px solid var(--sl-color-accent);
-        padding-bottom: 0.5rem;
-        margin: 0 0 0.5rem;
+        margin: 0 0 0.4rem;
+        border-bottom: none;
     }
 
     .sponsor-subtitle {
         display: block;
-        font-size: 1rem;
-        letter-spacing: 0.2em;
+        font-size: 0.75rem;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        font-weight: 600;
-        color: var(--fs-color-heading);
+        font-weight: 500;
+        color: var(--fs-color-text-dimmed);
     }
 
     .sponsor-grid {
@@ -106,20 +105,20 @@ const fetchPriority = getImageFetchPriority(false);
 
     .sponsor-image-container {
         width: 100%;
-        height: 100px;
-        /* Logo 容器：始终使用纯白背景以保证各类 logo 的可读性，
-           不随主题变化（深色模式下也需白底衬托彩色/深色 logo） */
+        height: 108px;
+        /* Logo 容器：始终使用纯白背景以保证各类 logo 的可读性 */
         background: #ffffff;
-        border-radius: var(--radius-sm);
-        padding: 12px;
+        border-radius: var(--radius-lg, 6px);
+        padding: 16px 20px;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow: var(--card-shadow);
         border: 1px solid var(--fs-border-subtle);
-        transition: all var(--transition-normal);
+        transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
         position: relative;
         overflow: hidden;
+        box-sizing: border-box;
     }
 
     /* 适配浅色模式 */
@@ -131,7 +130,7 @@ const fetchPriority = getImageFetchPriority(false);
 
     .sponsor-logo {
         max-width: 100%;
-        max-height: 100%;
+        max-height: 72px;
         width: auto;
         height: auto;
         object-fit: contain;
@@ -141,8 +140,8 @@ const fetchPriority = getImageFetchPriority(false);
     }
 
     .sponsor-name {
-        font-size: 0.9rem;
-        color: var(--fs-color-text-dimmed);
+        font-size: 0.88rem;
+        color: var(--fs-color-text-muted);
         font-weight: 600;
         line-height: 1.3;
         text-align: center;
