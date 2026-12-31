@@ -1,0 +1,8 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro'
+import { isHomePath } from '../../utils/navigation'
+
+// 中英文首页 MDX 底部已有自定义品牌页脚，隐藏 Starlight 默认页脚避免双层页脚。
+---
+
+{!isHomePath(Astro.url.pathname) && <Default {...Astro.props} />}

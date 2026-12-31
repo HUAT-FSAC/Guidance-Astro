@@ -74,6 +74,9 @@ function ensureBundleUiCss(css: string): void {
 class SiteSearchElement extends HTMLElement {
     private keydownListener: ((event: KeyboardEvent) => void) | null = null
     private pageLoadListener: (() => void) | null = null
+    private controlsAbort: AbortController | null = null
+    private focusInputOnReady = false
+    private readonly renderingTargets = new WeakSet<Element>()
 
     connectedCallback(): void {
         this.bindModalControls()
@@ -85,6 +88,9 @@ class SiteSearchElement extends HTMLElement {
     }
 
     disconnectedCallback(): void {
+        this.controlsAbort?.abort()
+        this.controlsAbort = null
+        this.focusInputOnReady = false
         if (this.keydownListener) {
             window.removeEventListener('keydown', this.keydownListener)
             this.keydownListener = null
@@ -97,6 +103,15 @@ class SiteSearchElement extends HTMLElement {
     }
 
     private bindModalControls(): void {
+        this.controlsAbort?.abort()
+        const controller = new AbortController()
+        this.controlsAbort = controller
+        const { signal } = controller
+        if (this.keydownListener) {
+            window.removeEventListener('keydown', this.keydownListener)
+            this.keydownListener = null
+        }
+
         const openBtn = this.querySelector<HTMLButtonElement>('button[data-open-modal]')
         const closeBtn = this.querySelector<HTMLButtonElement>('button[data-close-modal]')
         const dialog = this.querySelector('dialog')
@@ -123,19 +138,25 @@ class SiteSearchElement extends HTMLElement {
 
         const openModal = (event?: MouseEvent) => {
             isNavigating = false
-            dialog.showModal()
+            if (!dialog.open) dialog.showModal()
             document.body.toggleAttribute('data-search-modal-open', true)
+            this.focusInputOnReady = true
+            this.initPagefindUI(true)
             const input = this.querySelector<HTMLInputElement>('.pagefind-ui__search-input')
             const visibleRetry = retryBtn?.closest('[hidden]') ? null : retryBtn
-            const focusTarget = input ?? visibleRetry
-            focusTarget?.focus()
+            if (input) {
+                input.focus()
+                this.focusInputOnReady = false
+            } else {
+                visibleRetry?.focus()
+            }
             event?.stopPropagation()
-            window.addEventListener('click', onClick)
+            window.addEventListener('click', onClick, { signal })
         }
 
-        openBtn.addEventListener('click', openModal)
+        openBtn.addEventListener('click', openModal, { signal })
         openBtn.disabled = false
-        closeBtn.addEventListener('click', closeModal)
+        closeBtn.addEventListener('click', closeModal, { signal })
         if (retryBtn) {
             retryBtn.onclick = () => {
                 const target = this.querySelector('#starlight__search')
@@ -145,14 +166,19 @@ class SiteSearchElement extends HTMLElement {
             }
         }
 
-        dialog.addEventListener('close', () => {
-            document.body.toggleAttribute('data-search-modal-open', false)
-            window.removeEventListener('click', onClick)
-            if (!isNavigating) {
-                openBtn.focus()
-            }
-            isNavigating = false
-        })
+        dialog.addEventListener(
+            'close',
+            () => {
+                this.focusInputOnReady = false
+                document.body.toggleAttribute('data-search-modal-open', false)
+                window.removeEventListener('click', onClick)
+                if (!isNavigating) {
+                    openBtn.focus()
+                }
+                isNavigating = false
+            },
+            { signal }
+        )
 
         // Ctrl/Cmd+K 切换弹窗；监听持有本实例引用，断开连接时一并移除。
         // key 大小写不敏感：真实键盘 Ctrl+K 给出 'k'，带 Shift 的组合键给出 'K'，
@@ -170,57 +196,109 @@ class SiteSearchElement extends HTMLElement {
                 event.preventDefault()
             }
         }
-        window.addEventListener('keydown', this.keydownListener)
+        window.addEventListener('keydown', this.keydownListener, { signal })
     }
 
-    private initPagefindUI(): void {
+    private initPagefindUI(eager = false): void {
         if (import.meta.env.DEV) return
+        const start = () => {
+            if (!this.isConnected) return
+            const target = this.ensureSearchContainer()
+            if (target) void this.renderPagefindUI(target)
+        }
+        if (eager) {
+            start()
+            return
+        }
         const onIdle =
             window.requestIdleCallback ??
             ((callback: IdleRequestCallback) => setTimeout(callback, 1))
-        onIdle(() => {
-            const target = this.querySelector('#starlight__search')
-            if (this.isConnected && target) void this.renderPagefindUI(target)
-        })
+        onIdle(start)
+    }
+
+    private ensureSearchContainer(): Element | null {
+        const existing = this.querySelector('#starlight__search')
+        if (existing) return existing
+        const container = document.createElement('div')
+        container.id = 'starlight__search'
+        const searchHost = this.querySelector('.search-container')
+        if (searchHost) {
+            searchHost.prepend(container)
+            return container
+        }
+        const frame = this.querySelector('.dialog-frame')
+        if (!frame) return null
+        frame.appendChild(container)
+        return container
     }
 
     private async renderPagefindUI(target: Element, retry = false): Promise<void> {
-        const [PagefindUI, css] = await Promise.all([loadPagefindUI(retry), loadBundleUiCss(retry)])
-        // 导航可能已替换容器。多个生命周期回调可共享请求，但只有第一个回调构造 UI。
-        if (!this.isConnected || this.querySelector('#starlight__search') !== target) return
-        if (css !== null) ensureBundleUiCss(css)
-        if (target.querySelector('.pagefind-ui')) return
-
-        const recovery = this.querySelector<HTMLElement>('[data-search-recovery]')
-        const retryBtn = recovery?.querySelector<HTMLButtonElement>('[data-search-retry]')
-        const openDialog = this.querySelector('dialog[open]')
-        const activeElement = document.activeElement
-        const moveFocus = openDialog && (activeElement === openDialog || activeElement === retryBtn)
-
-        retryBtn?.removeAttribute('aria-disabled')
-        const ready = PagefindUI !== null && css !== null
-        if (recovery) recovery.hidden = ready
-        if (!ready) {
-            if (moveFocus) retryBtn?.focus()
+        if (this.renderingTargets.has(target)) return
+        if (!retry && target.querySelector('.pagefind-ui')) {
+            if (this.focusInputOnReady && this.querySelector('dialog[open]')) {
+                target.querySelector<HTMLInputElement>('input')?.focus()
+                this.focusInputOnReady = false
+            }
             return
         }
 
-        let translations: Record<string, string> = {}
+        this.renderingTargets.add(target)
         try {
-            translations = JSON.parse(this.dataset.translations || '{}')
-        } catch {
-            /* 翻译数据损坏时退回 UI 内置文案 */
-        }
+            const [PagefindUI, css] = await Promise.all([
+                loadPagefindUI(retry),
+                loadBundleUiCss(retry),
+            ])
+            // 导航或替换可能已换掉容器/元素。过时回调绝不写入已脱离当前元素的目标。
+            if (!this.isConnected || this.querySelector('#starlight__search') !== target) return
+            if (css !== null) ensureBundleUiCss(css)
+            if (target.querySelector('.pagefind-ui')) return
 
-        new PagefindUI({
-            element: target,
-            baseUrl: import.meta.env.BASE_URL,
-            bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
-            showImages: false,
-            translations,
-            showSubResults: true,
-        })
-        if (moveFocus) target.querySelector('input')?.focus()
+            const recovery = this.querySelector<HTMLElement>('[data-search-recovery]')
+            const retryBtn = recovery?.querySelector<HTMLButtonElement>('[data-search-retry]')
+            const openDialog = this.querySelector('dialog[open]')
+            const activeElement = document.activeElement
+            const moveFocus = Boolean(
+                openDialog && (activeElement === openDialog || activeElement === retryBtn)
+            )
+
+            retryBtn?.removeAttribute('aria-disabled')
+            const ready = PagefindUI !== null && css !== null
+            if (recovery) recovery.hidden = ready
+            if (!ready) {
+                if (openDialog && (moveFocus || this.focusInputOnReady)) retryBtn?.focus()
+                return
+            }
+
+            let translations: Record<string, string> = {}
+            try {
+                translations = JSON.parse(this.dataset.translations || '{}')
+            } catch {
+                /* 翻译数据损坏时退回 UI 内置文案 */
+            }
+
+            new PagefindUI({
+                element: target,
+                baseUrl: import.meta.env.BASE_URL,
+                bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
+                showImages: false,
+                translations,
+                showSubResults: true,
+            })
+
+            const input = target.querySelector<HTMLInputElement>('input')
+            if (
+                input &&
+                this.querySelector('dialog[open]') &&
+                (this.focusInputOnReady || moveFocus)
+            ) {
+                input.focus()
+            }
+            if (this.focusInputOnReady) {
+                this.focusInputOnReady = false
+            }
+        } finally {
+            this.renderingTargets.delete(target)
+        }
     }
 }
 

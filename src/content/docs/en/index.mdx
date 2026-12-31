@@ -25,7 +25,6 @@ import ScrollProgress from '../../../components/home/ui/ScrollProgress.astro'
 import BackToTop from '../../../components/home/ui/BackToTop.astro'
 import KeyboardNav from '../../../components/home/ui/KeyboardNav.astro'
 import ParticleBackground from '../../../components/home/ui/ParticleBackground.astro'
-import MobileNavigation from '../../../components/home/ui/MobileNavigation.astro'
 import ScrollReveal from '../../../components/home/ui/ScrollReveal.astro'
 import ParallaxScroll from '../../../components/home/ui/ParallaxScroll.astro'
 import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/home'
@@ -34,17 +33,18 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
   :root {
     --sl-content-width: 100% !important;
   }
+  html, body { overflow-x: hidden; }
   .hero { display: none !important; }
-  main { max-width: 100% !important; padding: 0 !important; }
+  .hero-v2 { min-height: calc(100svh - var(--sl-nav-height, 4.5rem)) !important; }
+  main { max-width: 100% !important; }
   .sl-markdown-content { max-width: 100% !important; }
-  @media (max-width: 768px) { main { padding-top: 60px !important; } }
-  :global([data-theme='dark']) .content-panel {
-    background-color: #000000 !important;
-    background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #000000 85%) !important;
+  [data-theme='dark'] .content-panel {
+    background-color: var(--fs-bg-base) !important;
+    background-image: radial-gradient(circle at 50% 0%, var(--fs-bg-elevated) 0%, var(--fs-bg-base) 85%) !important;
   }
-  :global([data-theme='light']) .content-panel {
-    background-color: #ffffff !important;
-    background-image: radial-gradient(circle at 50% 0%, #f5f5f7 0%, #ffffff 85%) !important;
+  [data-theme='light'] .content-panel {
+    background-color: var(--fs-bg-base) !important;
+    background-image: radial-gradient(circle at 50% 0%, var(--fs-bg-surface) 0%, var(--fs-bg-base) 85%) !important;
   }
   .footer-link {
     color: var(--sl-color-text);
@@ -71,22 +71,39 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
     text-align: center;
     border-top: 1px solid var(--sl-color-gray-5);
   }
-  :global([data-theme='light']) .home-footer {
-    background: #f8f9fa;
-    border-top: 1px solid #e9ecef;
+  [data-theme='light'] .home-footer {
+    background: var(--fs-color-section-alt);
+    border-top: 1px solid var(--fs-border-subtle);
   }
   .home-block { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
-  .home-block-header { text-align: center; margin-bottom: 3rem; }
-  .home-block-label {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: var(--sl-color-accent, #3b82f6);
-    margin-bottom: 1rem;
+  .home-block-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    margin: 0 0 2.5rem 0;
   }
-  .home-block-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin: 0; }
+  .home-block-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    display: block;
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem) !important;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--fs-color-heading) !important;
+  }
+  .home-block-subtitle {
+    display: block;
+    margin: 0;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--fs-color-text-dimmed) !important;
+  }
   .home-block--center { text-align: center; }
   .contributors-image { display: flex; justify-content: center; margin-top: 2rem; }
   .contributors-image img { max-width: 100%; height: auto; }
@@ -94,7 +111,6 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
   @media (max-width: 768px) {
     .home-block { padding: 3rem 1.25rem; }
     .home-block-header { margin-bottom: 2rem; }
-    .home-block-title { font-size: clamp(1.6rem, 6vw, 2.2rem); }
     .home-footer { padding: 3rem 1.5rem; }
   }
   @media (prefers-reduced-motion: reduce), (max-width: 768px) {
@@ -108,7 +124,6 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
 <KeyboardNav locale="en" />
 <ParticleBackground />
 <ThemeSwitcher locale="en" />
-<MobileNavigation locale="en" />
 <ScrollReveal />
 <ParallaxScroll />
 
@@ -129,21 +144,14 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
 ))}
 
 <section class="home-block">
-    <div class="home-block-header">
-        <span class="home-block-label">{home.sectionHeaders.features.label}</span>
-        <h2 class="home-block-title">{home.sectionHeaders.features.title}</h2>
-    </div>
+    <div class="home-block-header"><h2 class="home-block-title">{home.sectionHeaders.features.title}</h2><span class="home-block-subtitle">{home.sectionHeaders.features.label}</span></div>
     <Features items={home.featureCards} ariaLabel="Department navigation" />
 </section>
 
 <TeamNews locale="en" />
 
 <section class="home-block">
-    <div class="home-block-header">
-        <span class="home-block-label">{home.sectionHeaders.seasons.label}</span>
-        <h2 class="home-block-title">{home.sectionHeaders.seasons.title}</h2>
-    </div>
-    <Seasons seasons={seasons} labels={home.seasonsLabels} locale="en" />
+    <Seasons seasons={seasons} labels={{ label: 'Season Review', subtitle: 'ABOUT THE RACE CAR' }} locale="en" />
 </section>
 
 <Recruitment content={home.recruitment} href="/en/join/" />
@@ -157,9 +165,7 @@ import { enHomeContent as home, seasons, sponsorGroups } from '../../../data/hom
 />
 
 <section class="home-block">
-    <div class="home-block-header">
-        <h2 class="home-block-title">{home.sectionHeaders.sponsors.title}</h2>
-    </div>
+    <div class="home-block-header"><h2 class="home-block-title">{home.sectionHeaders.sponsors.title}</h2><span class="home-block-subtitle">PARTNERS</span></div>
     <Sponsors groups={sponsorGroups} locale="en" />
 </section>
 

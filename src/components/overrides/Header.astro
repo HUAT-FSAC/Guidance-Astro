@@ -4,7 +4,8 @@
 import Search from './Search.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { getNavItems, isEnglishPath } from '../../utils/navigation';
+import MobileNavigation from '../home/ui/MobileNavigation.astro';
+import { getNavItems, isEnglishPath, isHomePath } from '../../utils/navigation';
 
 const isEn = isEnglishPath(Astro.url.pathname);
 const navItems = getNavItems(isEn ? 'en' : 'zh');
@@ -12,6 +13,7 @@ const homeHref = isEn ? '/en/' : '/';
 const titleText = isEn ? 'HUAT FSAC' : '东风 HUAT 无人驾驶车队';
 
 const currentPath = Astro.url.pathname;
+const isHomePage = isHomePath(currentPath);
 /**
  * 判断导航项是否处于当前页。
  * 首页（'/' 与 '/en/'）必须严格相等才算命中，否则它会作为所有路径的公共前缀被误判为常亮，
@@ -25,12 +27,6 @@ function isActive(href: string): boolean {
 ---
 
 <div class="custom-header">
-  <!-- 背景噪点层 -->
-  <div class="header-noise" aria-hidden="true"></div>
-
-  <!-- 底部扫描线 -->
-  <div class="header-scanline" aria-hidden="true"></div>
-
   <div class="header-inner">
     <a href={homeHref} class="header-left">
       <picture class="header-logo-picture">
@@ -69,13 +65,16 @@ function isActive(href: string): boolean {
         <ThemeToggle />
         <LanguageSwitcher />
       </div>
+      {isHomePage && <MobileNavigation />}
     </div>
   </div>
 </div>
 
 <style>
+  /* 白底品牌栏为刻意设计：深红队徽在浅底才可辨识。
+     移动端自定义导航（MobileNavigation）仅在首页由上方渲染，
+     其余带侧边栏的文档页由 Starlight 自身的 starlight-menu-button 承担侧栏开关。 */
   .custom-header {
-    /* 品牌栏底色见下方 :global(.header) 上的 --fs-header-bg 定义（父子继承），此处只引用不重复定义 */
     position: relative;
     display: flex;
     align-items: center;
@@ -94,228 +93,195 @@ function isActive(href: string): boolean {
     justify-content: space-between;
     width: 100%;
     max-width: 1600px;
-  }
-
-  /* ======== Starlight 搜索按钮适配白色 header ======== */
-  .header-search {
-    --sl-color-search-button-bg: transparent;
-    --sl-color-search-button-border: #d0d0d0;
-    --sl-color-search-button-text: #4a4a4a;
-  }
-
-  .header-search button {
-    border-color: #d0d0d0;
-    color: #4a4a4a;
-  }
-
-  .header-search button:hover {
-    border-color: var(--sl-color-accent);
-    color: #1a1a1a;
-  }
-
-  .header-search kbd {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    min-width: 22px;
-    padding: 0.15rem 0.35rem;
-    font-size: 0.7rem;
-    font-family: ui-monospace, monospace;
-    background: #f5f5f5;
-    border: 1px solid #d0d0d0;
-    border-radius: 4px;
-    color: var(--fs-color-text-muted);
-    line-height: 1;
-  }
-
-  /* ======== 背景噪点层 ========
-     噪点必须比 header 底色更暗才可见：.custom-header 的背景恒为浅色（见下方 background），
-     原先 12 层渐变全部写成 rgba(255,255,255,*)，白噪点叠白底 = 整层永远不可见、纯属无效绘制。
-     改用中性深灰（略偏冷，贴合品牌冷调），最终可视透明度≈α×0.35≈0.05，保持克制的颗粒感。 */
-  .header-noise {
-    --noise-ink: 15, 23, 42;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.35;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, rgba(var(--noise-ink), 0.16), transparent),
-      radial-gradient(1px 1px at 25% 70%, rgba(var(--noise-ink), 0.12), transparent),
-      radial-gradient(1.5px 1.5px at 40% 15%, rgba(var(--noise-ink), 0.14), transparent),
-      radial-gradient(1px 1px at 55% 80%, rgba(var(--noise-ink), 0.1), transparent),
-      radial-gradient(1.5px 1.5px at 70% 30%, rgba(var(--noise-ink), 0.14), transparent),
-      radial-gradient(1px 1px at 85% 60%, rgba(var(--noise-ink), 0.12), transparent),
-      radial-gradient(1px 1px at 15% 50%, rgba(var(--noise-ink), 0.08), transparent),
-      radial-gradient(1.5px 1.5px at 60% 90%, rgba(var(--noise-ink), 0.12), transparent),
-      radial-gradient(1px 1px at 90% 10%, rgba(var(--noise-ink), 0.1), transparent),
-      radial-gradient(1px 1px at 35% 40%, rgba(var(--noise-ink), 0.08), transparent),
-      radial-gradient(1.5px 1.5px at 50% 55%, rgba(var(--noise-ink), 0.12), transparent),
-      radial-gradient(1px 1px at 75% 85%, rgba(var(--noise-ink), 0.1), transparent);
-  }
-
-  /* ======== 底部扫描线 ======== */
-  .header-scanline {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(15, 23, 42, 0.1) 20%,
-      rgba(59,130,246,0.45) 50%,
-      rgba(15, 23, 42, 0.1) 80%,
-      transparent 100%
-    );
-    pointer-events: none;
+    gap: 1rem;
   }
 
   .header-left {
     display: flex;
     align-items: center;
-    gap: 3rem;
+    gap: 0.85rem;
     text-decoration: none;
     min-width: 0;
     position: relative;
     z-index: 1;
   }
 
-  /* <picture> 包装层：占位为 flex item，line-height:0 消除行内图片基线空隙 */
   .header-logo-picture {
     display: inline-flex;
     line-height: 0;
+    flex-shrink: 0;
   }
 
   .header-logo {
-    height: 72px;
+    height: 44px;
     width: auto;
     object-fit: contain;
+    display: block;
   }
 
   .header-title {
     font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: #1a1a1a;
     white-space: nowrap;
     overflow: hidden;
-    letter-spacing: 2px;
+    text-overflow: ellipsis;
+    letter-spacing: 1px;
     text-shadow: none;
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: clamp(0.85rem, 1.6vw, 1.75rem);
     height: 100%;
     position: relative;
     z-index: 10;
+    flex-shrink: 0;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: 0.75rem;
     height: 100%;
   }
 
   .header-nav {
     display: flex;
     align-items: center;
-    /* 原来写死 gap: 3em（≈48px）：5 个导航项 + GitHub + 搜索 + 主题 + 语言共 9 个控件，
-       在 800–1200px 的笔记本窗口会挤爆并横向溢出。改为随视口收缩的 clamp，
-       大屏仍保持 48px 的原有通透感，800px 断点处收拢到 16px。 */
-    gap: clamp(1rem, 2.2vw, 3rem);
+    gap: clamp(1rem, 1.8vw, 2rem);
     height: 100%;
   }
 
   .header-nav a {
-    color: #4a4a4a;
+    color: #374151;
     text-decoration: none;
     font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     white-space: nowrap;
-    transition: color 0.25s;
+    transition: color 0.2s;
     position: relative;
   }
 
   .header-nav a:hover {
     color: var(--sl-color-accent);
-    text-shadow: none;
   }
 
-  /* 当前激活页面下划线指示器 */
   .header-nav a[aria-current="page"] {
     color: var(--sl-color-accent);
-    text-shadow: none;
+    font-weight: 600;
   }
 
   .header-nav a[aria-current="page"]::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -6px;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--sl-color-accent);
-    box-shadow: none;
   }
 
   .nav-github {
     display: flex;
     align-items: center;
-    color: #4a4a4a;
+    color: #4b5563;
   }
 
   .nav-github:hover {
     color: var(--sl-color-accent) !important;
-    text-shadow: none;
   }
 
-  /* ======== 覆盖 Starlight 默认 header 内边距 ========
-     --fs-header-bg 定义在此（最外层），.custom-header 通过继承引用，避免同一颜色写两处。
-     跨主题恒为白色是刻意决策：站点 logo 为深红字标，必须依托浅底才可辨识，
-     若随主题翻成 #030303 字标会整块消失。原先 `[data-theme='light']` 那份覆盖
-     反而把浅色主题降成 #f5f5f7 浅灰，形成「深色纯白 / 浅色浅灰」的反直觉组合，已移除。 */
+  /* 注意：Search 按钮属于子组件 DOM，必须用 :global 才能命中内部 button/svg */
+  :global(.header-search button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 38px;
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #374151;
+    font-size: 0.9rem;
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  :global(.header-search button:hover) {
+    border-color: var(--sl-color-accent);
+    background-color: #f9fafb;
+    color: #111827;
+  }
+
+  :global(.header-search button svg) {
+    width: 16px;
+    height: 16px;
+    color: #4b5563;
+    flex-shrink: 0;
+  }
+
+  :global(.header-search button > kbd) {
+    display: none !important;
+  }
+
   :global(.header) {
     --fs-header-bg: #ffffff;
     padding: 0 !important;
-    border-bottom: none !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     background-color: var(--fs-header-bg) !important;
   }
 
-  /* ======== 响应式：移动端隐藏桌面导航，避免与 MobileNavigation 双重显示 ========
-     使用 Starlight 的 50rem 断点（800px），与框架一致，避免介于 768-800px 的闪烁 */
+  /* Starlight 文档页自带的侧栏按钮也在白底 Header 上，统一为浅灰描边圆角按钮 */
+  :global(starlight-menu-button button) {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  :global(starlight-menu-button[aria-expanded='true'] button) {
+    background-color: #f3f4f6 !important;
+  }
+
   @media (max-width: 50rem) {
     .custom-header {
-      padding: 0 1rem;
+      padding: 0 0.85rem;
     }
 
+    /* 文档页右侧给 Starlight 侧栏按钮预留空间，避免与搜索按钮重叠 */
     :global([data-has-sidebar]) .custom-header {
-      padding-inline-end: calc(var(--sl-nav-gap, 1rem) + var(--sl-nav-pad-x, 1rem) + var(--sl-menu-button-size, 2rem));
+      padding-inline-end: calc(var(--sl-nav-pad-x, 1rem) + var(--sl-menu-button-size, 2.5rem) + 0.75rem);
     }
+
     .header-left {
-      gap: 0.75rem;
+      gap: 0.65rem;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .header-logo {
-      height: 32px;
+      height: 28px;
     }
 
     .header-title {
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      max-width: 42vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+      max-width: 38vw;
     }
 
-    /* 关键修复：桌面导航与主题/语言操作在移动端完全隐藏，由相应移动组件接管 */
     .header-nav {
       display: none !important;
     }
@@ -325,59 +291,22 @@ function isActive(href: string): boolean {
     }
 
     .header-right {
-      gap: 0.25rem;
+      gap: 0.5rem;
     }
 
-    .header-search button {
-      min-width: 44px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem;
+    :global(.header-search button) {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 380px) {
     .header-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      max-width: 34vw;
     }
-    .custom-header {
-      padding: 0 0.75rem;
-    }
-    :global([data-has-sidebar]) .custom-header {
-      padding-inline-end: calc(var(--sl-nav-gap, 0.5rem) + var(--sl-nav-pad-x, 0.75rem) + var(--sl-menu-button-size, 2rem));
-    }
-  }
-
-  /* header 底色已在 .custom-header 用 --fs-header-bg 统一定义，此处不再按主题重复覆盖 */
-  :global([data-theme='light']) .header-title {
-    text-shadow: none;
-  }
-
-  :global([data-theme='light']) .header-nav a:hover,
-  :global([data-theme='light']) .header-nav a[aria-current='page'],
-  :global([data-theme='light']) .nav-github:hover {
-    color: var(--sl-color-accent);
-  }
-
-  :global([data-theme='light']) .header-search button:hover {
-    border-color: var(--sl-color-accent);
-    color: var(--fs-color-heading);
-  }
-
-  :global([data-theme='light']) .header-logo {
-    filter: none;
-  }
-
-  :global([data-theme='light']) .header-scanline {
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.06) 20%,
-      rgba(59, 130, 246, 0.35) 50%,
-      rgba(0, 0, 0, 0.06) 80%,
-      transparent 100%
-    );
   }
 </style>

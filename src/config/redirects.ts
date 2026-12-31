@@ -10,6 +10,7 @@
 export const siteRedirects: Record<string, string> = {
     '/docs/': '/',
     '/2024-learning-roadmap/': '/archive/2024/2024-learning-roadmap/',
+    '/en/2024-learning-roadmap/': '/en/archive/2024/2024-learning-roadmap/',
     '/2025/感知/': '/archive/2025/sensing/',
     '/2025/感知/激光雷达/': '/archive/2025/sensing/激光雷达/',
     '/2025/感知/摄像头/': '/archive/2025/sensing/摄像头/',

@@ -22,7 +22,6 @@ interface ContributorIdentity {
     name: string
     handle: string
     avatar: string
-    fallbackAvatar: string
     github: string
 }
 
@@ -31,21 +30,18 @@ const identities: ContributorIdentity[] = [
         name: 'Kerwin',
         handle: 'zhangjszs',
         avatar: '/assets/avatars/kerwin.jpg',
-        fallbackAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=zhangjszs&backgroundColor=transparent',
         github: 'https://github.com/zhangjszs',
     },
     {
         name: 'NekoRectifier',
         handle: 'nekorect',
         avatar: '/assets/avatars/nekorect.jpg',
-        fallbackAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=nekorect&backgroundColor=transparent',
         github: 'https://github.com/nekorect',
     },
     {
         name: 'wsy-huat',
         handle: 'wsyhuat',
         avatar: '/assets/avatars/wsyhuat.jpg',
-        fallbackAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=wsyhuat&backgroundColor=transparent',
         github: 'https://github.com/wsyhuat',
     },
 ]
@@ -78,7 +74,6 @@ const contributors = identities.map((identity, index) => ({
                                 decoding="async"
                                 width="88"
                                 height="88"
-                                onerror={`this.onerror=null;this.src='${c.fallbackAvatar}';`}
                             />
                             <div class="avatar-ring" aria-hidden="true" />
                         </div>
@@ -138,6 +133,38 @@ const contributors = identities.map((identity, index) => ({
         </div>
     </div>
 </section>
+
+<script>
+    const AVATAR_FALLBACK_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+        '<rect width="96" height="96" fill="#1e293b"/>' +
+        '<circle cx="48" cy="35" r="16" fill="#60a5fa"/>' +
+        '<path d="M20 88c4-20 16-28 28-28s24 8 28 28" fill="#60a5fa"/>' +
+        '</svg>'
+    const fallbackSvg = `data:image/svg+xml,${encodeURIComponent(AVATAR_FALLBACK_SVG)}`
+
+    function applyAvatarFallback(img: HTMLImageElement): void {
+        if (img.dataset.errorFallback === '1') return
+        img.dataset.errorFallback = '1'
+        const targetSrc = img.dataset.fallbackSrc || fallbackSvg
+        img.src = targetSrc
+    }
+
+    function initContributorAvatars(): void {
+        document.querySelectorAll<HTMLImageElement>('.contributor-avatar').forEach((img) => {
+            if (img.dataset.errorBound !== '1') {
+                img.dataset.errorBound = '1'
+                img.addEventListener('error', () => applyAvatarFallback(img))
+            }
+            if (img.complete && img.naturalWidth === 0) {
+                applyAvatarFallback(img)
+            }
+        })
+    }
+
+    initContributorAvatars()
+    document.addEventListener('astro:page-load', initContributorAvatars)
+</script>
 
 <style>
     .contributors-section {

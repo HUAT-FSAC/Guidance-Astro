@@ -23,7 +23,7 @@ const fetchPriority = getImageFetchPriority(false);
         const groupName = locale === 'en' && group.nameEn ? group.nameEn : group.name;
         return (
             <div class="sponsor-section reveal-upon-scroll">
-                <div class="sponsor-header" style="text-align: center; margin-bottom: 2rem;">
+                <div class="sponsor-header">
                     <h3 class="sponsor-title reveal-upon-scroll" style="transition-delay: 0.1s;">{groupName}</h3>
                     <span class="sponsor-subtitle">SPONSORS</span>
                 </div>
@@ -59,130 +59,138 @@ const fetchPriority = getImageFetchPriority(false);
         position: relative;
         z-index: 2;
         text-align: center;
-        margin: 4rem 0;
+        margin: 0;
+    }
+
+    .sponsor-section + .sponsor-section {
+        margin-top: 3rem;
+    }
+
+    .sponsor-header {
+        text-align: center;
+        margin-bottom: 1.75rem;
     }
 
     .sponsor-title {
         font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-weight: 800;
-        font-size: 2.5rem;
-        color: var(--sl-color-text);
-        display: inline-block;
-        border-bottom: 3px solid var(--sl-color-accent);
-        padding-bottom: 0.5rem;
-        margin: 0 0 0.5rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        color: var(--fs-color-heading);
+        display: block;
+        border: none;
+        padding: 0;
+        margin: 0 0 0.35rem;
     }
 
     .sponsor-subtitle {
         display: block;
-        font-size: 1rem;
-        letter-spacing: 0.2em;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
         text-transform: uppercase;
-        font-weight: 600;
-        color: var(--fs-color-heading);
+        font-weight: 500;
+        color: var(--fs-color-text-dimmed);
     }
 
     .sponsor-grid {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
         justify-content: center;
-        gap: 2rem;
-        align-items: flex-start;
+        gap: 1.5rem;
+        align-items: stretch;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 
     .sponsor-card {
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: flex-start;
         gap: 0.75rem;
-        width: 160px;
+        width: 100%;
+        min-width: 0;
         transition: transform var(--transition-normal);
         position: relative;
     }
-    
+
     .sponsor-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-3px);
     }
 
     .sponsor-image-container {
         width: 100%;
-        height: 100px;
-        /* Logo 容器：始终使用纯白背景以保证各类 logo 的可读性，
-           不随主题变化（深色模式下也需白底衬托彩色/深色 logo） */
+        min-height: 108px;
+        /* Logo 容器：纯白底衬托彩色/深色 logo，内外均不加阴影与灰底框 */
         background: #ffffff;
-        border-radius: var(--radius-sm);
-        padding: 12px;
+        border-radius: 8px;
+        padding: 1.25rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: var(--card-shadow);
-        border: 1px solid var(--fs-border-subtle);
-        transition: all var(--transition-normal);
+        box-shadow: none;
+        border: 1px solid var(--fs-color-border);
+        transition: border-color var(--transition-normal);
         position: relative;
         overflow: hidden;
-    }
-
-    /* 适配浅色模式 */
-    :global([data-theme="light"]) .sponsor-image-container {
-        background: #ffffff;
-        border: 1px solid var(--fs-border-subtle);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        box-sizing: border-box;
     }
 
     .sponsor-logo {
-        max-width: 100%;
-        max-height: 100%;
         width: auto;
-        height: auto;
+        max-width: 180px;
+        height: 72px;
+        max-height: 72px;
+        display: block;
         object-fit: contain;
         filter: none;
         opacity: 1;
+        border: none;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+        margin: 0;
         transition: transform var(--transition-fast);
     }
 
     .sponsor-name {
         font-size: 0.9rem;
-        color: var(--fs-color-text-dimmed);
-        font-weight: 600;
-        line-height: 1.3;
+        color: var(--fs-color-text);
+        font-weight: 500;
+        line-height: 1.4;
         text-align: center;
         transition: color var(--transition-fast);
         font-family: 'Space Grotesk', system-ui, sans-serif;
     }
 
     .sponsor-card:hover .sponsor-image-container {
-        box-shadow: var(--card-shadow-hover), 0 0 20px var(--fs-accent-glow);
+        box-shadow: none;
         border-color: var(--sl-color-accent);
     }
-    
+
     .sponsor-card:hover .sponsor-logo {
-        transform: scale(1.05);
-    }
-    
-    .sponsor-card:hover .sponsor-name {
-        color: var(--sl-color-white);
-    }
-    
-    :global([data-theme="light"]) .sponsor-card:hover .sponsor-name {
-        color: var(--sl-color-accent);
+        transform: scale(1.03);
     }
 
-    @media (max-width: 768px) {
+    .sponsor-card:hover .sponsor-name {
+        color: var(--fs-color-heading);
+    }
+
+    @media (max-width: 640px) {
         .sponsor-grid {
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.25rem;
         }
 
-        .sponsor-card {
-            width: 130px;
+        .sponsor-logo {
+            max-width: 130px;
+            height: 56px;
         }
 
         .sponsor-image-container {
-            height: 80px;
-            padding: 10px;
-        }
-        
-        .sponsor-name {
-            font-size: 0.85rem;
+            min-height: 96px;
+            padding: 1rem;
         }
     }
 </style>

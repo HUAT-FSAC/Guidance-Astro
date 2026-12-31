@@ -70,7 +70,7 @@ const formatSpecValue = (value: string): string =>
 
 <section class="seasons-section reveal-upon-scroll" role="region" aria-label={labels.label}>
     <div class="seasons-header">
-        <span class="seasons-label">{labels.label}</span>
+        <h2 class="seasons-label">{labels.label}</h2>
         <span class="seasons-subtitle">{labels.subtitle}</span>
     </div>
 
@@ -81,12 +81,7 @@ const formatSpecValue = (value: string): string =>
         aria-roledescription="carousel"
         aria-label={t.seasons.carouselLabel}
     >
-        {/* 左箭头 */}
-        <button class="seasons-arrow seasons-arrow--left" data-arrow="prev" aria-label={t.seasons.previous}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-
-        {/* 轨道 */}
+        {/* 轨道：每张 slide 内含左侧车图与右侧参数面板，切换时整体同步更新 */}
         <div class="seasons-track" aria-live="polite" aria-atomic="true">
             {seasons.map((season, index) => (
                 <div
@@ -109,7 +104,9 @@ const formatSpecValue = (value: string): string =>
                             />
                             <span class="seasons-year" aria-hidden="true">{season.year}</span>
                         </div>
-                        <div class="seasons-img seasons-img--right">
+                        <div
+                            class={`seasons-img seasons-img--right ${season.specs && season.specs.length > 0 ? 'seasons-img--specs' : ''}`}
+                        >
                             {season.specs && season.specs.length > 0 ? (
                                 <div class="seasons-specs">
                                     <table class="seasons-specs-table">
@@ -172,20 +169,23 @@ const formatSpecValue = (value: string): string =>
             ))}
         </div>
 
-        {/* 右箭头 */}
-        <button class="seasons-arrow seasons-arrow--right" data-arrow="next" aria-label={t.seasons.next}>
+        {/* 左右切换箭头：覆盖在轮播内部两侧，不撑出水平滚动 */}
+        <button type="button" class="seasons-arrow seasons-arrow--left" data-arrow="prev" aria-label={t.seasons.previous}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="seasons-arrow seasons-arrow--right" data-arrow="next" aria-label={t.seasons.next}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
 
         {/* 指示器 */}
-        <div class="seasons-dots" role="tablist" aria-label={t.seasons.navigation}>
+        <div class="seasons-dots" role="group" aria-label={t.seasons.navigation}>
             {seasons.map((_, index) => (
                 <button
+                    type="button"
                     class={`seasons-dot ${index === 0 ? 'is-active' : ''}`}
                     data-dot={index}
-                    role="tab"
                     aria-label={dotLabel(index)}
-                    aria-selected={index === 0 ? 'true' : 'false'}
+                    aria-current={index === 0 ? 'true' : 'false'}
                 ></button>
             ))}
         </div>
@@ -196,49 +196,54 @@ const formatSpecValue = (value: string): string =>
     .seasons-section {
         position: relative;
         z-index: 2;
-        padding: 5rem 0;
-        width: 100vw;
-        margin-left: calc(-50vw + 50%);
-        background: var(--fs-bg-base);
+        width: 100%;
+        max-width: 100%;
+        padding: 2rem 0 1rem;
+        background: transparent;
     }
 
     .seasons-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         text-align: center;
-        margin-bottom: 4rem;
+        gap: 0.5rem;
+        margin: 0 0 2.5rem 0;
     }
 
     .seasons-label {
-        display: inline-block;
-        font-size: 3rem;
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: none;
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
         font-weight: 800;
         color: var(--fs-color-heading);
         line-height: 1.2;
-        border-bottom: 3px solid var(--sl-color-accent);
-        padding-bottom: 0.5rem;
     }
 
     .seasons-subtitle {
         display: block;
-        margin-top: 0.75rem;
-        font-size: 1rem;
-        letter-spacing: 0.2em;
+        margin: 0;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
         text-transform: uppercase;
-        font-weight: 600;
-        color: var(--fs-color-heading);
+        font-weight: 500;
+        color: var(--fs-color-text-dimmed);
     }
 
     .seasons-carousel {
         position: relative;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
+        width: 100%;
+        max-width: 100%;
     }
 
     .seasons-track {
         position: relative;
         width: 100%;
+        max-width: 100%;
         overflow: hidden;
-        border-radius: 4px;
+        border-radius: 8px;
         background: transparent;
     }
 
@@ -252,28 +257,38 @@ const formatSpecValue = (value: string): string =>
     }
 
     @keyframes fadeSlide {
-        from { opacity: 0; transform: scale(0.98); }
-        to { opacity: 1; transform: scale(1); }
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
 
     .seasons-pair {
         display: grid;
         grid-template-columns: 1.1fr 1fr;
-        gap: 2.5rem;
-        padding: 0 4rem;
-        align-items: start;
+        gap: 1.5rem;
+        padding: 0 3.5rem;
+        align-items: center;
     }
 
     .seasons-img {
         position: relative;
-        border-radius: 4px;
+        border-radius: 8px;
         overflow: hidden;
-        background: #fff;
-        border: 1px solid #e5e7eb;
+        background: var(--fs-bg-base);
+        border: 1px solid var(--fs-color-border);
     }
 
     .seasons-img--left {
         aspect-ratio: 16 / 10;
+    }
+
+    .seasons-img--right {
+        aspect-ratio: 16 / 10;
+    }
+
+    .seasons-img--specs {
+        aspect-ratio: auto;
+        background: var(--fs-bg-elevated);
+        border: 1px solid var(--fs-color-border);
     }
 
     .seasons-img img {
@@ -293,12 +308,13 @@ const formatSpecValue = (value: string): string =>
         position: absolute;
         top: 1rem;
         left: 1rem;
-        background: var(--sl-color-accent);
-        color: var(--fs-color-on-image);
+        background: color-mix(in srgb, var(--sl-color-accent) 60%, #0b1120);
+        color: var(--fs-color-on-accent);
         font-size: 0.85rem;
         font-weight: 700;
         padding: 0.3rem 0.8rem;
         letter-spacing: 1px;
+        border-radius: 4px;
     }
 
     .seasons-tag {
@@ -310,31 +326,32 @@ const formatSpecValue = (value: string): string =>
         font-weight: 600;
         letter-spacing: 2px;
         text-transform: uppercase;
-        background: rgba(0,0,0,0.4);
+        background: rgba(0, 0, 0, 0.6);
         padding: 0.2rem 0.6rem;
-        backdrop-filter: blur(4px);
+        border-radius: 4px;
     }
 
     .seasons-specs {
         width: 100%;
-        height: 100%;
         display: flex;
-        align-items: stretch;
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 4px;
+        align-items: center;
+        background: transparent;
         padding: 1.25rem;
         box-sizing: border-box;
     }
 
     .seasons-specs-table {
+        display: table;
+        overflow: visible;
         width: 100%;
         border-collapse: collapse;
+        table-layout: auto;
         font-size: 0.9rem;
+        background: transparent;
     }
 
     .seasons-specs-row {
-        border-bottom: 1px solid #f3f4f6;
+        border-bottom: 1px solid var(--fs-color-border);
         transition: background-color var(--transition-fast);
     }
 
@@ -344,24 +361,35 @@ const formatSpecValue = (value: string): string =>
 
     @media (hover: hover) and (pointer: fine) {
         .seasons-specs-row:hover {
-            background-color: #f9fafb;
+            background-color: var(--fs-color-surface-hover);
         }
     }
 
     .seasons-specs-th {
         text-align: left;
         font-weight: 600;
-        color: #374151;
+        color: var(--fs-color-text-muted);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--fs-color-border);
         padding: 0.7rem 0.9rem;
-        white-space: nowrap;
         width: 1%;
     }
 
     .seasons-specs-td {
         text-align: left;
-        color: #6b7280;
+        color: var(--fs-color-text);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--fs-color-border);
         padding: 0.7rem 0.9rem;
         width: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .seasons-specs-row:last-child .seasons-specs-th,
+    .seasons-specs-row:last-child .seasons-specs-td {
+        border-bottom: none;
     }
 
     .seasons-specs-td--full {
@@ -373,137 +401,172 @@ const formatSpecValue = (value: string): string =>
         background: transparent;
     }
 
-    /* 箭头 */
+    /* 箭头：44x44 触控尺寸，内嵌在轮播左右两侧 */
     .seasons-arrow {
-        flex-shrink: 0;
-        width: 48px;
-        height: 48px;
+        position: absolute;
+        top: calc(50% - 18px);
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: var(--fs-color-overlay-soft);
-        color: var(--fs-color-on-image);
+        border: 1px solid var(--fs-color-border-strong);
+        background: var(--fs-bg-elevated);
+        color: var(--fs-color-heading);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform var(--transition-fast), background var(--transition-fast);
-        backdrop-filter: blur(8px);
+        padding: 0;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+        transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .seasons-arrow--left {
+        left: 0.75rem;
+    }
+
+    .seasons-arrow--right {
+        right: 0.75rem;
     }
 
     /* 触摸设备不显示 hover 效果 */
     @media (hover: hover) and (pointer: fine) {
         .seasons-arrow:hover {
-            background: var(--sl-color-accent);
+            background-color: var(--sl-color-accent);
             border-color: var(--sl-color-accent);
-            transform: scale(1.08);
+            color: var(--fs-color-on-accent);
+            transform: translateY(-50%) scale(1.06);
         }
     }
 
     .seasons-arrow:active {
-        transform: scale(0.97);
+        transform: translateY(-50%) scale(0.96);
     }
 
     /* 指示器 */
     .seasons-dots {
-        position: absolute;
-        bottom: -2rem;
-        left: 50%;
-        transform: translateX(-50%);
         display: flex;
-        gap: 0.5rem;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
     }
 
     .seasons-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        border: 1px solid rgba(255,255,255,0.3);
-        background: transparent;
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        border: none;
+        background: var(--fs-color-text-dimmed);
+        opacity: 0.4;
         cursor: pointer;
-        transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+        transition: transform var(--transition-fast), background-color var(--transition-fast), opacity var(--transition-fast);
         padding: 0;
     }
 
-    .seasons-dot.is-active {
+    .seasons-dot.is-active,
+    .seasons-dot[aria-current='true'] {
         background: var(--sl-color-accent);
-        border-color: var(--sl-color-accent);
+        opacity: 1;
         transform: scale(1.2);
     }
 
     @media (hover: hover) and (pointer: fine) {
         .seasons-dot:hover {
-            border-color: var(--sl-color-accent);
-            transform: scale(1.1);
+            opacity: 0.85;
+        }
+
+        .seasons-dot.is-active:hover {
+            opacity: 1;
         }
     }
 
-    @media (max-width: 768px) {
-        .seasons-section {
-            padding: 3rem 1rem 5rem;
-        }
-
-        .seasons-label {
-            font-size: 2rem;
-        }
-
+    @media (max-width: 960px) {
         .seasons-pair {
             grid-template-columns: 1fr;
             gap: 1.25rem;
-            padding: 0 1rem;
+            padding: 0 3rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .seasons-section {
+            padding: 1.5rem 0 0.5rem;
+        }
+
+        .seasons-pair {
+            padding: 0;
+            gap: 1rem;
+        }
+
+        .seasons-arrow--left {
+            left: 0.5rem;
+        }
+
+        .seasons-arrow--right {
+            right: 0.5rem;
         }
 
         .seasons-specs {
-            padding: 1rem;
+            padding: 0.85rem;
         }
 
         .seasons-specs-th,
         .seasons-specs-td {
-            padding: 0.5rem 0.6rem;
+            padding: 0.5rem 0.45rem;
             font-size: 0.8rem;
-        }
-
-        .seasons-arrow {
-            width: 40px;
-            height: 40px;
-        }
-
-        .seasons-arrow svg {
-            width: 18px;
-            height: 18px;
         }
     }
 </style>
 
 <script>
-    document.addEventListener('astro:page-load', () => {
+    const seasonsCleanupMap = new Map<HTMLElement, () => void>();
+
+    function initSeasonsCarousels() {
         document.querySelectorAll<HTMLElement>('[data-seasons-carousel]').forEach((carousel) => {
-            const slides = carousel.querySelectorAll<HTMLElement>('[data-index]');
-            const dots = carousel.querySelectorAll<HTMLElement>('[data-dot]');
-            const prevBtn = carousel.querySelector<HTMLElement>('[data-arrow="prev"]');
-            const nextBtn = carousel.querySelector<HTMLElement>('[data-arrow="next"]');
-            let current = 0;
+            if (seasonsCleanupMap.has(carousel)) return;
+            const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-index]'));
+            const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+            const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-arrow="prev"]');
+            const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-arrow="next"]');
+            if (!slides.length) return;
+
+            let current = slides.findIndex((slide) => slide.classList.contains('is-active'));
+            if (current < 0) current = 0;
 
             function goTo(index: number) {
-                slides[current].classList.remove('is-active');
-                slides[current].setAttribute('aria-hidden', 'true');
-                dots[current].classList.remove('is-active');
-                dots[current].setAttribute('aria-selected', 'false');
-                current = (index + slides.length) % slides.length;
-                slides[current].classList.add('is-active');
-                slides[current].removeAttribute('aria-hidden');
-                dots[current].classList.add('is-active');
-                dots[current].setAttribute('aria-selected', 'true');
+                if (!slides.length) return;
+                current = ((index % slides.length) + slides.length) % slides.length;
+                slides.forEach((slide, i) => {
+                    const active = i === current;
+                    slide.classList.toggle('is-active', active);
+                    if (active) {
+                        slide.removeAttribute('aria-hidden');
+                    } else {
+                        slide.setAttribute('aria-hidden', 'true');
+                    }
+                });
+                dots.forEach((dot, i) => {
+                    const active = i === current;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-current', active ? 'true' : 'false');
+                });
             }
 
-            prevBtn?.addEventListener('click', () => goTo(current - 1));
-            nextBtn?.addEventListener('click', () => goTo(current + 1));
-            dots.forEach((dot) => {
-                dot.addEventListener('click', () => {
-                    goTo(Number(dot.getAttribute('data-dot')));
-                });
+            const onPrev = () => goTo(current - 1);
+            const onNext = () => goTo(current + 1);
+            prevBtn?.addEventListener('click', onPrev);
+            nextBtn?.addEventListener('click', onNext);
+
+            const dotHandlers = dots.map((dot) => {
+                const handler = () => goTo(Number(dot.getAttribute('data-dot') ?? 0));
+                dot.addEventListener('click', handler);
+                return { dot, handler };
             });
 
-            carousel.addEventListener('keydown', (event: KeyboardEvent) => {
+            const onKeydown = (event: KeyboardEvent) => {
                 if (event.key === 'ArrowLeft') {
                     event.preventDefault();
                     goTo(current - 1);
@@ -517,8 +580,26 @@ const formatSpecValue = (value: string): string =>
                     event.preventDefault();
                     goTo(slides.length - 1);
                 }
-            });
+            };
+            carousel.addEventListener('keydown', onKeydown);
             if (!carousel.hasAttribute('tabindex')) carousel.setAttribute('tabindex', '0');
+
+            seasonsCleanupMap.set(carousel, () => {
+                prevBtn?.removeEventListener('click', onPrev);
+                nextBtn?.removeEventListener('click', onNext);
+                dotHandlers.forEach(({ dot, handler }) => dot.removeEventListener('click', handler));
+                carousel.removeEventListener('keydown', onKeydown);
+                seasonsCleanupMap.delete(carousel);
+            });
         });
-    });
+    }
+
+    function cleanupSeasonsCarousels() {
+        seasonsCleanupMap.forEach((cleanup) => cleanup());
+        seasonsCleanupMap.clear();
+    }
+
+    initSeasonsCarousels();
+    document.addEventListener('astro:page-load', initSeasonsCarousels);
+    document.addEventListener('astro:before-swap', cleanupSeasonsCarousels);
 </script>

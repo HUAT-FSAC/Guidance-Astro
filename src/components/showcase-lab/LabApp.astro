@@ -7,7 +7,7 @@ import LabTelemetry from './LabTelemetry.astro'
 import LabReplayBar from './LabReplayBar.astro'
 import LabTools from './LabTools.astro'
 import { brandMetadata } from '../../config/brand-metadata'
-import { getTranslations } from '../../utils/i18n'
+import { getLocaleFromPath, getTranslations } from '../../utils/i18n'
 import {
     getLocalizedShowcaseReplaySnapshot,
     getLocalizedShowcaseScenarios,
@@ -23,13 +23,14 @@ import {
 } from '../../utils/showcase-lab'
 import '../../styles/critical.css'
 import '../../styles/docs-global.css'
+import '../../styles/fonts.css'
 import '../../styles/showcase-lab.css'
 
 interface Props {
     locale?: ShowcaseLocale
 }
 
-const { locale = 'zh' } = Astro.props
+const { locale = getLocaleFromPath(Astro.url.pathname) } = Astro.props
 const ui = showcaseUiLabels[locale]
 const { description } = getTranslations(locale).showcaseLab
 const language = locale === 'en' ? 'en' : 'zh-CN'
@@ -59,6 +60,7 @@ const teamHref = locale === 'en' ? '/en/team/' : '/team/'
 const carsHref = locale === 'en' ? '/en/cars/' : '/cars/'
 const docsHref = locale === 'en' ? '/en/docs-center/' : '/docs-center/'
 const joinHref = locale === 'en' ? '/en/join/' : '/join/'
+const brandTitle = locale === 'en' ? 'HUAT FSAC Driverless Team' : '东风 HUAT 无人驾驶车队'
 ---
 
 <!DOCTYPE html>
@@ -83,12 +85,6 @@ const joinHref = locale === 'en' ? '/en/join/' : '/join/'
         <meta property="og:image:height" content={brandMetadata.imageHeight} />
         <meta property="og:image:alt" content={brandMetadata.imageAlt[locale]} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        />
         <script is:inline>
             ;(function () {
                 try {
@@ -128,7 +124,7 @@ const joinHref = locale === 'en' ? '/en/join/' : '/join/'
                             decoding="async"
                         />
                     </picture>
-                    <span>东风 HUAT 无人驾驶车队</span>
+                    <span>{brandTitle}</span>
                 </a>
                 <nav class="lab-site-nav" aria-label="Site">
                     <a href={homeHref}>{locale === 'en' ? 'Home' : '首页'}</a>

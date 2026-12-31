@@ -23,7 +23,7 @@ const lightbox = t.docs.lightbox
         </svg>
     </button>
     <div class="lightbox-content">
-        <img class="lightbox-image" src="" alt="" />
+        <img class="lightbox-image" alt="" />
         <p class="lightbox-caption"></p>
     </div>
 </div>
@@ -320,7 +320,7 @@ const lightbox = t.docs.lightbox
     }
 
     /* 加载动画 */
-    .lightbox-image[src=""] {
+    .lightbox-image:not([src]) {
         opacity: 0;
     }
 

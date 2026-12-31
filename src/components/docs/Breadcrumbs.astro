@@ -4,8 +4,9 @@
  * 显示当前页面的层级路径
  * 标签均按当前 locale 从 `src/content/i18n/{zh,en}.json` 的 `docs.breadcrumbs` 取词（#203 / D-016）
  */
-import type { Locale } from '../../utils/i18n'
-import { getLocaleFromPath, getTranslations, localeNames } from '../../utils/i18n'
+import { getCollection } from 'astro:content';
+import type { Locale } from '../../utils/i18n';
+import { getLocaleFromPath, getTranslations } from '../../utils/i18n';
 
 interface BreadcrumbItem {
     label: string;
@@ -19,52 +20,101 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const locale: Locale = getLocaleFromPath(Astro.url.pathname);
+const pathname = Astro.url.pathname;
+const locale: Locale = getLocaleFromPath(pathname);
+const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
 const translations = getTranslations(locale);
 const { ariaLabel, paths } = translations.docs.breadcrumbs;
 
 // 路径映射（美化显示名称）：键为 URL 路径片段，值随 locale 变化
 const pathLabels: Record<string, string> = paths;
 
+const CJK_PATTERN = /[\u4e00-\u9fff]/;
+const REDIRECT_STUB_PATTERN = /<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b/i;
+
+/** 归一化路径：URL 解码并去尾斜杠（根路径保留 `/`），保证编码/未编码一致比较 */
+function norm(p: string): string {
+    let decoded = p;
+    try {
+        decoded = decodeURIComponent(p);
+    } catch {
+        // 非法转义时按原串比较
+    }
+    return decoded.replace(/\/+$/, '') || '/';
+}
+
+// 真实存在、非草稿、非跳转桩的文档路由集合。
+// docsLoader 的 entry.id 已逐段 github-slug 并折叠结尾 /index（根 index.mdx 的 id 为 'index'）。
+const docsEntries = await getCollection('docs');
+const validRoutes = new Set<string>([norm('/'), norm('/en/')]);
+for (const entry of docsEntries) {
+    if (entry.data.draft) continue;
+    if (entry.body && REDIRECT_STUB_PATTERN.test(entry.body)) continue;
+    const routeId = entry.id.replace(/\/index$/, '');
+    validRoutes.add(norm(routeId === 'index' || routeId === '' ? '/' : `/${routeId}/`));
+}
+
+function isKnownRoute(href: string): boolean {
+    return validRoutes.has(norm(href));
+}
+
+function humanizeSegment(segment: string): string {
+    return segment
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b[a-z]/g, (ch) => ch.toUpperCase())
+        .trim();
+}
+
 // 从 URL 解析面包屑
-function parseBreadcrumbs(pathname: string): BreadcrumbItem[] {
-    const segments = pathname.split('/').filter(Boolean);
-    const breadcrumbs: BreadcrumbItem[] = [
-        { label: translations.nav.home, href: '/' }
-    ];
-    
+function parseBreadcrumbs(currentPathname: string): BreadcrumbItem[] {
+    const segments = currentPathname.split('/').filter(Boolean);
+    const homeHref = isEnglish ? '/en/' : '/';
+    const homeLabel = isEnglish ? getTranslations('en').nav.home : translations.nav.home;
+    const breadcrumbs: BreadcrumbItem[] = [{ label: homeLabel, href: homeHref }];
+
     let currentPath = '';
-    
+
     for (let i = 0; i < segments.length; i++) {
         const segment = segments[i];
         currentPath += `/${segment}`;
-        
+
+        // 首段语言前缀已由 Home 项承载（英文页指向 /en/），跳过冗余的 “English / 中文” 中间层
+        if (i === 0 && (segment === 'en' || segment === 'zh' || segment === 'root')) {
+            continue;
+        }
+
         // 解码 URL 编码的中文
         const decodedSegment = decodeURIComponent(segment);
-        
-        // 优先使用路径映射中的标签
-        let label = pathLabels[decodedSegment] || pathLabels[segment] || decodedSegment;
-        
-        // 处理特殊情况
-        if (segment === 'en') {
-            label = localeNames.en;
-        } else if (segment === 'zh' || segment === 'root') {
-            label = localeNames.zh;
+
+        // 优先使用路径映射中的标签，缺省回退为可读片段
+        let label =
+            pathLabels[decodedSegment] ||
+            pathLabels[segment] ||
+            humanizeSegment(decodedSegment) ||
+            decodedSegment;
+
+        // 英文页面包屑不得出现中文：回退标签若含中文则只保留非中文片段
+        if (isEnglish && CJK_PATTERN.test(label)) {
+            const nonCjkLabel = label
+                .replace(/[\u4e00-\u9fff]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            label = nonCjkLabel || 'Section';
         }
-        
+
         const isLast = i === segments.length - 1;
-        
+
         breadcrumbs.push({
             label,
             href: currentPath + '/',
             current: isLast
         });
     }
-    
+
     return breadcrumbs;
 }
 
-const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
+const breadcrumbs = items || parseBreadcrumbs(pathname);
 ---
 
 {breadcrumbs.length > 1 && (
@@ -83,7 +133,7 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
                         <span class="breadcrumbs-current" aria-current="page">
                             {item.label}
                         </span>
-                    ) : (
+                    ) : isKnownRoute(item.href) ? (
                         <a href={item.href} class="breadcrumbs-link">
                             {index === 0 && (
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,6 +143,10 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
                             )}
                             <span>{item.label}</span>
                         </a>
+                    ) : (
+                        <span class="breadcrumbs-link breadcrumbs-link--plain">
+                            <span>{item.label}</span>
+                        </span>
                     )}
                 </li>
             ))}
@@ -156,7 +210,20 @@ const breadcrumbs = items || parseBreadcrumbs(Astro.url.pathname);
     :global([data-theme="light"]) .breadcrumbs-link:hover {
         background: rgba(0, 0, 0, 0.03);
     }
-    
+
+    .breadcrumbs-link--plain {
+        color: var(--sl-color-gray-3);
+        cursor: default;
+        text-decoration: none;
+        opacity: 0.8;
+    }
+
+    .breadcrumbs-link--plain:hover {
+        color: var(--sl-color-gray-3);
+        background: transparent;
+        opacity: 0.8;
+    }
+
     .breadcrumbs-current {
         color: var(--sl-color-accent);
         font-weight: 600;

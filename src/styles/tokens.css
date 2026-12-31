@@ -24,6 +24,9 @@
  */
 
 :root {
+    /* 统一导航栏高度：桌面 72px / 移动 64px，与 Header logo 尺寸协调 */
+    --sl-nav-height: 4.5rem;
+
     /* ==================== 基础调色板（深色为默认） ==================== */
     --fs-bg-base: #030303;
     --fs-bg-surface: #0a0a0c;
@@ -147,4 +150,10 @@
     /* 亮色下正文链接要更深：accent #3b82f6 在白底对比度只有约 3:1，达不到 4.5:1 */
     --fs-prose-link: #2563eb;
     --fs-prose-link-hover: #1d4ed8;
+}
+
+@media (max-width: 50rem) {
+    :root {
+        --sl-nav-height: 4rem;
+    }
 }

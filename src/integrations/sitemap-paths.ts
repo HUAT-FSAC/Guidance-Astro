@@ -141,9 +141,17 @@ export function pageFilePathToSitePath(filePath: string): string | null {
     return toSitePath(collapseIndex(segments))
 }
 
+/** 内容页源码是否为 meta refresh 跳转桩（`<meta http-equiv="refresh">`，不依赖属性顺序） */
+const CONTENT_REDIRECT_STUB_PATTERN = /<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b/i
+
 /** 页面源码是否为跳转桩 */
 export function isRedirectStub(source: string): boolean {
     return REDIRECT_STUB_PATTERN.test(source)
+}
+
+/** Markdown/MDX 内容源码是否为 meta refresh 跳转桩（不产生独立可索引正文） */
+export function isContentRedirectStub(source: string): boolean {
+    return CONTENT_REDIRECT_STUB_PATTERN.test(source)
 }
 
 /** 页面源码是否声明了 noindex */
@@ -151,16 +159,25 @@ export function isNoIndexPage(source: string): boolean {
     return NOINDEX_PATTERN.test(source)
 }
 
-/** 收集 `src/content/docs` 下应进入 sitemap 的站点路径（去重、排序） */
+/** frontmatter 顶层显式声明 `draft: true`（仅看 frontmatter 块，不误判正文示例） */
+function sourceIsDraft(source: string): boolean {
+    const block = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(source)?.[1]
+    if (!block) return false
+    return block.split(/\r?\n/).some((line) => /^draft:\s*true\s*(?:#.*)?$/.test(line))
+}
+
+/** 收集 `src/content/docs` 下应进入 sitemap 的站点路径（剔除草稿与跳转桩，去重、排序） */
 export function collectContentPagePaths(contentDir: string): string[] {
     const paths = listFiles(contentDir)
-        .filter((file) => {
-            const path = docFilePathToSitePath(file)
-            if (!path || !newsArticleLocale(path.slice(1, -1))) return true
-            return !newsSourceIsDraft(readFileSync(join(contentDir, file), 'utf8'))
+        .map((file) => ({ file, path: docFilePathToSitePath(file) }))
+        .filter((entry): entry is { file: string; path: string } => entry.path !== null)
+        .filter(({ file, path }) => {
+            const source = readFileSync(join(contentDir, file), 'utf8')
+            if (isContentRedirectStub(source) || sourceIsDraft(source)) return false
+            if (!newsArticleLocale(path.slice(1, -1))) return true
+            return !newsSourceIsDraft(source)
         })
-        .map((file) => docFilePathToSitePath(file))
-        .filter((path): path is string => path !== null)
+        .map(({ path }) => path)
     return Array.from(new Set(paths)).sort()
 }
 

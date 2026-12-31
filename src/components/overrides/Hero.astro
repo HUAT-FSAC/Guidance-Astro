@@ -1,4 +1,9 @@
 ---
-// 覆盖 Starlight 默认 Hero，首页已使用自定义 Hero.astro (home/sections/Hero.astro) 提供唯一 h1
-// 此处返回空，避免 Starlight 的空 <h1 id="_top"> 导致多 h1 与空 h1
+import Default from '@astrojs/starlight/components/Hero.astro'
+import { isHomePath } from '../../utils/navigation'
+
+// 首页在 MDX 中使用自定义 Hero.astro（自带 h1），因此首页不渲染 Starlight Hero。
+// 非首页的 splash 页面（如 /archive/2025/）仍需默认 Hero，否则会整块丢失 h1 主标题。
 ---
+
+{!isHomePath(Astro.url.pathname) && <Default {...Astro.props} />}

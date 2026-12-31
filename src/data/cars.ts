@@ -54,7 +54,7 @@ export const carsData: CarData[] = [
         name: 'AST-2024',
         nickname: '追风',
         description: '融合多传感器感知与 MPC 轨迹跟踪控制，实现复杂赛道全状态自主驾驶。',
-        image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1200&auto=format&fit=crop',
+        image: '/assets/2024-car.webp',
         tags: ['激光雷达融合', 'MPC 控制', 'Jetson AGX Orin', '四轮电驱'],
         specs: [
             { label: '整车质量', value: '210', unit: 'kg' },
@@ -100,7 +100,7 @@ export const carsData: CarData[] = [
         name: 'AST-2023',
         nickname: '疾风',
         description: '优化感知算法与路径规划策略，完成所有动态赛事项目。',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop',
+        image: '/assets/2023-car.webp',
         tags: ['点云处理', 'ROS2', 'PID 控制', '四轮独立驱动'],
         specs: [
             { label: '整车质量', value: '225', unit: 'kg' },
@@ -141,7 +141,7 @@ export const carsData: CarData[] = [
         name: 'AST-2022',
         nickname: '破风',
         description: '首次实现完全自主驾驶，完成所有动态项目，里程碑赛季。',
-        image: 'https://images.unsplash.com/photo-1611186871348-b1499e27f5e4?w=1200&auto=format&fit=crop',
+        image: '/assets/2022-1440.webp',
         tags: ['完全自主驾驶', '激光雷达', 'SLAM', '里程碑'],
         specs: [
             { label: '整车质量', value: '240', unit: 'kg' },
@@ -177,7 +177,7 @@ export const carsData: CarData[] = [
         name: 'AST-2021',
         nickname: '逐风',
         description: '引入激光雷达感知系统，搭建第一套完整感知算法链路。',
-        image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1200&auto=format&fit=crop',
+        image: '/assets/2021.webp',
         tags: ['激光雷达首装', '目标检测', 'ROS1', '感知起步'],
         specs: [
             { label: '整车质量', value: '255', unit: 'kg' },
