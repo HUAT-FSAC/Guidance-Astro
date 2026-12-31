@@ -65,7 +65,9 @@ test('SPA 从首页进入子页再回首页后 PageLoader 不遮挡、主按钮�
 
     // 统计数字滚入视口后会真正开始计数，不会永久停留在 0+
     const secondStat = page.locator('.stat-item .value').nth(1)
-    await secondStat.scrollIntoViewIfNeeded()
+    await secondStat.evaluate((el) => {
+        el.scrollIntoView({ behavior: 'instant', block: 'center' })
+    })
     await expect(secondStat).not.toHaveText('0+', { timeout: 10000 })
     const animatedValue = (await secondStat.textContent())?.trim() || ''
     expect(Number.parseInt(animatedValue, 10)).toBeGreaterThan(0)
