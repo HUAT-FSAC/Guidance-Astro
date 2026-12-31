@@ -185,7 +185,10 @@ export function setupReadingProgressLifecycle(
         syncReadingProgress(selector)
     }
 
+    // astro:after-swap 与 moveToLocation(pushState) 在同一同步代码块中执行，早于浏览器通知
+    // 外部（Playwright waitForURL）URL 已变化；在这里绑定可确保 waitForURL 返回时监听已就位。
     document.addEventListener('astro:before-swap', handleBeforeSwap)
+    document.addEventListener('astro:after-swap', handlePageLoad)
     document.addEventListener('astro:page-load', handlePageLoad)
 
     if (document.readyState === 'loading') {
@@ -196,6 +199,7 @@ export function setupReadingProgressLifecycle(
 
     lifecycleTeardown = () => {
         document.removeEventListener('astro:before-swap', handleBeforeSwap)
+        document.removeEventListener('astro:after-swap', handlePageLoad)
         document.removeEventListener('astro:page-load', handlePageLoad)
         document.removeEventListener('DOMContentLoaded', handleDOMContentLoaded)
         cleanupReadingProgress()

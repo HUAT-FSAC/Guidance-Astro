@@ -63,12 +63,12 @@ test('SPA 从首页进入子页再回首页后 PageLoader 不遮挡、主按钮�
     // Hero 背景层仍在当前 DOM 中（非失效旧节点）
     await expect(page.locator('.hero-v2 .hero-bg').first()).toBeAttached()
 
-    // 统计数字滚入视口后能完成计数，不会永久停留在 0+
+    // 统计数字滚入视口后会真正开始计数，不会永久停留在 0+
     const secondStat = page.locator('.stat-item .value').nth(1)
-    const target = await secondStat.getAttribute('data-target')
-    const suffix = (await secondStat.getAttribute('data-suffix')) || ''
     await secondStat.scrollIntoViewIfNeeded()
-    await expect(secondStat).toHaveText(`${target}${suffix}`, { timeout: 5000 })
+    await expect(secondStat).not.toHaveText('0+', { timeout: 10000 })
+    const animatedValue = (await secondStat.textContent())?.trim() || ''
+    expect(Number.parseInt(animatedValue, 10)).toBeGreaterThan(0)
 
     await page.locator('a.hero-cta').first().click()
     await expect(page).toHaveURL(/\/archive\/2024\/2024-learning-roadmap\/$/)

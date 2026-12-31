@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HUAT FSAC 官网体检排错与前端美学升级报告</title>
+<style>
+  :root { --bg:#0b1020; --card:#131c33; --border:rgba(148,163,184,0.16); --text:#e2e8f0; --muted:#94a3b8; --accent:#3b82f6; --accent-strong:#60a5fa; --red:#f87171; --green:#34d399; --amber:#fbbf24; --radius:16px; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; color:var(--text); line-height:1.65; background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.16), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(225,29,72,0.10), transparent 55%), var(--bg); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+  a { color: var(--accent-strong); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .hero { padding: 56px 0 32px; border-bottom: 1px solid var(--border); }
+  .eyebrow { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-strong); font-weight: 600; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 12px 0 16px; letter-spacing: -0.5px; }
+  .lead { color: var(--muted); font-size: 15.5px; max-width: 900px; margin: 0 0 22px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: rgba(19,28,51,0.85); }
+  .badge.ok { color: var(--green); border-color: rgba(52,211,153,0.3); }
+  .badge.warn { color: var(--amber); border-color: rgba(251,191,36,0.3); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; }
+  .btn:hover { background: #2563eb; text-decoration: none; }
+  .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  nav.toc { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(11,16,32,0.88); border-bottom: 1px solid var(--border); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 14px; white-space: nowrap; }
+  nav.toc a { color: var(--muted); font-weight: 500; } nav.toc a:hover { color: var(--text); text-decoration: none; }
+  section { padding: 44px 0 10px; } h2 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); margin: 0 0 22px; font-size: 14.5px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 26px; }
+  .metric { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .metric .num { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--green); font-variant-numeric: tabular-nums; }
+  .metric .delta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .metric .label { font-size: 13px; color: #cbd5e1; margin-top: 8px; font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 16.5px; color: #f8fafc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; } .card ul { padding-left: 18px; } .card li { margin: 6px 0; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  .tag.p0 { background: rgba(248,113,113,0.15); color: var(--red); } .tag.p1 { background: rgba(251,191,36,0.15); color: var(--amber); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: rgba(15,23,42,0.9); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: #cbd5e1; }
+  .pair { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 26px; }
+  .pair-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); } .pair-head h3 { margin: 0; font-size: 18px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; } .col { padding: 16px 20px 20px; } .col + .col { border-left: 1px solid var(--border); }
+  .col-label { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .col.before .col-label { background: rgba(248,113,113,0.14); color: var(--red); } .col.after .col-label { background: rgba(52,211,153,0.14); color: var(--green); }
+  .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in; background: #050914; }
+  .shot:hover { border-color: rgba(96,165,250,0.6); } .note { font-size: 13px; color: var(--muted); margin-top: 11px; }
+  @media (max-width: 860px) { .compare { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--border); } }
+  .table-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; } tr:last-child td { border-bottom: none; }
+  .num-bad { color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; } .num-good { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(3,7,18,0.92); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; } .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 80px rgba(0,0,0,0.6); }
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">HUAT FSAC · Frontend &amp; Aesthetic Audit</div>
+    <h1>车队官网体检排错与前端美学升级报告</h1>
+    <p class="lead">对 HUAT FSAC 官网（Astro 7 + Starlight + Cloudflare Workers SSR）做了一轮完整的代码审计、真实浏览器巡检、视觉与响应式重构，并补充了单元与 E2E 回归测试。本页「修复前」数据来自未修改原始 HEAD（<code>65b6955</code>）的本地生产构建，「修复后」数据来自最终修复代码的本地生产构建，两侧使用完全相同的浏览器脚本与 viewport 采集。</p>
+    <div class="badges">
+      <span class="badge ok">● 代码修复完成</span>
+      <span class="badge ok">● 本地构建与自动化验证全部通过</span>
+      <span class="badge warn">● 未部署线上生产站 huat-fsac.eu.org</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="http://localhost:8787" target="_blank" rel="noopener">打开本地实时预览（localhost:8787） →</a>
+      <a class="btn secondary" href="#compare">查看修复前后对比</a>
+      <a class="btn secondary" href="#metrics-table">查看前后量化指标表</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="num">547</div><div class="label">单元测试全部通过</div><div class="delta">含新增 8 条回归测试</div></div>
+      <div class="metric"><div class="num">82</div><div class="label">Playwright E2E 通过</div><div class="delta">1 skipped（内置探针条件跳过）</div></div>
+      <div class="metric"><div class="num">148 页</div><div class="label">Sitemap 页面逐页爬检</div><div class="delta">全部 HTTP 200</div></div>
+      <div class="metric"><div class="num">0</div><div class="label">JS 运行时错误 + CSP 违规</div><div class="delta">修复前：37 次</div></div>
+      <div class="metric"><div class="num">0</div><div class="label">站内 404 死链目标</div><div class="delta">修复前：9 个</div></div>
+      <div class="metric"><div class="num">23/23</div><div class="label">跳转桩零报错干净跳转</div><div class="delta">修复前：0/23</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#metrics-table">前后量化对比</a>
+    <a href="#issues">真实错误修复清单</a>
+    <a href="#spa">SPA 与交互隐患</a>
+    <a href="#design">美学与体验升级</a>
+    <a href="#compare">截图对比（12 组）</a>
+    <a href="#verify">验证矩阵与发布说明</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="metrics-table">
+    <h2>一、修复前后量化指标对比</h2>
+    <p class="sub">以下每一行都是同一脚本在「基线构建」与「修复后构建」上用真实 Chrome 逐页采集的原始数字。</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th style="width:46%">指标</th><th style="width:27%">修复前（原始 HEAD）</th><th>修复后</th></tr></thead>
+        <tbody>
+          <tr><td>页面 JS 运行时错误（pageerror）</td><td class="num-bad">23 次 / 23 页</td><td class="num-good">0 次 / 0 页</td></tr>
+          <tr><td>CSP 违规拦截报错</td><td class="num-bad">14 次 / 8 页</td><td class="num-good">0 次 / 0 页</td></tr>
+          <tr><td>23 个旧英文跳转桩干净跳转（零报错且跳到目标）</td><td class="num-bad">0 / 23</td><td class="num-good">23 / 23</td></tr>
+          <tr><td>站内 404 死链目标数（全站链接逐一请求核验）</td><td class="num-bad">9 个</td><td class="num-good">0 个</td></tr>
+          <tr><td>h1 数量异常页面（0 个或 2 个）</td><td class="num-bad">3 页</td><td class="num-good">0 页</td></tr>
+          <tr><td>含 &lt;img src=&quot;&quot;&gt; 空 src 的页面</td><td class="num-bad">167 页</td><td class="num-good">0 页</td></tr>
+          <tr><td>含 images.unsplash.com 外链引用/preconnect 的页面</td><td class="num-bad">167 页</td><td class="num-good">0 页</td></tr>
+          <tr><td>直接访问 /archive/ 的 HTTP 状态码</td><td class="num-bad">404</td><td class="num-good">200</td></tr>
+          <tr><td>移动端 390px 点击汉堡后抽屉是否打开</td><td class="num-bad">未打开（点击超时）</td><td class="num-good">打开</td></tr>
+          <tr><td>Sitemap 收录 URL 数（含跳转桩污染）</td><td class="num-bad">169 条</td><td class="num-good">148 条</td></tr>
+          <tr><td>全站横向溢出（overflowX）页面数</td><td class="num-bad">0 页</td><td class="num-good">0 页</td></tr>
+          <tr><td>英文页面面包屑混入中文的页面数</td><td class="num-bad">0 页</td><td class="num-good">0 页</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="issues">
+    <h2>二、已修复的真实线上 / 代码错误</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="tag p0">JS 报错</span>23 个旧英文跳转桩 SyntaxError</h3>
+        <ul>
+          <li>Starlight Markdown 的 smartypants 把桩页面内联 <code>&lt;script&gt;</code> 里的直引号转成中文弯引号 <code>‘’</code>，浏览器直接抛 <code>Invalid or unexpected token</code>。基线实测 23 页全部报 pageerror，0 个能零报错干净跳转。</li>
+          <li>修复：统一改为引用公共静态脚本 <code>/redirect-stub.js</code> + <code>data-redirect-target</code> + <code>data-astro-rerun</code>，符合 CSP 并自动注入 nonce，保留 meta refresh 兜底与 200 自引用 canonical。现在 23/23 零报错跳到正确目标。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag p0">CSP</span>14 次 CSP 违规拦截（8 个页面）</h3>
+        <ul>
+          <li><code>Contributors.astro</code> 内联 <code>onerror</code> 属性触发 <code>script-src-attr</code> 违规；<code>LabApp.astro</code> 外链 Google Fonts 被 <code>style-src</code> 拦截。</li>
+          <li>修复：头像错误兜底改用模块脚本 <code>addEventListener('error')</code> + 内联 SVG data URI；实验室移除 Google Fonts 改自托管 <code>fonts.css</code>，英文页品牌名按语言显示为 HUAT FSAC Driverless Team。</li>
+          <li>同时修复 <code>BilibiliVideo</code> 协议相对 URL（HTTP 下被 frame-src 拦）为显式 <code>https://</code> 并加懒加载。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag p0">死链 / 404</span>9 个站内死链目标（基线逐一请求实测）</h3>
+        <ul>
+          <li>英文首页主 CTA 与移动抽屉指向 <code>/en/2024-learning-roadmap/</code> → 404。已改为直达 <code>/en/archive/2024/2024-learning-roadmap/</code>，中文主 CTA 也直达 <code>/archive/2024/2024-learning-roadmap/</code> 并在 <code>redirects.ts</code> 保留旧路径映射。</li>
+          <li>面包屑指向 <code>/archive/</code>、<code>/en/archive/</code> 及无 index 的中间目录产生 404。已新建 <code>/archive/</code>、<code>/en/archive/</code> 归档落地页，并让非落地页中间层级渲染纯文本 <code>&lt;span&gt;</code> 而非死链。</li>
+          <li>面包屑原始 slug（如 <code>cars</code>）已补中英映射，英文面包屑 Home 指向 <code>/en/</code>、无中文混入。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag p1">SEO / 语义</span>h1 异常、Sitemap 污染、双页脚、空 src</h3>
+        <ul>
+          <li><code>/archive/2025/</code> 和英文版 h1=0（Hero 覆写被置空）→ 非首页恢复 Starlight 默认 Hero，仅首页隐藏。</li>
+          <li><code>/docs-center/contributing/</code> 双 h1 → 删除正文重复的 <code># 内容贡献指南</code>。</li>
+          <li>23 个跳转桩混入 sitemap → <code>sitemap-paths.ts</code> 排除后净化为 148 条真实页面。</li>
+          <li>首页叠双层页脚 → 新增 <code>overrides/Footer.astro</code> 在非首页才渲染 Starlight 默认 Footer；移除灯箱与浮动栏的 <code>src=""</code>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag p1">内容真实性</span>外链 SUV/办公网图冒充赛车</h3>
+        <ul>
+          <li><code>/cars/</code>、首页成就与新闻用 Unsplash 家用 SUV/摩托/办公室图，基线 167 页含 Unsplash 引用/preconnect，加载慢且风格不符（赛车页左侧黑框）。</li>
+          <li>修复：全部换为仓库 <code>public/assets/</code> 下的本地真实赛车与车队照片，去掉 Unsplash preconnect/dns-prefetch，Umami 预连接仅在配置了真实 ID 时注入。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag p1">移动端可用性</span>汉堡按钮点击超时无法打开</h3>
+        <ul>
+          <li>基线实测 390px 下点击汉堡按钮超时失败：原移动栏 fixed 在顶部被 Header 拦截，且白线画在白底隐形、下方多出 60px 黑缝。</li>
+          <li>修复：首页由 <code>Header.astro</code> 统一渲染移动导航，汉堡按钮为深灰线条+浅灰描边、置于 Header 内可正常点击，抽屉与遮罩提升层级（1100/1200）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="spa">
+    <h2>三、SPA 客户端导航与交互隐患修复</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th style="width:22%">模块</th><th style="width:39%">原问题</th><th>修复方案</th></tr></thead>
+        <tbody>
+          <tr><td><code>PageLoader</code></td><td>SPA 换页重新展示全屏遮罩；且 <code>astro:page-load</code> 晚于 URL 和新 DOM 更新，回首页会出现遮罩闪现/盖屏。</td><td><code>astro:before-swap</code> 给新文档根节点写 <code>data-huat-visited="true"</code>，CSS 保证换入首帧即 <code>display:none</code>；E2E 断言 computed display 严格为 <code>none</code>。</td></tr>
+          <tr><td><code>ReadingProgress</code></td><td>内联脚本 SPA 不重执行 + <code>after-preparation</code> 提前清理导致监听器丢失/叠加（#318）。</td><td>由 <code>global-init.ts</code> 统一单次注册幂等生命周期：<code>before-swap</code> 清理、<code>after-swap</code>（与 pushState 同任务，早于外部观察 URL 变化）与 <code>page-load</code> 同步当前 DOM；已有仓库 #318 E2E 测试通过。</td></tr>
+          <tr><td><code>stats-counter</code></td><td>重复初始化先清零又因 <code>dataset.animated</code> 残留跳过动画，卡在 <code>0+</code>。</td><td>仅重置未动画节点；E2E 断言 SPA 回首页滚入视口后统计数字真正离开 <code>0+</code> 开始计数。</td></tr>
+          <tr><td><code>Hero</code> / <code>ImageCarousel</code></td><td>轮播闭包引用换页前的旧 DOM；ImageCarousel 用 ESM 中为 null 的 <code>document.currentScript</code>，圆点不能点击。</td><td>可重入初始化 + <code>page-load</code> 重扫当前节点 + <code>before-swap</code> 清理定时器；圆点改为 <code>button</code> 支持点击、<code>aria-label</code>/<code>aria-current</code>，AboutUs 轮播给 3 张真实照片。</td></tr>
+          <tr><td><code>site-search-element</code></td><td>Pagefind 异步加载期间弹窗重入 / 容器被替换导致重复输入框、写旧节点或焦点丢失。</td><td><code>WeakSet</code> 记录正在渲染的目标去重，<code>openModal</code> 立即打开弹窗并确保容器存在，跟踪 <code>focusInputOnReady</code> 焦点意图。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="design">
+    <h2>四、美学、排版与响应式升级</h2>
+    <div class="grid-2">
+      <div class="card"><h3>导航高度与 Logo 比例归一</h3><p>删除首页 <code>--sl-nav-height: 130px !important</code> 与移动端 60px 补偿 padding，tokens 统一桌面 72px / 移动 64px；Logo 从 72px 收敛到 44px（移动 28px），Logo 与队名间距收紧到 14px，激活态加精致下划线。</p></div>
+      <div class="card"><h3>白底 Header 上的按钮可见性</h3><p>搜索按钮内部 DOM 改用 <code>:global()</code> 精确命中，白底上统一浅灰描边与深灰图标；文档页 Starlight 自带的侧栏按钮也统一为浅灰描边圆角样式。</p></div>
+      <div class="card"><h3>高对比主按钮 .fs-cta-clip</h3><p>透明描边蓝字改为实心 <code>color-mix(in srgb, var(--sl-color-accent) 60%, #0b1120)</code> + 白字，在全部 5 套主题色下对比度 4.86–8.04（≥ WCAG AA 4.5），并通过主题对比度门禁。</p></div>
+      <div class="card"><h3>Fixed 定位与粒子层级</h3><p>正文入场动画从 <code>fadeIn forwards</code> 改为 <code>backwards</code>（并排除固定悬浮组件），消除残留 transform 改变 fixed 包含块的隐患；内容层 z-index 置于粒子画布之上。</p></div>
+      <div class="card"><h3>首页信息架构去重与节奏</h3><p>移除重复的 900px <code>Showcase</code> 横幅（保留 <code>ShowcaseLab</code> 入口卡）；统一各区块 <code>h2 + 英文小标题</code> 样式，清理内联大字号与空 header 占位。</p></div>
+      <div class="card"><h3>区块卡片视觉统一</h3><p>车型参数区改深色自适应卡片与可见箭头/可点圆点；AboutUs 去 8rem 巨距改两栏三图轮播；TeamMembers 去 100vh 大 banner 改紧凑卡片；TeamNews 改紧凑行；Sponsors 去内框放大 logo 并消除分组重名。</p></div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>五、修复前后真实浏览器截图对比</h2>
+    <p class="sub">左侧为未修改 HEAD 构建，右侧为最终修复构建（相同脚本、相同 viewport、相同滚动偏移规则）。点击任意截图可放大查看。</p>
+    <div class="pair">
+      <div class="pair-head"><h3>首页首屏 Hero 与白色 Header（暗色主题）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/hero-dark-before.png" alt="首页首屏 Hero 与白色 Header（暗色主题） - 修复前" loading="lazy" />
+          <div class="note">主按钮是透明底+细蓝边+蓝字，直接压在复杂合影背景上几乎看不清；暗色模式下搜索按钮变成一块突兀的纯黑按钮嵌在白栏里；Header 被撑到约 130px 高、Logo 72px 挤压。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/hero-dark-after.png" alt="首页首屏 Hero 与白色 Header（暗色主题） - 修复后" loading="lazy" />
+          <div class="note">主按钮改为实心高对比深强调底白字（5 套主题色下对比度 4.86–8.04）；搜索按钮在白底上为浅灰描边深灰图标；导航栏统一 72px，Logo 44px 比例协调。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>首页首屏 Hero（亮色主题）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/hero-light-before.png" alt="首页首屏 Hero（亮色主题） - 修复前" loading="lazy" />
+          <div class="note">Hero 写死 100vh 叠加被撑到 130px 的 Header，首屏比例失衡，按钮依旧是低对比透明描边样式。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/hero-light-after.png" alt="首页首屏 Hero（亮色主题） - 修复后" loading="lazy" />
+          <div class="note">Hero 高度精确为 calc(100svh - 导航高度)，按钮实心清晰、视觉焦点集中。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>关于我们区块（AboutUs + 轮播）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/about-before.png" alt="关于我们区块（AboutUs + 轮播） - 修复前" loading="lazy" />
+          <div class="note">段落之间留白松散失衡（8rem 间距）；右侧轮播圆点没有点击切换能力；背景粒子白点直接画在正文文字上。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/about-after.png" alt="关于我们区块（AboutUs + 轮播） - 修复后" loading="lazy" />
+          <div class="note">改为紧凑协调的双栏卡片布局，三张真实车队/赛车照片轮播圆点可点击切换，正文层在粒子画布之上不再被光点干扰。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>首页「关于赛车」车型参数区</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/seasons-before.png" alt="首页「关于赛车」车型参数区 - 修复前" loading="lazy" />
+          <div class="note">暗色页面里右侧突兀一块刺眼纯白色参数表卡片；左右箭头浮在黑底边缘对比微弱，分页圆点几乎看不见。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/seasons-after.png" alt="首页「关于赛车」车型参数区 - 修复后" loading="lazy" />
+          <div class="note">参数卡统一为深色质感卡片与清晰分隔线，箭头与圆点对比度充足、圆点可点击并带无障碍标签，亮暗主题均自适应。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>车队动态区块（TeamNews）与粒子/排版层级</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/news-before.png" alt="车队动态区块（TeamNews）与粒子/排版层级 - 修复前" loading="lazy" />
+          <div class="note">粒子白点与蓝点直接覆盖在新闻卡片与文字上；区块标题偏小单薄；底部「查看更多」按钮为暗蓝细边低对比样式。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/news-after.png" alt="车队动态区块（TeamNews）与粒子/排版层级 - 修复后" loading="lazy" />
+          <div class="note">正文与卡片提升到粒子层上方；标题与全站区块标题节奏统一；新闻行紧凑清晰，查看更多使用高对比实心按钮。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>合作伙伴区块（Sponsors）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/sponsors-before.png" alt="合作伙伴区块（Sponsors） - 修复前" loading="lazy" />
+          <div class="note">外层标题「合作伙伴」与第二分组名「合作伙伴」重名；校徽在白卡里又套一层灰底小阴影框，logo 缩得很小、上下空档巨大。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/sponsors-after.png" alt="合作伙伴区块（Sponsors） - 修复后" loading="lazy" />
+          <div class="note">第二分组更名「院校支持 / Academic Support」消除重名，去掉套娃内框并放大 logo，分组间距收敛。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>赛季归档页 /archive/2025/ 主标题恢复</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/archive-hero-before.png" alt="赛季归档页 /archive/2025/ 主标题恢复 - 修复前" loading="lazy" />
+          <div class="note">全站 3 处 h1 数量异常之一：本页 h1=0！Hero 覆写组件被写死为空，导致页面整块丢失大标题与导语，一进来只剩漂着的「约 1 分钟阅读」徽章和部门导航。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/archive-hero-after.png" alt="赛季归档页 /archive/2025/ 主标题恢复 - 修复后" loading="lazy" />
+          <div class="note">非首页恢复 Starlight 默认 Hero（仅首页隐藏），恢复唯一正确的 h1「2025 赛季文档中心」、副标题与入口按钮。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>归档总入口 /archive/（404 → 200）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/archive-hub-before.png" alt="归档总入口 /archive/（404 → 200） - 修复前" loading="lazy" />
+          <div class="note">面包屑把大量页面指向 /archive/，但该路径返回 HTTP 404（基线实测 9 个 404 死链目标之一）。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/archive-hub-after.png" alt="归档总入口 /archive/（404 → 200） - 修复后" loading="lazy" />
+          <div class="note">新建归档导航落地页，返回 200、h1 唯一，提供按赛季与按技术方向的清晰链接，并纳入 sitemap。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>赛车展示页 /cars/ 面包屑与车型图</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/cars-page-before.png" alt="赛车展示页 /cars/ 面包屑与车型图 - 修复前" loading="lazy" />
+          <div class="note">面包屑直接暴露英文 slug「首页 &gt; cars」；左侧车型图引用 Unsplash 家用 SUV 网图，加载失败时整块是纯黑空框。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/cars-page-after.png" alt="赛车展示页 /cars/ 面包屑与车型图 - 修复后" loading="lazy" />
+          <div class="note">面包屑显示中文「赛车」；车型配图全部换为本地真实方程式赛车照片，16:10 比例正常显示，Tab 支持点击与方向键切换。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>英文首页 /en/ 主 CTA 与 Hero</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/en-home-before.png" alt="英文首页 /en/ 主 CTA 与 Hero - 修复前" loading="lazy" />
+          <div class="note">英文首页主按钮指向 /en/2024-learning-roadmap/（实测 404），移动抽屉也指向同一死链；配图存在外链 Unsplash 办公素材图。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/en-home-after.png" alt="英文首页 /en/ 主 CTA 与 Hero - 修复后" loading="lazy" />
+          <div class="note">主按钮改为直达真实存在的 /en/archive/2024/2024-learning-roadmap/（同时在 redirects.ts 保留旧 URL 兼容映射），配图全部本地化。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>移动端首页（390px，暗色）</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/mobile-home-before.png" alt="移动端首页（390px，暗色） - 修复前" loading="lazy" />
+          <div class="note">汉堡按钮白色线条画在白色 Header 上完全隐形（实测点击超时无法命中！）、搜索图标近乎隐形、Header 下方有一条 60px 黑缝、主按钮蓝字糊在背景上。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/mobile-home-after.png" alt="移动端首页（390px，暗色） - 修复后" loading="lazy" />
+          <div class="note">汉堡按钮为清晰深灰线条+描边、可一键点开抽屉；无 60px 黑缝、无横向滚动，搜索按钮清晰可见，主按钮实心高对比。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pair-head"><h3>移动端导航抽屉交互实测</h3></div>
+      <div class="compare">
+        <div class="col before">
+          <span class="col-label">修复前 Before</span>
+          <img class="shot" src="images/mobile-drawer-before.png" alt="移动端导航抽屉交互实测 - 修复前" loading="lazy" />
+          <div class="note">自动化脚本点击汉堡按钮 3.5s 超时（被上层 Header 拦截指针事件），抽屉完全打不开，两张截图一模一样。</div>
+        </div>
+        <div class="col after">
+          <span class="col-label">修复后 After</span>
+          <img class="shot" src="images/mobile-drawer-after.png" alt="移动端导航抽屉交互实测 - 修复后" loading="lazy" />
+          <div class="note">点击后抽屉正常从右侧滑出（z-index 1200 高于 Header），带遮罩、关闭按钮、干净无 emoji 的文字链接以及中英文切换入口。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2>六、验证矩阵与发布说明</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th style="width:44%">验证项</th><th style="width:14%">结果</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td>pnpm build（生产构建 + Pagefind 索引）</td><td class="num-good">通过</td><td>astro build + Pagefind 构建成功</td></tr>
+          <tr><td>pnpm lint（ESLint）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm exec tsc --noEmit（TS 类型检查）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm exec astro check（.astro 类型诊断）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm test:run（Vitest 单元测试）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm format:check（Prettier 格式）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm quality:docs（文档/契约门禁）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm quality:theme（亮暗主题对比度门禁）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm quality:bundle（包体积预算门禁）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm quality:routes（路由预算门禁）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>pnpm quality:audit（依赖安全门禁）</td><td class="num-good">通过</td><td>通过（退出码 0）</td></tr>
+          <tr><td>Playwright E2E 全量套件（最终生产构建）</td><td class="num-good">通过</td><td>82 passed, 1 skipped（内置探针条件跳过）</td></tr>
+          <tr><td>全站 Sitemap 浏览器逐页爬检 + 内链状态请求 + 23 桩实测</td><td class="num-good">通过</td><td>148 页全部 200、0 JS 错误、0 CSP 违规、0 死链、23/23 桩干净跳转</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>如何在本地直接体验</h3>
+        <ul>
+          <li>本地 Worker 预览服务跑在 <code>8787</code> 端口（<code>wrangler dev</code> 运行生产构建 <code>dist/server/entry.mjs</code>）。</li>
+          <li>在 Trae 端口面板转发 <code>8787</code> 或直接打开 <a href="http://localhost:8787" target="_blank" rel="noopener">http://localhost:8787</a>。</li>
+          <li>推荐手测：① 首页点「学习模块」再点左上角 Logo 回首页（验证遮罩即隐、轮播与计数器仍工作）；② 浏览器开发者工具切手机视图点右上角汉堡（验证抽屉开合与遮罩点击关闭）；③ 直接访问 <code>/archive/2025/</code>、<code>/archive/</code>、<code>/cars/</code> 与 <code>/en/docs-center/流程与模板/</code>（跳转桩）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>关于 Git 提交与上线部署</h3>
+        <ul>
+          <li>代码已在当前分支工作区就绪；<strong>未经你明确授权，没有部署到 <code>https://huat-fsac.eu.org</code> 生产站</strong>。</li>
+          <li>如果你看完满意，回复「提交到 main 并推送」或「提交并部署上线」，我会按仓库契约（<code>AGENTS.md</code>：Conventional Commit 直推 main、wrangler OAuth 部署、单请求 CSP nonce 核验）继续执行；若只想要一个公开临时预览链接给队友看，也可以单独部署隔离预览。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt="" /></div>
+
+<footer>
+  <div class="wrap">HUAT FSAC 官网体检与美学升级报告 · 本地自包含静态页面（零外部网络依赖）· 数据来自基线与最终构建的同脚本实测</div>
+</footer>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.shot').forEach((img) => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
