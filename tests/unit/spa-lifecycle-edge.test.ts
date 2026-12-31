@@ -8,6 +8,7 @@ import {
     setupReadingProgressLifecycle,
 } from '../../src/utils/reading-progress'
 import { destroyStatsCounters, initStatsCounters } from '../../src/utils/stats-counter'
+import { installScriptNonceGuard } from '../../src/utils/script-nonce-guard'
 
 function mountProgressDom(): HTMLElement {
     const container = document.createElement('div')
@@ -167,6 +168,54 @@ describe('SPA 生命周期边界分支补充（覆盖率与幂等契约）', () 
         observer.trigger(counters[1], true)
         observer.trigger(counters[0], true) // 同一节点第二次进入因 dataset.animated 跳过
         expect(counters[1].textContent).toBe('7+')
+    })
+
+    it('SPA before-swap 将新文档脚本 nonce 改写为首屏生效 nonce，并改写 data: 哨兵脚本', () => {
+        const origInsert = Element.prototype.insertAdjacentHTML
+        try {
+            document.body.innerHTML = ''
+            const host = document.createElement('script')
+            host.setAttribute('nonce', 'nonce-live-abc123')
+            document.body.appendChild(host)
+
+            installScriptNonceGuard()
+            installScriptNonceGuard() // 幂等注册
+
+            const newDoc = new DOMParser().parseFromString(
+                '<script src="/a.js" nonce="new-page-nonce-1"></script><script nonce="new-page-nonce-2">let a=1</script>',
+                'text/html'
+            )
+            const ev = new Event('astro:before-swap') as Event & { newDocument?: Document }
+            ev.newDocument = newDoc
+            document.dispatchEvent(ev)
+
+            const scripts = newDoc.querySelectorAll('script')
+            expect(scripts[0].getAttribute('nonce')).toBe('nonce-live-abc123')
+            expect(scripts[1].getAttribute('nonce')).toBe('nonce-live-abc123')
+
+            const box = document.createElement('div')
+            document.body.appendChild(box)
+            box.insertAdjacentHTML(
+                'beforeend',
+                '<script type="module" src="data:application/javascript,"/>'
+            )
+            const inserted = box.lastElementChild as HTMLScriptElement
+            expect(inserted.tagName).toBe('SCRIPT')
+            expect(inserted.getAttribute('src')).toBeNull()
+            expect(inserted.getAttribute('nonce')).toBe('nonce-live-abc123')
+
+            box.insertAdjacentHTML('beforeend', '<span>ok</span>')
+            expect(box.lastElementChild?.tagName).toBe('SPAN')
+
+            // 连入文档后复制属性得到的空 nonce 会由窄补丁写回首屏 nonce
+            const recreated = document.createElement('script')
+            recreated.setAttribute('nonce', '')
+            expect(recreated.getAttribute('nonce')).toBe('nonce-live-abc123')
+            recreated.setAttribute('nonce', 'explicit-nonce')
+            expect(recreated.nonce).toBe('explicit-nonce')
+        } finally {
+            Element.prototype.insertAdjacentHTML = origInsert
+        }
     })
 
     it('统计计数器对 loaded 或 display:none 的 PageLoader 直接启动，并在重复 init 时清理旧观察器', () => {

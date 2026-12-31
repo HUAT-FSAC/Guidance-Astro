@@ -36,6 +36,12 @@ test('SPA 从首页进入子页再回首页后 PageLoader 不遮挡、主按钮�
     await page.goto('/')
     await expect(page.locator('#pageLoader')).toBeHidden()
 
+    const spaErrors: string[] = []
+    page.on('pageerror', (error) => spaErrors.push(`pageerror: ${error.message}`))
+    page.on('console', (message) => {
+        if (message.type() === 'error') spaErrors.push(`console: ${message.text()}`)
+    })
+
     await page.evaluate(() => {
         ;(window as Window & { __spaAlive?: boolean }).__spaAlive = true
         const a = document.createElement('a')
@@ -72,8 +78,13 @@ test('SPA 从首页进入子页再回首页后 PageLoader 不遮挡、主按钮�
     const animatedValue = (await secondStat.textContent())?.trim() || ''
     expect(Number.parseInt(animatedValue, 10)).toBeGreaterThan(0)
 
-    await page.locator('a.hero-cta').first().click()
+    // 用即时滚动回到顶部（避免视差动画期间元素位置移动导致点击稳定性等待超时）
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await page.locator('a.hero-cta').first().click({ timeout: 15000 })
     await expect(page).toHaveURL(/\/archive\/2024\/2024-learning-roadmap\/$/)
+
+    // SPA 换页全过程不得触发 CSP 拦截或运行时错误（含 ClientRouter 重插的内联脚本）
+    expect(spaErrors).toEqual([])
 })
 
 test('面包屑中间层级不产生 404 死链，归档目录落地页可访问', async ({ page, request }) => {

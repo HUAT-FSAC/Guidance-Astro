@@ -3,6 +3,7 @@
  * 在页面加载时初始化所有全局功能
  */
 import { setupReadingProgressLifecycle } from './reading-progress'
+import { installScriptNonceGuard } from './script-nonce-guard'
 
 let searchShortcutCleanup: (() => void) | undefined
 
@@ -86,6 +87,9 @@ export function setupGlobalInit(): void {
 
 // 阅读进度生命周期全站注册一次（内部按页面是否存在进度条绑定/解绑，幂等）
 setupReadingProgressLifecycle()
+
+// ClientRouter SPA 换页重插脚本时保留当前页 CSP nonce（内部幂等，仅注册一次）
+installScriptNonceGuard()
 
 // 自动执行初始化
 setupGlobalInit()
